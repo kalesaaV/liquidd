@@ -27,6 +27,7 @@ use tokio::fs;
 use tracing::*;
 
 use crate::client_api::{Client, LaunchManifest, LoaderMod, LoaderSubsystem, ModSource};
+use crate::client_jar::{self, CLIENT_MOD};
 use crate::fabric;
 #[cfg(feature = "marketplace")]
 use crate::marketplace;
@@ -54,16 +55,22 @@ pub trait DownloadPage: Send + Sync + Sized {
 ///
 pub async fn launch<D: DownloadPage + Clone + 'static>(
     game: &GameDir,
-    launch_manifest: LaunchManifest,
+    mut launch_manifest: LaunchManifest,
     client: &Client,
     client_account: &Option<ClientAccount>,
     mut launching_parameter: StartParameter,
-    additional_mods: Vec<LoaderMod>,
+    mut additional_mods: Vec<LoaderMod>,
     fabric_loader_override: Option<String>,
     launcher_data: LauncherData<D>,
 ) -> Result<()> {
     // Starts the speed meter, kills it when the launch is completed.
     let _speed_meter = launcher_data.start_speed_meter();
+
+    let client_jar = client_jar::find(game.data())?;
+    client_jar::ensure_supports(&client_jar, &launch_manifest.build.mc_version).await?;
+    // Both jars have the same mod ID, so the release must not end up next to the local build
+    launch_manifest.mods.retain(|m| m.name != CLIENT_MOD);
+    additional_mods.retain(|m| m.name != CLIENT_MOD);
 
     launcher_data.progress_update(ProgressUpdate::set_max());
     launcher_data.progress_update(ProgressUpdate::SetProgress(0));
@@ -81,6 +88,9 @@ pub async fn launch<D: DownloadPage + Clone + 'static>(
 
     let build = &launch_manifest.build;
     let subsystem = &launch_manifest.subsystem;
+
+    clear_mods(game).await?;
+    stage_client(game, &client_jar, &launcher_data).await?;
 
     let manifest_url = match subsystem {
         LoaderSubsystem::Fabric { manifest, .. } => {
@@ -238,7 +248,6 @@ async fn setup_fabric_mods<D: DownloadPage>(
             .into_iter()
             .partition(is_fabric_api_mod);
 
-    clear_mods(game).await?;
     retrieve_and_copy_mods(
         game,
         manifest,
@@ -392,7 +401,6 @@ pub async fn setup_mods<D: DownloadPage>(
     launcher_data: &LauncherData<D>,
 ) -> Result<()> {
     let mods = merge_mods(&manifest.mods, additional_mods);
-    clear_mods(game).await?;
     retrieve_and_copy_mods(
         game,
         manifest,
@@ -428,6 +436,26 @@ pub async fn clear_mods(game: &GameDir) -> Result<()> {
             let _ = fs::remove_file(entry.path()).await;
         }
     }
+    Ok(())
+}
+
+/// Copies the client itself into the mods directory.
+async fn stage_client<D: DownloadPage>(
+    game: &GameDir,
+    jar: &Path,
+    launcher_data: &LauncherData<D>,
+) -> Result<()> {
+    info!("Using the client jar {}", jar.display());
+    launcher_data.log(&format!("Using Morozilka Client from {}", jar.display()));
+
+    let mods_path = game.mods();
+    fs::create_dir_all(&mods_path).await?;
+    fs::copy(jar, mods_path.join("Morozilka-Client.jar"))
+        .await
+        .with_context(|| format!("Failed to copy the client jar {}", jar.display()))?;
+    launcher_data.progress_update(ProgressUpdate::SetLabel(Label::CopiedCustomMod {
+        name: "Morozilka Client".to_owned(),
+    }));
     Ok(())
 }
 

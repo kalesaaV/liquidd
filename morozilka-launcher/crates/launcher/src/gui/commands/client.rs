@@ -24,6 +24,7 @@ use std::thread;
 use backon::{ExponentialBuilder, Retryable};
 use liquidbounce::builds;
 use liquidbounce::client_api::{BlogPost, Client, JavaVendor, LoaderMod, PaginatedResponse};
+use liquidbounce::client_jar::{self, CLIENT_MOD};
 use liquidbounce::fabric::{self, FabricConstraints, FabricLoaderVersion};
 use liquidbounce::instance::InstanceState;
 use liquidbounce::modrinth::{self, CustomMod};
@@ -160,8 +161,12 @@ pub(crate) async fn get_fabric_versions(
             if !enabled {
                 continue;
             }
-            if let Ok(rel) = recommended_mod.source.get_path() {
-                let path = mod_cache.join(rel);
+            let path = if recommended_mod.name == CLIENT_MOD {
+                client_jar::find(&data)
+            } else {
+                recommended_mod.source.get_path().map(|rel| mod_cache.join(rel))
+            };
+            if let Ok(path) = path {
                 if path.is_file() {
                     if let Ok(Some(jar_constraints)) = fabric::read_jar_constraints(&path).await {
                         constraints.merge(jar_constraints);
