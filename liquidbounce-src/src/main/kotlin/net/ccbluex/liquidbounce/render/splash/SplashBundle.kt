@@ -51,8 +51,8 @@ class SplashSettings(val animation: String, val background: Int, val text: Int, 
 
     companion object {
 
-        const val DEFAULT_BACKGROUND = 0xFF181A1B.toInt()
-        const val DEFAULT_ACCENT = 0xFF4677FF.toInt()
+        const val DEFAULT_BACKGROUND = 0xFF060B14.toInt()
+        const val DEFAULT_ACCENT = 0xFF00E5FF.toInt()
 
         fun of(metadata: JsonObject): SplashSettings? {
             val splash = metadata.getAsJsonObject("splash") ?: return null

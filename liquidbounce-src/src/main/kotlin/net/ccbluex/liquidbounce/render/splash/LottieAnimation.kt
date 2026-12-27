@@ -87,6 +87,12 @@ class LottieLayer(
 
     fun isVisibleAt(frame: Float) = !hidden && frame >= inPoint && frame < outPoint
 
+    /** The frame inside this layer's composition at [frame]; an ambient layer loops on [ambientFrame] instead. */
+    fun contentFrame(frame: Float, ambientFrame: Float) = when (name) {
+        LottieRenderer.AMBIENT -> ambientFrame % (outPoint - inPoint).coerceAtLeast(1f)
+        else -> (frame - startTime) / timeStretch
+    }
+
     /** Scratch for the render thread, the layer's matrix within its composition. */
     internal val world = Matrix3x2f()
     internal var worldStamp = -1
