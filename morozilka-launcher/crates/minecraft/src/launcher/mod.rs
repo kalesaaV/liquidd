@@ -599,7 +599,7 @@ mod tests {
 
     fn test_start_parameter(jvm_args: Vec<String>, window_size: Option<WindowSize>) -> StartParameter {
         StartParameter {
-            launcher_name: "LiquidLauncher",
+            launcher_name: "MorozilkaClient",
             launcher_version: "1.0.0",
             java_distribution: DistributionSelection::default(),
             jvm_args,

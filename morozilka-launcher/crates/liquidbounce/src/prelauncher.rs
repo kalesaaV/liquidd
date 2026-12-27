@@ -31,17 +31,17 @@ use crate::fabric;
 #[cfg(feature = "marketplace")]
 use crate::marketplace;
 use crate::auth::ClientAccount;
-use liquidlauncher_minecraft::error::LauncherError;
+use morozilka_minecraft::error::LauncherError;
 use crate::game_dir::GameDir;
-use liquidlauncher_minecraft::launcher;
-use liquidlauncher_minecraft::launcher::{JavaRequirement, LauncherData, StartParameter};
-use liquidlauncher_minecraft::progress::{
+use morozilka_minecraft::launcher;
+use morozilka_minecraft::launcher::{JavaRequirement, LauncherData, StartParameter};
+use morozilka_minecraft::progress::{
     get_max, get_progress, Label, ProgressReceiver, ProgressUpdate, ProgressUpdateSteps,
 };
-use liquidlauncher_minecraft::version::{VersionManifest, VersionProfile};
-use liquidlauncher_minecraft::utils::{download_request, is_safe_filename, zip_entry};
+use morozilka_minecraft::version::{VersionManifest, VersionProfile};
+use morozilka_minecraft::utils::{download_request, is_safe_filename, zip_entry};
 pub use crate::repository::{repository_jar, repository_url};
-use liquidlauncher_minecraft::HTTP_CLIENT;
+use morozilka_minecraft::HTTP_CLIENT;
 
 use backon::{ExponentialBuilder, Retryable};
 

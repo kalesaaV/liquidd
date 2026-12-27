@@ -4,13 +4,12 @@ description = "LiquidBounce's API and account, its builds, and the mods a game s
 version.workspace = true
 authors.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 
 [dependencies]
-liquidlauncher-minecraft.workspace = true
+morozilka-minecraft.workspace = true
 tracing.workspace = true
 tokio.workspace = true
 anyhow.workspace = true

@@ -36,7 +36,7 @@ pub static USER_AGENT: OnceLock<String> = OnceLock::new();
 
 fn http_client_builder() -> ClientBuilder {
     let user_agent = USER_AGENT.get_or_init(|| {
-        concat!("liquidlauncher-minecraft/", env!("CARGO_PKG_VERSION")).to_owned()
+        concat!("morozilka-minecraft/", env!("CARGO_PKG_VERSION")).to_owned()
     });
     Client::builder()
         .user_agent(user_agent)

@@ -24,9 +24,9 @@
 use std::io;
 
 use anyhow::Result;
-use liquidlauncher_gui::LAUNCHER_DIRECTORY;
-use liquidlauncher_minecraft::{mkdir, USER_AGENT};
-use liquidlauncher_minecraft::utils::{clean_directory, ARCHITECTURE, OS, OS_VERSION};
+use morozilka_gui::LAUNCHER_DIRECTORY;
+use morozilka_minecraft::{mkdir, USER_AGENT};
+use morozilka_minecraft::utils::{clean_directory, ARCHITECTURE, OS, OS_VERSION};
 use tracing::{debug, debug_span, error, info};
 use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::{fmt, EnvFilter};
@@ -38,7 +38,7 @@ mod gui;
 const LAUNCHER_VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub fn main() -> Result<()> {
-    let _ = USER_AGENT.set(format!("liquidlauncher/{LAUNCHER_VERSION}"));
+    let _ = USER_AGENT.set(format!("morozilka-client/{LAUNCHER_VERSION}"));
     let logs = LAUNCHER_DIRECTORY.data_dir().join("logs");
     if let Err(e) = clean_directory(&logs, 7) {
         error!("Failed to clear log folder: {:?}", e);
@@ -48,7 +48,7 @@ pub fn main() -> Result<()> {
 
     let subscriber = tracing_subscriber::registry()
         .with(EnvFilter::from(
-            "liquidlauncher=debug,liquidlauncher_gui=debug,liquidbounce=debug,liquidlauncher_minecraft=debug",
+            "morozilka_client=debug,morozilka_gui=debug,liquidbounce=debug,morozilka_minecraft=debug",
         ))
         .with(
             fmt::Layer::new()
@@ -66,7 +66,7 @@ pub fn main() -> Result<()> {
         let span = debug_span!("startup");
         let _guard = span.enter();
 
-        info!(parent: &span, "Starting LiquidLauncher v{}", LAUNCHER_VERSION);
+        info!(parent: &span, "Starting Morozilka Client v{}", LAUNCHER_VERSION);
         info!(parent: &span, "OS: {:} {:} {:}", OS, *ARCHITECTURE, OS_VERSION.to_string());
 
         // application directory

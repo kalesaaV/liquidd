@@ -32,7 +32,7 @@ use super::install::{self, addon_jar, installed_revision, rename};
 use super::revisions::{display_version, pick, revisions, supports_addons};
 use super::{subscriptions, GameDir, ItemType, SubscribedItem};
 use crate::client_api::{Build, Client};
-use liquidlauncher_minecraft::progress::{Label, ProgressReceiver, ProgressUpdate};
+use morozilka_minecraft::progress::{Label, ProgressReceiver, ProgressUpdate};
 
 /// Filename prefix for add-on jars staged into the mods directory.
 ///

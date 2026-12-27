@@ -33,8 +33,8 @@ use tokio::{fs, task::spawn_blocking};
 use tracing::warn;
 
 use crate::client_api::{LoaderMod, ModSource};
-use liquidlauncher_minecraft::utils::{sha1sum, zip_entry};
-use liquidlauncher_minecraft::HTTP_CLIENT;
+use morozilka_minecraft::utils::{sha1sum, zip_entry};
+use morozilka_minecraft::HTTP_CLIENT;
 
 const API: &str = "https://api.modrinth.com/v2";
 /// The name launch manifests give Modrinth's Maven repository.

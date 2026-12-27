@@ -23,8 +23,6 @@ pub(crate) mod data;
 pub(crate) mod minecraft_installation;
 pub(crate) mod modrinth;
 pub(crate) mod system;
-pub(crate) mod translations;
-pub(crate) mod updater;
 
 pub(crate) use auth::*;
 pub(crate) use client::*;
@@ -32,5 +30,3 @@ pub(crate) use data::*;
 pub(crate) use minecraft_installation::*;
 pub(crate) use modrinth::*;
 pub(crate) use system::*;
-pub(crate) use translations::*;
-pub(crate) use updater::*;

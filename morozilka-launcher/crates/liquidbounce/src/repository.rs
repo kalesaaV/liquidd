@@ -2,9 +2,9 @@ use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use anyhow::{ensure, Context, Result};
-use liquidlauncher_minecraft::error::LauncherError;
-use liquidlauncher_minecraft::progress::ProgressReceiver;
-use liquidlauncher_minecraft::utils::{
+use morozilka_minecraft::error::LauncherError;
+use morozilka_minecraft::progress::ProgressReceiver;
+use morozilka_minecraft::utils::{
     download_https, get_maven_artifact_path, sha512, validate_jar,
 };
 use reqwest::Url;

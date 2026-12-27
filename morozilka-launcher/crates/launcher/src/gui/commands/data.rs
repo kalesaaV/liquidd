@@ -21,9 +21,9 @@ use tracing::warn;
 
 use liquidbounce::auth::shared;
 use liquidbounce::game_dir::GameDir;
-use liquidlauncher_gui::commands::game_dir;
-use liquidlauncher_gui::options::Options;
-use liquidlauncher_gui::LAUNCHER_DIRECTORY;
+use morozilka_gui::commands::game_dir;
+use morozilka_gui::options::Options;
+use morozilka_gui::LAUNCHER_DIRECTORY;
 
 #[tauri::command]
 pub(crate) async fn get_options() -> Result<Options, String> {
@@ -39,7 +39,7 @@ pub(crate) async fn get_options() -> Result<Options, String> {
             options.store(config_dir).await
         };
         if let Err(error) = moved.await {
-            warn!("Failed to move the client account to LiquidBounce: {:?}", error);
+            warn!("Failed to move the client account to the game directory: {:?}", error);
         }
     }
 

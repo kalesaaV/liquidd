@@ -32,8 +32,8 @@ use serde_json::json;
 use tokio::fs;
 use tracing::{debug, warn};
 
-use liquidlauncher_minecraft::utils::zip_entry;
-use liquidlauncher_minecraft::HTTP_CLIENT;
+use morozilka_minecraft::utils::zip_entry;
+use morozilka_minecraft::HTTP_CLIENT;
 
 const FABRIC_META_LOADER_URL: &str = "https://meta.fabricmc.net/v2/versions/loader";
 const MODRINTH_FABRIC_API_VERSIONS_URL: &str =

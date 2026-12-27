@@ -19,8 +19,8 @@
 
 use std::sync::{Arc, Mutex};
 
-use liquidlauncher_gui::webview::show_msa_login_webview;
-use liquidlauncher_minecraft::auth::MinecraftAccount;
+use morozilka_gui::webview::show_msa_login_webview;
+use morozilka_minecraft::auth::MinecraftAccount;
 use serde_json::json;
 use tauri::{Emitter, Window};
 use tracing::{debug, error, info};

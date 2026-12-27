@@ -24,9 +24,9 @@ use liquidbounce::builds;
 use liquidbounce::client_api::Client;
 use liquidbounce::modrinth::{self, Held, ModrinthMod, Search};
 use liquidbounce::prelauncher;
-use liquidlauncher_gui::commands::{failed, search_query};
-use liquidlauncher_gui::options::Options;
-use liquidlauncher_gui::AppState;
+use morozilka_gui::commands::{failed, search_query};
+use morozilka_gui::options::Options;
+use morozilka_gui::AppState;
 
 /// Modrinth mods for the selected build that it does not come with, and whether each is installed.
 #[tauri::command]

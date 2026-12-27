@@ -4,17 +4,16 @@ resolver = "2"
 
 [workspace.package]
 version = "0.8.0"
-authors = ["Izuna <izuna.seikatsu@ccbluex.net>", "superblaubeere27"]
+authors = ["Morozilka Client contributors", "Izuna <izuna.seikatsu@ccbluex.net>", "superblaubeere27"]
 license = "GNU General Public License v3.0"
-homepage = "https://liquidbounce.net/"
-repository = "https://github.com/CCBlueX/LiquidLauncher"
+repository = "https://github.com/kalesaaV/liquidd"
 edition = "2021"
 rust-version = "1.95"
 
 [workspace.dependencies]
 liquidbounce = { path = "crates/liquidbounce" }
-liquidlauncher-gui = { path = "crates/gui" }
-liquidlauncher-minecraft = { path = "crates/minecraft" }
+morozilka-gui = { path = "crates/gui" }
+morozilka-minecraft = { path = "crates/minecraft" }
 async_zip = { version = "^0.0.19", features = ["chrono", "tokio-fs", "deflate"] }
 tracing = "^0.1"
 tokio = { version = "^1", features = ["full"] }

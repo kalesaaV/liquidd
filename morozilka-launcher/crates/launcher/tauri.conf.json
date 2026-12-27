@@ -1,7 +1,7 @@
 {
-  "productName": "LiquidLauncher",
+  "productName": "Morozilka Client",
   "version": "0.8.0",
-  "identifier": "net.ccbluex.liquidlauncher",
+  "identifier": "ru.morozilka.client",
   "build": {
     "beforeBuildCommand": { "script": "bun run build", "cwd": "../../ui" },
     "beforeDevCommand": { "script": "bun run dev", "cwd": "../../ui", "wait": false },
@@ -13,7 +13,7 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "LiquidLauncher",
+        "title": "Morozilka Client",
         "label": "main",
         "width": 1000,
         "minWidth": 1000,
@@ -31,8 +31,8 @@
   "bundle": {
     "active": true,
     "category": "Game",
-    "copyright": "CCBlueX",
-    "publisher": "CCBlueX",
+    "copyright": "Morozilka Client contributors, CCBlueX (GPL-3.0)",
+    "publisher": "Morozilka",
     "externalBin": [],
     "icon": [
       "icons/32x32.png",
@@ -42,13 +42,12 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "shortDescription": "A custom Minecraft launcher for LiquidBounce",
-    "longDescription": "Installs, updates and starts LiquidBounce, a free and open-source Minecraft hacked client, together with Minecraft, the mod loader, Java and your mods.",
+    "shortDescription": "Morozilka Client, a Minecraft launcher that feels like a deep freezer",
+    "longDescription": "Installs, updates and starts Morozilka Client together with Minecraft, the mod loader, Java and your mods.",
     "license": "GPL-3.0",
     "licenseFile": "../../LICENSE",
     "resources": [],
     "targets": "all",
-    "createUpdaterArtifacts": "v1Compatible",
     "windows": {
       "certificateThumbprint": null,
       "digestAlgorithm": "sha256",
@@ -63,7 +62,7 @@
       },
       "deb": {
         "files": {
-          "/usr/share/metainfo/net.ccbluex.liquidlauncher.metainfo.xml": "../../packaging/linux/net.ccbluex.liquidlauncher.metainfo.xml"
+          "/usr/share/metainfo/ru.morozilka.client.metainfo.xml": "../../packaging/linux/ru.morozilka.client.metainfo.xml"
         }
       }
     },
@@ -73,15 +72,6 @@
       "frameworks": [],
       "providerShortName": null,
       "signingIdentity": null
-    }
-  },
-  "plugins": {
-    "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU1QkM5MTlDREQ4NkEzNjMKUldSam80YmRuSkc4NVNxS2MzYVZPN1I4a283RkdsS0lPTjVjRWlxQ1JhdzFZUkRtc0c1eEtqSzQK",
-      "endpoints": [
-        "https://github.com/CCBlueX/LiquidLauncher/releases/latest/download/latest.json",
-        "https://api.liquidbounce.net/launcher/updates/{{target}}/{{arch}}/{{bundle_type}}"
-      ]
     }
   }
 }

@@ -17,8 +17,8 @@
  * along with LiquidLauncher. If not, see <https://www.gnu.org/licenses/>.
  */
 
-use liquidlauncher_minecraft::launcher::LauncherData;
-use liquidlauncher_minecraft::progress::{Label, ProgressReceiver, ProgressUpdate};
+use morozilka_minecraft::launcher::LauncherData;
+use morozilka_minecraft::progress::{Label, ProgressReceiver, ProgressUpdate};
 use anyhow::{anyhow, bail, Context, Result};
 use serde::Deserialize;
 use std::{
@@ -60,8 +60,8 @@ pub async fn open_download_page(
         if count > MAX_DOWNLOAD_ATTEMPTS {
             bail!("Failed to open download page after {} attempts.\n\n\
             Please do not close the download window. Instead proceed with the download by pressing on 'Continue' and then 'Download'.\n\n\
-            If the download window does not appear, please try restarting LiquidLauncher with administrator privileges.\n\
-            If this does not help, please install LiquidBounce manually (https://liquidbounce.net/docs/get-started/manual-installation).\n\
+            If the download window does not appear, please try restarting Morozilka Client with administrator privileges.\n\
+            If this does not help, please install the client manually (https://liquidbounce.net/docs/get-started/manual-installation).\n\
             Or try our advice at https://liquidbounce.net/docs/tutorials/fixing-liquidlauncher.", MAX_DOWNLOAD_ATTEMPTS);
         }
 
@@ -92,7 +92,7 @@ async fn show_webview(url: Url, window: &Arc<Mutex<tauri::Window>>) -> Result<St
     let len = app.webview_windows().len();
 
     let download_view = WebviewWindowBuilder::new(app, format!("download_view-{}", len), WebviewUrl::External(url))
-        .title("Download of LiquidBounce JAR")
+        .title("Morozilka Client — download")
         .visible(true)
         .always_on_top(true)
         .maximized(true)

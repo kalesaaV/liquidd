@@ -18,10 +18,10 @@
  */
 
 use commands::*;
-use liquidlauncher_gui::commands::marketplace::*;
-use liquidlauncher_gui::commands::*;
-use liquidlauncher_gui::effects::apply_effects;
-use liquidlauncher_gui::AppState;
+use morozilka_gui::commands::marketplace::*;
+use morozilka_gui::commands::*;
+use morozilka_gui::effects::apply_effects;
+use morozilka_gui::AppState;
 use tauri::Manager;
 
 mod commands;
@@ -30,7 +30,6 @@ mod commands;
 pub fn gui_main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_wayland_nvidia_quirk::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
@@ -49,8 +48,6 @@ pub fn gui_main() {
             check_system,
             sys_memory,
             sys_locale,
-            get_languages,
-            get_translation,
             get_options,
             store_options,
             request_build,
@@ -78,7 +75,6 @@ pub fn gui_main() {
             install_custom_mod,
             delete_custom_mod,
             get_minecraft_installation,
-            check_for_updates,
             get_marketplace_library,
             browse_marketplace,
             get_marketplace_item,

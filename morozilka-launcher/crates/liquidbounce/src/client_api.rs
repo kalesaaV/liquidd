@@ -21,10 +21,10 @@ use std::collections::BTreeMap;
 use std::future::Future;
 
 use crate::auth::ClientAccount;
-use liquidlauncher_minecraft::java::{JavaDistribution, JavaPackage};
-use liquidlauncher_minecraft::version::LibraryPatch;
-use liquidlauncher_minecraft::utils::{get_maven_artifact_path, ARCHITECTURE, OS};
-use liquidlauncher_minecraft::HTTP_CLIENT;
+use morozilka_minecraft::java::{JavaDistribution, JavaPackage};
+use morozilka_minecraft::version::LibraryPatch;
+use morozilka_minecraft::utils::{get_maven_artifact_path, ARCHITECTURE, OS};
+use morozilka_minecraft::HTTP_CLIENT;
 use anyhow::{Error, Result};
 use chrono::{DateTime, Utc};
 use reqwest::Url;

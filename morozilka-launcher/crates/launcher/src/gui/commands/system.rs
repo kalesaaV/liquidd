@@ -17,7 +17,7 @@
  * along with LiquidLauncher. If not, see <https://www.gnu.org/licenses/>.
  */
 use crate::LAUNCHER_VERSION;
-use liquidlauncher_minecraft::utils;
+use morozilka_minecraft::utils;
 use sys_locale::get_locale;
 use tracing::{debug, debug_span, info};
 

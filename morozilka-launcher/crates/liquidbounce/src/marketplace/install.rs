@@ -31,7 +31,7 @@ use tokio::fs;
 use tracing::{info, warn};
 
 use super::{GameDir, ItemType, SubscribedItem};
-use liquidlauncher_minecraft::utils::{download_file, zip_extract};
+use morozilka_minecraft::utils::{download_file, zip_extract};
 
 /// The installed revision of an item and the version its files carry, if they name it.
 pub struct Installed {

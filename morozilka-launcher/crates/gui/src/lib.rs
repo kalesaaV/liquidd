@@ -27,11 +27,22 @@ pub mod commands;
 pub mod effects;
 pub mod options;
 pub mod runner;
-pub mod translations;
 pub mod webview;
 
 pub static LAUNCHER_DIRECTORY: LazyLock<ProjectDirs> = LazyLock::new(|| {
-    ProjectDirs::from("net", "CCBlueX", "LiquidLauncher").expect("no application directory")
+    let own = ProjectDirs::from("ru", "Morozilka", "Morozilka-Client").expect("no application directory");
+
+    // Morozilka Client replaces a LiquidLauncher install in place: until it has options of its own,
+    // it keeps using that install's directories, so accounts, settings, mods and game files stay.
+    match ProjectDirs::from("net", "CCBlueX", "LiquidLauncher") {
+        Some(replaced)
+            if !own.config_dir().join("options.json").exists()
+                && replaced.config_dir().join("options.json").exists() =>
+        {
+            replaced
+        }
+        _ => own,
+    }
 });
 
 #[derive(Default)]

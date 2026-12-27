@@ -24,11 +24,11 @@ use std::{
 
 use liquidbounce::builds::Choice;
 use liquidbounce::modrinth::ModrinthMod;
-use liquidlauncher_minecraft::java::DistributionSelection;
+use morozilka_minecraft::java::DistributionSelection;
 use crate::LAUNCHER_DIRECTORY;
 use liquidbounce::auth::ClientAccount;
-use liquidlauncher_minecraft::auth::MinecraftAccount;
-use liquidlauncher_minecraft::launcher::{MinecraftInstallationOptions, WindowSize};
+use morozilka_minecraft::auth::MinecraftAccount;
+use morozilka_minecraft::launcher::{MinecraftInstallationOptions, WindowSize};
 use anyhow::Result;
 use rand::distr::{Alphanumeric, SampleString};
 use serde::{Deserialize, Serialize};
@@ -88,6 +88,9 @@ pub struct LauncherOptions {
     /// `None` follows the OS.
     #[serde(rename = "language", default)]
     pub language: Option<String>,
+    /// The ice click of the buttons and the freeze sound of a launch.
+    #[serde(rename = "soundEnabled", default = "default_sound_enabled")]
+    pub sound_enabled: bool,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -179,6 +182,7 @@ impl Default for LauncherOptions {
             concurrent_downloads: 10,
             session_token: random_token(),
             language: None,
+            sound_enabled: default_sound_enabled(),
         }
     }
 }
@@ -205,6 +209,10 @@ impl Default for Options {
 
 fn default_memory() -> u64 {
     4096
+}
+
+fn default_sound_enabled() -> bool {
+    true
 }
 
 fn random_token() -> String {

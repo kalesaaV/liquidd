@@ -102,7 +102,7 @@ fn ensure_client_stopped(app_state: &AppState) -> Result<(), String> {
 
     if running {
         return Err(
-            "close LiquidBounce first, it would overwrite the account when it exits".to_string(),
+            "close Morozilka Client first, it would overwrite the account when it exits".to_string(),
         );
     }
     Ok(())

@@ -1,10 +1,9 @@
 [package]
-name = "liquidlauncher"
-description = "A custom Minecraft launcher for LiquidBounce"
+name = "morozilka-client"
+description = "Morozilka Client, a Minecraft launcher that feels like a deep freezer"
 version.workspace = true
 authors.workspace = true
 license.workspace = true
-homepage.workspace = true
 repository.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -14,8 +13,8 @@ tauri-build = { version = "^2", features = [] }
 
 [dependencies]
 liquidbounce = { workspace = true, features = ["marketplace", "modrinth"] }
-liquidlauncher-gui.workspace = true
-liquidlauncher-minecraft = { workspace = true, features = ["auth"] }
+morozilka-gui.workspace = true
+morozilka-minecraft = { workspace = true, features = ["auth"] }
 
 # Log
 tracing.workspace = true
@@ -39,7 +38,6 @@ tauri.workspace = true
 tauri-plugin-process = "^2.4.0"
 tauri-plugin-dialog = "~2.8.4"
 tauri-plugin-opener.workspace = true
-tauri-plugin-updater = "^2.14.1"
 tauri-plugin-clipboard-manager = "^2.5.0"
 tauri-plugin-wayland-nvidia-quirk = "^0.1"
 

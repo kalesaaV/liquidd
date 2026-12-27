@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ru.morozilka.client</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Morozilka Client</name>
+  <summary>A Minecraft launcher that feels like a deep freezer</summary>
+  <developer id="ru.morozilka">
+    <name>Morozilka</name>
+  </developer>
+  <description>
+    <p>Installs, updates and starts Morozilka Client together with Minecraft, the mod loader, Java and your mods.</p>
+    <p>Sign in with a Microsoft account or play offline. The game and its dependencies are downloaded at runtime.</p>
+  </description>
+  <launchable type="desktop-id">ru.morozilka.client.desktop</launchable>
+  <url type="homepage">https://github.com/kalesaaV/liquidd</url>
+  <url type="bugtracker">https://github.com/kalesaaV/liquidd/issues</url>
+  <url type="vcs-browser">https://github.com/kalesaaV/liquidd</url>
+  <content_rating type="oars-1.1">
+    <content_attribute id="money-advertising">mild</content_attribute>
+    <content_attribute id="money-purchasing">mild</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+    <content_attribute id="social-chat">intense</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="0.8.0" date="2026-12-27"/>
+  </releases>
+</component>

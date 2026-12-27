@@ -28,15 +28,15 @@ use liquidbounce::fabric::{self, FabricConstraints, FabricLoaderVersion};
 use liquidbounce::instance::InstanceState;
 use liquidbounce::modrinth::{self, CustomMod};
 use liquidbounce::prelauncher;
-use liquidlauncher_gui::commands::{
+use morozilka_gui::commands::{
     add_runner, client_exited, client_failed, failed, game_dir, launcher_data, skip_account,
 };
-use liquidlauncher_gui::options::Options;
-use liquidlauncher_gui::runner::Runner;
-use liquidlauncher_gui::AppState;
-use liquidlauncher_minecraft::auth::MinecraftAccount;
-use liquidlauncher_minecraft::launcher::{LauncherData, StartParameter};
-use liquidlauncher_minecraft::HTTP_CLIENT;
+use morozilka_gui::options::Options;
+use morozilka_gui::runner::Runner;
+use morozilka_gui::AppState;
+use morozilka_minecraft::auth::MinecraftAccount;
+use morozilka_minecraft::launcher::{LauncherData, StartParameter};
+use morozilka_minecraft::HTTP_CLIENT;
 use minecraft_auth::java::JavaAuthManager;
 use minecraft_auth::msa::constants::JAVA_TITLE_ID;
 use serde::Serialize;
@@ -383,7 +383,7 @@ pub(crate) async fn run_client(
         .cloned();
 
     let parameters = StartParameter {
-        launcher_name: "LiquidLauncher",
+        launcher_name: "MorozilkaClient",
         launcher_version: LAUNCHER_VERSION,
         java_distribution: options.start_options.java_distribution,
         jvm_args: options.start_options.jvm_args.unwrap_or_default(),

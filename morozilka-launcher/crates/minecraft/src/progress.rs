@@ -71,8 +71,6 @@ pub enum ProgressUpdate {
 #[derive(Debug, Serialize, Clone)]
 #[serde(tag = "key", content = "values", rename_all = "camelCase")]
 pub enum Label {
-    UpdatingLauncher { version: String },
-    InstallingUpdate,
     LoadingVersionManifest,
     LoadingVersionProfile,
     InstallingAddon { name: String },
@@ -98,8 +96,6 @@ pub enum Label {
 impl fmt::Display for Label {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::UpdatingLauncher { version } => write!(f, "Updating launcher to v{version}..."),
-            Self::InstallingUpdate => write!(f, "Installing update..."),
             Self::LoadingVersionManifest => write!(f, "Loading version manifest..."),
             Self::LoadingVersionProfile => write!(f, "Loading version profile..."),
             Self::InstallingAddon { name } => write!(f, "Installing add-on {name}"),

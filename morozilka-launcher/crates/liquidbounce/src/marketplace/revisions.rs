@@ -25,7 +25,7 @@ use chrono::{TimeZone, Utc};
 use super::api::{self, LiquidBounceRange, Revision};
 use super::SubscribedItem;
 use crate::client_api::{Build, Client};
-use liquidlauncher_minecraft::progress::ProgressReceiver;
+use morozilka_minecraft::progress::ProgressReceiver;
 
 /// A build's date is its commit date, and LiquidBounce #9122 brought add-ons at this one. The
 /// version cannot tell: 0.40.1 builds exist on both sides of it.
@@ -124,7 +124,7 @@ fn held_back(name: &str, target: &Revision, newest: &Revision) -> String {
 mod tests {
     use super::*;
     use crate::marketplace::ItemType;
-    use liquidlauncher_minecraft::progress::ProgressUpdate;
+    use morozilka_minecraft::progress::ProgressUpdate;
     use serde_json::json;
 
     #[test]
