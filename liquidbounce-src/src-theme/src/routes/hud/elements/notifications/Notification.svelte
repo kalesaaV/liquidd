@@ -11,6 +11,8 @@
 </div>
 
 <style lang="scss">
+  @use "../../../../freezer" as *;
+
   .notification {
     display: grid;
     grid-template-areas:
@@ -18,10 +20,9 @@
             "a c";
     grid-template-columns: max-content 1fr;
     column-gap: 10px;
-    background: var(--notification-background-color);
-    border-radius: 5px;
-    width: 300px;
-    overflow: hidden;
+    @include glass(14px);
+    background-color: var(--notification-background-color);
+    width: 290px;
     padding: 10px;
     margin-bottom: 10px;
   }
@@ -31,24 +32,27 @@
     width: 40px;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 4px;
+    border-radius: 10px;
     grid-area: a;
     transition: background-color 0.2s;
     position: relative;
     background-image: url("/img/hud/notification/icon-toggle.svg");
+    box-shadow: 0 0 12px color-mix(in srgb, var(--severity-color) 35%, transparent);
+    background-color: color-mix(in srgb, var(--severity-color) 24%, transparent);
+    border: solid 1px color-mix(in srgb, var(--severity-color) 55%, transparent);
 
     &.success {
-      background-color: var(--notification-success-color);
+      --severity-color: var(--notification-success-color);
       background-image: url("/img/hud/notification/icon-success.svg");
     }
 
     &.error {
-      background-color: var(--notification-error-color);
+      --severity-color: var(--notification-error-color);
       background-image: url("/img/hud/notification/icon-error.svg");
     }
 
     &.info {
-      background-color: var(--notification-info-color);
+      --severity-color: var(--notification-info-color);
       background-image: url("/img/hud/notification/icon-info.svg");
     }
 
@@ -68,7 +72,7 @@
     }
 
     &.enabled {
-      background-color: var(--notification-success-color);
+      --severity-color: var(--notification-success-color);
 
       &::after {
         left: 62%;
@@ -76,7 +80,7 @@
     }
 
     &.disabled {
-      background-color: var(--notification-error-color);
+      --severity-color: var(--notification-error-color);
 
       &::after {
         left: 38%;

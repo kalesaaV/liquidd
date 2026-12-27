@@ -104,7 +104,7 @@
     color: var(--menu-text-color);
     padding: 10px;
     border: solid 2px transparent;
-    border-radius: 5px;
+    border-radius: 12px;
     flex-grow: 1;
     display: flex;
     flex-direction: column;
@@ -125,7 +125,7 @@
 
   .available-sub-tabs {
     background-color: var(--menu-modal-sub-tab-background-color);
-    border-radius: 5px;
+    border-radius: 12px;
     overflow: hidden;
     margin-top: 15px;
     display: flex;

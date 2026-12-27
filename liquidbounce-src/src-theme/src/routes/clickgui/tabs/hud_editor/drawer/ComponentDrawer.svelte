@@ -110,7 +110,8 @@
   }
 
   .drawer {
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 14px;
     width: 600px;
     position: absolute;
     left: 50%;
@@ -148,12 +149,12 @@
     padding: 8px 15px;
     background-color: var(--clickgui-hud-editor-drawer-toggle-button-background-color);
     color: var(--clickgui-hud-editor-drawer-toggle-button-color);
-    border: none;
     font-family: "Inter", sans-serif;
     font-size: 16px;
     cursor: pointer;
     font-weight: 500;
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 10px;
 
     transition: ease background-color .2s;
 

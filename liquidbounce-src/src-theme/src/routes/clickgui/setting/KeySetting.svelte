@@ -111,11 +111,12 @@
   }
 
   .change-bind {
-    background-color: transparent;
-    border: solid 2px var(--accent-color);
-    border-radius: 3px;
+    background-color: var(--clickgui-input-background-color);
+    border: solid 1px var(--clickgui-input-border-color);
+    transition: border-color 0.2s ease;
+    border-radius: 7px;
     cursor: pointer;
-    padding: 4px;
+    padding: 5px 8px;
     font-weight: 500;
     color: var(--clickgui-text-color);
     font-size: 12px;
@@ -124,6 +125,10 @@
     display: flex;
     justify-content: center;
     column-gap: 5px;
+
+    &:hover {
+      border-color: var(--accent-color);
+    }
 
     .name {
       font-weight: 500;

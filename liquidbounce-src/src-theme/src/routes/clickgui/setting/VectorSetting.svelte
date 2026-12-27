@@ -79,7 +79,7 @@
       border: none;
       border-bottom: solid 2px var(--clickgui-input-border-color);
       padding: 5px;
-      border-radius: 3px;
+      border-radius: 7px;
       transition: ease border-color .2s;
       appearance: textfield;
 

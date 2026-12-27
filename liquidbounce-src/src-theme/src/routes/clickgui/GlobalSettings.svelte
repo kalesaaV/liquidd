@@ -25,18 +25,29 @@
 {#if globalSettings}
     <div class="settings">
         {#each globalSettings.value as _, i (globalSettings.value[i].name)}
-            <GenericSetting
-                    path="clickgui.settings"
-                    bind:setting={globalSettings.value[i]}
-                    on:change={updateGlobalSettings}
-            />
+            <div class="card">
+                <GenericSetting
+                        path="clickgui.settings"
+                        bind:setting={globalSettings.value[i]}
+                        on:change={updateGlobalSettings}
+                />
+            </div>
         {/each}
     </div>
 {/if}
 
 <style lang="scss">
   .settings {
-    background-color: var(--clickgui-module-settings-background-color);
-    padding: 0 11px;
+    columns: 2;
+    column-gap: 10px;
+  }
+
+  .card {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    padding: 5px 13px;
+    border: solid 1px var(--clickgui-module-border-color);
+    border-radius: 12px;
+    background-color: var(--clickgui-module-background-color);
   }
 </style>

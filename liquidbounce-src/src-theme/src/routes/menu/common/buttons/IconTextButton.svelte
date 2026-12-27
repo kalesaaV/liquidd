@@ -21,9 +21,9 @@
 
     .icon-text-button {
       display: flex;
-      border: none;
+      border: solid 1px var(--glass-border-color);
 
-      border-radius: 5px;
+      border-radius: 12px;
       align-items: center;
       overflow: hidden;
       background: linear-gradient(var(--menu-icon-text-button-accent-color), var(--menu-icon-text-button-accent-color)) left / 0 100% no-repeat var(--menu-icon-text-button-background-color);

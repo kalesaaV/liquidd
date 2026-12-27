@@ -42,7 +42,8 @@
 
   .counter {
     background-color: var(--blockcounter-background-color);
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 10px;
     white-space: nowrap;
     padding: 5px 8px;
     font-weight: 500;

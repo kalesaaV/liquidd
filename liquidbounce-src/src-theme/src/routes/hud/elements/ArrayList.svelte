@@ -63,9 +63,9 @@
     {#each enabledModules as {name, tag} (name)}
         <div
                 class="module"
-                style={cSettings.itemAlignment === "Left" ? "margin-right: auto;" : "margin-left: auto;"}
-                animate:flip={{ duration: 200 }}
-                transition:fly={{ x: 50, duration: 160 }}
+                class:left={cSettings.itemAlignment === "Left"}
+                animate:flip={{ duration: 240 }}
+                transition:fly={{ x: cSettings.itemAlignment === "Left" ? -50 : 50, duration: 220 }}
         >
             {$spaceSeperatedNames ? convertToSpacedString(name) : name}
             {#if tag && cSettings.showTags}
@@ -78,14 +78,38 @@
 <style lang="scss">
 
   .module {
+    position: relative;
+    margin: 0 0 3px auto;
     background-color: var(--arraylist-background-color);
     color: var(--arraylist-text-color);
-    font-size: 14px;
-    border-radius: 4px 0 0 4px;
-    padding: 5px 8px;
-    border-left: solid 4px var(--arraylist-border-color);
+    font-size: 13px;
+    border: solid 1px var(--arraylist-border-color);
+    border-radius: 8px;
+    padding: 4px 13px 4px 10px;
     width: max-content;
     font-weight: 500;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: 3px;
+      width: 3px;
+      border-radius: 3px;
+      background-color: var(--arraylist-glow-color);
+      box-shadow: 0 0 8px var(--arraylist-glow-color);
+    }
+
+    &.left {
+      margin: 0 auto 3px 0;
+      padding: 4px 10px 4px 13px;
+
+      &::after {
+        left: 3px;
+        right: auto;
+      }
+    }
   }
 
   .tag {

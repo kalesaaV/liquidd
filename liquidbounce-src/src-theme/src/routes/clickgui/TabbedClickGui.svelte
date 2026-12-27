@@ -1,23 +1,31 @@
 <script lang="ts">
     import ClickGui from "./ClickGui.svelte";
     import Tabs from "./tabs/Tabs.svelte";
-    import {darken, gridSize, os, scaleFactor, snappingEnabled} from "./clickgui_store";
-    import type {ConfigurableSetting, TogglableSetting} from "../../integration/types";
+    import {darken, openings, os, scaleFactor, searchAutoFocus} from "./clickgui_store";
+    import type {ConfigurableSetting} from "../../integration/types";
     import {onMount} from "svelte";
     import {
         getClientInfo,
         getGameWindow,
         getModuleSettings,
+        isScreenOpen,
         setHudEditorSelected,
         setTyping
     } from "../../integration/rest";
     import {listen} from "../../integration/ws";
     import type {ClickGuiValueChangeEvent, ScaleFactorChangeEvent} from "../../integration/events";
     import HudEditor from "./tabs/hud_editor/HudEditor.svelte";
-    import {isTextEntry} from "../../util/utils";
+    import {isClickGuiScreen, isTextEntry} from "../../util/utils";
     import {persistentDataLoaded, setItem} from "../../integration/persistent_storage";
+    import Frost from "../../components/freezer/Frost.svelte";
+    import IceFall from "../../components/freezer/IceFall.svelte";
+    import {fade} from "svelte/transition";
 
     const TAB_KEY = "clickgui.tab";
+    const WINDOW_WIDTH = 820;
+    const WINDOW_HEIGHT = 520;
+    const COMPACT_SHARE = 0.74;
+    const MAX_SHARE = 0.94;
 
     const tabs = [
         {title: "ClickGUI", content: ClickGui},
@@ -26,11 +34,16 @@
 
     let activeTab = $state(0);
     let tabRestored = false;
+    let open = $state(false);
     let minecraftScaleFactor = $state(2);
     let clickGuiScaleFactor = $state(1);
+    let innerWidth = $state(window.innerWidth);
+    let innerHeight = $state(window.innerHeight);
 
     $effect(() => {
-        $scaleFactor = minecraftScaleFactor * clickGuiScaleFactor;
+        const fit = Math.min(innerWidth / WINDOW_WIDTH, innerHeight / WINDOW_HEIGHT);
+        const largest = Math.max(fit * COMPACT_SHARE, Math.min(1, fit * MAX_SHARE));
+        $scaleFactor = 2 * clickGuiScaleFactor * Math.min(minecraftScaleFactor / 2, largest);
     });
 
     $effect(() => {
@@ -47,6 +60,13 @@
             activeTab = stored;
         }
         tabRestored = true;
+    }
+
+    function setOpen(value: boolean) {
+        if (value && !open) {
+            $openings++;
+        }
+        open = value;
     }
 
     /**
@@ -68,22 +88,14 @@
     }
 
     function applyValues(configurable: ConfigurableSetting) {
-        const scaleValue = configurable.value.find(v => v.name === "Scale");
-        const snappingValue = configurable.value.find(v => v.name === "Snapping") as TogglableSetting | undefined;
-
-        if (scaleValue) {
-            clickGuiScaleFactor = scaleValue.value as number;
-        }
-
-        if (snappingValue) {
-            $snappingEnabled = snappingValue.value.find(v => v.name === "Enabled")?.value as boolean ?? true;
-            $gridSize = snappingValue.value.find(v => v.name === "GridSize")?.value as number ?? 10;
-        }
+        clickGuiScaleFactor = configurable.value.find(v => v.name === "Scale")?.value as number ?? 1;
+        $searchAutoFocus = configurable.value.find(v => v.name === "SearchBarAutoFocus")?.value as boolean ?? true;
     }
 
     onMount(async () => {
         await setHudEditorSelected(false);
         restoreTab();
+        setOpen(await isScreenOpen());
 
         $os = (await getClientInfo()).os;
 
@@ -96,6 +108,8 @@
         await setTyping(false);
     });
 
+    listen("screen", event => setOpen(isClickGuiScreen(event.screen)));
+
     listen("scaleFactorChange", (e: ScaleFactorChangeEvent) => {
         minecraftScaleFactor = e.scaleFactor;
     });
@@ -105,12 +119,18 @@
     });
 </script>
 
-<svelte:window onfocusin={handleFocusIn} onfocusout={handleFocusOut}/>
+<svelte:window bind:innerWidth bind:innerHeight onfocusin={handleFocusIn} onfocusout={handleFocusOut}/>
 
 <div
         class="tabbed-clickgui"
         class:darken={$darken}
 >
+    {#if open && $darken}
+        <div class="chamber" out:fade|global={{duration: 150}}>
+            <IceFall/>
+            <Frost/>
+        </div>
+    {/if}
     <Tabs {tabs} bind:activeTab/>
 </div>
 
@@ -124,5 +144,11 @@
     &.darken {
       background-color: var(--clickgui-overlay-background-color);
     }
+  }
+
+  .chamber {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
   }
 </style>

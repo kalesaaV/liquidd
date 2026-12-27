@@ -33,6 +33,7 @@ export interface EventMap {
     notification: NotificationEvent;
     gameModeChange: GameModeChangeEvent;
     targetChange: TargetChangeEvent;
+    combatStateChange: CombatStateChangeEvent;
     blockCountChange: BlockCountChangeEvent;
     bedStateChange: BedStateChangeEvent;
     clientChatStateChange: ClientChatStateChangeEvent;
@@ -69,6 +70,7 @@ export interface EventMap {
 
     //GameEvents.kt
     key: KeyEvent;
+    screen: ScreenEvent;
     keybindChange: void;
     session: SessionEvent;
     chatSend: ChatSendEvent;
@@ -157,6 +159,14 @@ export interface NotificationEvent {
 export interface KeyEvent {
     key: MinecraftKey;
     action: number;
+}
+
+export interface ScreenEvent {
+    screen: Screen | undefined;
+}
+
+export interface CombatStateChangeEvent {
+    inCombat: boolean;
 }
 
 export interface TargetChangeEvent {

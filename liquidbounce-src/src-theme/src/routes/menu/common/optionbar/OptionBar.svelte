@@ -12,7 +12,8 @@
       background-color: var(--menu-button-container-background-color);
       padding: 15px 30px;
       display: flex;
-      border-radius: 5px;
+      border: solid 1px var(--glass-border-color);
+      border-radius: 16px;
       align-items: center;
       column-gap: 30px;
       margin-bottom: 25px;

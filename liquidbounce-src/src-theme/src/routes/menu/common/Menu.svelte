@@ -1,7 +1,12 @@
 <script lang="ts">
     import Header from "./header/Header.svelte";
     import {fly} from "svelte/transition";
+    import Frost from "../../../components/freezer/Frost.svelte";
+    import IceFall from "../../../components/freezer/IceFall.svelte";
 </script>
+
+<IceFall count={70}/>
+<Frost/>
 
 <div class="menu">
     <div in:fly|global={{duration: 180, y: -20}}>

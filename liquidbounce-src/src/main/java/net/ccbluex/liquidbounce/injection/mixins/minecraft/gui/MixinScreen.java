@@ -114,6 +114,17 @@ public abstract class MixinScreen implements ScreenAddition {
         }
     }
 
+    @Inject(method = "extractPanorama", at = @At("HEAD"), cancellable = true)
+    private void replacePanorama(GuiGraphicsExtractor context, float delta, CallbackInfo ci) {
+        if (!LiquidBounce.INSTANCE.isInitialized() || SelfDestruct.INSTANCE.isDestructed() || ThemeManager.INSTANCE.isBasicMode()) {
+            return;
+        }
+
+        if (ThemeManager.INSTANCE.drawBackground(context, width, height, 0, 0, delta)) {
+            ci.cancel();
+        }
+    }
+
     /**
      * Allows the execution of {@link RunnableClickEvent}.
      * (default branch in switch pattern matching)

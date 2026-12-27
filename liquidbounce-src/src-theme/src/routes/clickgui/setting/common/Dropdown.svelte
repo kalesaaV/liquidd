@@ -111,7 +111,7 @@
       }
 
       .head {
-        border-radius: 3px 3px 0 0;
+        border-radius: 7px 7px 0 0;
       }
     }
   }
@@ -123,7 +123,8 @@
     display: flex;
     align-items: center;
     position: relative;
-    border-radius: 3px;
+    border: solid 1px var(--clickgui-dropdown-border-color);
+    border-radius: 7px;
     transition: ease border-radius .2s;
 
     .text {
@@ -148,7 +149,7 @@
     background-color: var(--clickgui-dropdown-background-color);
     border: solid 1px var(--clickgui-dropdown-border-color);
     border-top: none;
-    border-radius: 0 0 3px 3px;
+    border-radius: 0 0 7px 7px;
     z-index: 999999;
     position: fixed;
     box-sizing: border-box;

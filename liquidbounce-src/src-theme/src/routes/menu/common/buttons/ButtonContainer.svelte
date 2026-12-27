@@ -10,16 +10,17 @@
 
     .button-container {
       background-color: var(--menu-button-container-background-color);
-      padding: 15px 30px;
+      border: solid 1px var(--glass-border-color);
+      padding: 8px 16px;
       width: max-content;
-      border-radius: 5px;
+      border-radius: 18px;
       display: flex;
-      column-gap: 20px;
+      column-gap: 8px;
 
       &.vertical {
         flex-direction: column;
-        row-gap: 20px;
-        padding: 30px 15px;
+        row-gap: 8px;
+        padding: 16px 8px;
       }
     }
 </style>

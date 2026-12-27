@@ -56,7 +56,8 @@
     padding: 40px;
     display: flex;
     flex-direction: column;
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 18px;
     box-shadow: 0 0 10px var(--menu-modal-shadow-color);
   }
 
@@ -72,7 +73,7 @@
       content: "";
       position: absolute;
       display: block;
-      height: 8px;
+      height: 4px;
       width: calc(90%);
       background-color: var(--menu-modal-title-accent-color);
       bottom: -25px;
@@ -95,7 +96,7 @@
     align-items: center;
     justify-content: center;
     background-color: transparent;
-    border: solid 2px var(--menu-modal-close-border-color);
+    border: solid 1px var(--menu-modal-close-border-color);
     border-radius: 50%;
     cursor: pointer;
     top: 20px;

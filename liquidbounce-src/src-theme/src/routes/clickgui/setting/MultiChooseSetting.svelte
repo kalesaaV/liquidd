@@ -116,7 +116,7 @@
   .choice {
     color: var(--clickgui-text-dimmed-color);
     background-color: var(--clickgui-selection-chip-background-color);
-    border-radius: 3px;
+    border-radius: 7px;
     padding: 3px 6px;
     cursor: pointer;
     font-weight: 500;
@@ -157,7 +157,7 @@
   }
 
   .choices {
-    border-left: solid 2px var(--clickgui-setting-group-border-color);
+    border-left: solid 1px var(--clickgui-setting-group-border-color);
     color: var(--clickgui-text-color);
     padding: 7px 7px;
     font-size: 12px;

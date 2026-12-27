@@ -11,13 +11,12 @@
     import {onMount} from "svelte";
     import {listen} from "../../../../../integration/ws";
     import {location} from "svelte-spa-router";
-    import {fade, fly, slide} from "svelte/transition";
+    import {fade, slide} from "svelte/transition";
     import type {Account} from "../../../../../integration/types";
     import Avatar from "./Avatar.svelte";
     import {notification} from "../notification_store";
     import RippleLoader from "../../RippleLoader.svelte";
     import {isLoggingIn} from "../../../altmanager/altmanager_store";
-    import {isAnniversary} from "../../../../../util/utils";
     import {escapeLayer} from "../../../../../integration/escape";
 
     let username = "";
@@ -35,7 +34,6 @@
     $: renderedAccounts = accounts.filter(a => a.username.toLowerCase().includes(searchQuery.toLowerCase()) || searchQuery === "");
 
     $: inAccountManager = $location === "/altmanager";
-    $: inTitle = $location === "/title";
 
     async function refreshSession() {
         const session = await getSession();
@@ -116,17 +114,13 @@
     <div class="header" bind:this={headerElement}>
         {#if $isLoggingIn}
             <div class="avatar-wrapper" transition:fade={{ duration: 140 }}>
-                <RippleLoader size={68} />
+                <RippleLoader size={54} />
             </div>
         {:else}
             <div class="avatar-wrapper">
                 <object data={avatar} type="image/png" class="avatar" aria-label="avatar" in:fade={{ duration: 140 }}>
                     <img src="img/steve.png" alt=avatar class="avatar">
                 </object>
-
-                {#if isAnniversary() && inTitle}
-                    <img transition:fly={{duration: 180, y: -10}} class="party-hat" src="img/anniversary/party-hat.svg" alt="party-hat">
-                {/if}
             </div>
         {/if}
         <div class="username">{username}</div>
@@ -183,20 +177,21 @@
 <style lang="scss">
 
   .account {
-    width: 488px;
+    width: 440px;
     position: relative;
 
     &.expanded {
       .header {
-        border-radius: 5px 5px 0 0;
+        border-radius: 12px 12px 0 0;
       }
     }
   }
 
   .header {
     background-color: var(--menu-account-header-background-color);
-    padding: 15px 18px;
-    border-radius: 5px;
+    padding: 12px 18px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 12px;
     align-items: center;
     display: grid;
     grid-template-areas:
@@ -212,17 +207,9 @@
       position: relative;
 
       .avatar {
-        height: 68px;
-        width: 68px;
+        height: 54px;
+        width: 54px;
         border-radius: 50%;
-      }
-
-      .party-hat {
-        position: absolute;
-        height: 130px;
-        top: -70px;
-        left: -38px;
-        transform: rotate(-30deg);
       }
     }
 
@@ -277,7 +264,9 @@
     position: absolute;
     z-index: 1000;
     width: 100%;
-    border-radius: 0 0 5px 5px;
+    border: solid 1px var(--glass-border-color);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
     background-color: var(--menu-account-switcher-background-color);
 
     .placeholder {
@@ -295,7 +284,7 @@
       padding: 15px 15px 15px 50px;
       width: 100%;
       font-size: 18px;
-      border-bottom: solid 4px var(--menu-account-search-border-color);
+      border-bottom: solid 1px var(--menu-account-search-border-color);
       background-image: url("/img/menu/icon-search.svg");
       background-repeat: no-repeat;
       background-position: 18px center;

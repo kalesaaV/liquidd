@@ -57,7 +57,7 @@
 
     &.expanded {
       .header {
-        border-radius: 5px 5px 0 0;
+        border-radius: 12px 12px 0 0;
       }
     }
   }
@@ -69,7 +69,7 @@
     column-gap: 20px;
     align-items: center;
     justify-content: space-between;
-    border-radius: 5px;
+    border-radius: 12px;
     transition: ease border-radius .2s;
 
     .title {
@@ -83,7 +83,7 @@
     position: absolute;
     z-index: 1000;
     width: 100%;
-    border-radius: 0 0 5px 5px;
+    border-radius: 0 0 12px 12px;
     max-height: 250px;
     overflow: auto;
     background-color: var(--menu-select-options-background-color);

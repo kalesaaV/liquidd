@@ -184,15 +184,17 @@
   .hotbar-elements {
     background-color: var(--hotbar-slot-background-color);
     position: relative;
-    border-radius: 5px;
-    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--glass-border-color);
 
     .slider {
-      border: solid 2px var(--hotbar-slot-border-color);
+      border: solid 1px var(--hotbar-slot-border-color);
+      background-color: var(--accent-subtle-background-color);
+      box-shadow: 0 0 10px var(--cryo-glow-color);
       height: 45px;
       width: 45px;
       position: absolute;
-      border-radius: 5px;
+      border-radius: 10px;
       /* transition: linear left 0.05s; TODO: Animation is possible but annoying */
     }
 
@@ -209,7 +211,8 @@
   .offhand-slot {
     height: 45px;
     width: 45px;
-    border-radius: 5px;
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px var(--glass-border-color);
     background-color: var(--hotbar-slot-background-color);
     position: absolute;
     bottom: 0;
@@ -222,8 +225,9 @@
     margin: 0 auto 15px;
     font-weight: 500;
     background-color: var(--hotbar-item-name-background-color);
-    padding: 5px 8px;
-    border-radius: 5px;
+    padding: 5px 10px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 10px;
     width: max-content;
   }
 
