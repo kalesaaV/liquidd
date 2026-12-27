@@ -1,0 +1,26 @@
+localconfig list
+localconfig browse
+localconfig list
+localconfig load
+localconfig load ec27112026
+config save e
+config help
+localconfig load ec27112026
+localconfig load ec27112026
+macros
+localconfig save ec1912
+localconfig load ec1912
+vclip by 13
+vclip by 14
+vclip by -6
+vclip by -5
+vclip by -5
+vclip by -5
+vclip by -5
+vclip by -5
+vclip by -5
+vclip by -5
+vclip by -4
+friend add SUS_ZUZ
+friend add cxz_cxz
+friend remove SUS_ZUZ

@@ -1,0 +1,102 @@
+profile=RUBINHOD2285267	display=∀§7 RUBINHOD2285267 §6[§e51 ур§6] §4Разбойник	team=∀§7 RUBINHOD2285267 §6[§e51 ур§6] §4Разбойник
+profile=andrei012	display=∀§7 andrei012 §6[§e47 ур§6] §9Снежинка	team=∀§7 andrei012 §6[§e47 ур§6] §9Снежинка
+profile=apeeeeeex	display=∁ apeeeeeex §6[§e30 ур§6] §cНезабываемый	team=∁ apeeeeeex §6[§e30 ур§6] §cНезабываемый
+profile=tregtrhbnyj	display=∁ tregtrhbnyj §6[§e25 ур§6] §3Папик	team=∁ tregtrhbnyj §6[§e25 ур§6] §3Папик
+profile=ZxC35575	display=∀§7 ZxC35575 §6[§e44 ур§6] §cНя	team=∀§7 ZxC35575 §6[§e44 ур§6] §cНя
+profile=oll1ll2ll5	display=∂ oll1ll2ll5 §6[§e32 ур§6] §cДэдпул	team=∂ oll1ll2ll5 §6[§e32 ур§6] §cДэдпул
+profile=Misha260813	display=∀ Misha260813 [1 ур] Стихийный	team=∀§7 Misha260813 [1 ур] Стихийный
+profile=Artyom2015	display=∀§7 Artyom2015 §6[§e41 ур§6] §5Фрэнк	team=∀§7 Artyom2015 §6[§e41 ур§6] §5Фрэнк
+profile=jalol	display=∀§7 jalol §6[§e0 ур§6] 	team=∀§7 jalol §6[§e0 ур§6]
+profile=Nuruk	display=∀§7 Nuruk §6[§e43 ур§6] §2Стервятник	team=∀§7 Nuruk §6[§e43 ур§6] §2Стервятник
+profile=rusha12345	display=∀§7 rusha12345 §6[§e35 ур§6] §eКрысолов	team=∀§7 rusha12345 §6[§e35 ур§6] §eКрысолов
+profile=AFE1G	display=∊ AFE1G §6[§e44 ур§6] §a§l✔	team=∊AFE1G §6[§e44 ур§6] §a§l✔
+profile=afzalbektoi	display=∀ afzalbektoi [1 ур] Стихийный	team=∀§7 afzalbektoi [1 ур] Стихийный
+profile=ElRey74	display=∁ ElRey74 §6[§e37 ур§6] §cНита	team=∁ ElRey74 §6[§e37 ур§6] §cНита
+profile=ontina	display=∀ ontina [25 ур] Стихийный	team=∀§7 ontina [25 ур] Стихийный
+profile=jfhn924	display=∀ jfhn924 [6 ур] Стихийный	team=∀§7 jfhn924 [6 ур] Стихийный
+profile=Alfir389_87	display=∁ Alfir389_87 [32 ур] Стихийный	team=∁ Alfir389_87 [32 ур] Стихийный
+profile=supcic_pp	display=∃ supcic_pp §6[§e38 ур§6] §a300$	team=∃ supcic_pp §6[§e38 ур§6] §a300$
+profile=PETRUN	display=∆ PETRUN §6[§e30 ур§6] §b§lЕгор	team=∆ PETRUN §6[§e30 ур§6] §b§lЕгор
+profile=lxrdysxz	display=∁ lxrdysxz [41 ур] Тоф	team=∁ lxrdysxz [41 ур] Тоф
+profile=Murad_1223	display=∀§7 Murad_1223 §6[§e33 ур§6] §eФармила	team=∀§7 Murad_1223 §6[§e33 ур§6] §eФармила
+profile=timka3245	display=∂ timka3245 §6[§e30 ур§6] §4§lКровосос	team=∂ timka3245 §6[§e30 ур§6] §4§lКровосос
+profile=DarkSoulLost	display=∃ DarkSoulLost §6[§e58 ур§6] §cДэдпул	team=∃ DarkSoulLost §6[§e58 ур§6] §cДэдпул
+profile=galaxy_seal	display=∀§7 galaxy_seal §6[§e53 ур§6] §cДэдпул	team=∀§7 galaxy_seal §6[§e53 ур§6] §cДэдпул
+profile=pro_mas607	display=∃ pro_mas607 §6[§e25 ур§6] §cЧитер	team=∃ pro_mas607 §6[§e25 ур§6] §cЧитер
+profile=launched	display=∁ launched [9 ур] Стихийный	team=∁ launched [9 ур] Стихийный
+profile=Nikitosik557799	display=∅ 123456 [36 ур] Айро	team=∅ Nikitosik557799 [36 ур] Айро
+profile=shroomeater227	display=∀ shroomeater227 [0 ур] Стихийный	team=∀§7 shroomeater227 [0 ур] Стихийный
+profile=Cama231	display=∀§7 Cama231 §6[§e37 ур§6] §7Оби§f-§bВан	team=∀§7 Cama231 §6[§e37 ур§6] §7Оби§f-§bВан
+profile=zxck0t6769	display=∁ zxck0t6769 §6[§e21 ур§6] §5Э§fмилия	team=∁ zxck0t6769 §6[§e21 ур§6] §5Э§fмилия
+profile=Anyuta1909	display=∅ Anyuta1909 §6[§e48 ур§6] §e§lПельмешка	team=∅ Anyuta1909 §6[§e48 ур§6] §e§lПельмешка
+profile=spawn_6790	display=∂ spawn_6790 §6[§e38 ур§6] §4§lКровосос	team=∂ spawn_6790 §6[§e38 ур§6] §4§lКровосос
+profile=bingora	display=∁ bingora §6[§e9 ур§6] §7Квинси	team=∁ bingora §6[§e9 ур§6] §7Квинси
+profile=helloimcoolman	display=∔ ∃ helloimcoolman §6[§e32 ур§6] §eКрысолов	team=∔ ∃ helloimcoolman §6[§e32 ур§6] §eКрысолов
+profile=Milka_Krok	display=∁ Milka_Krok §6[§e27 ур§6] §8§lХоукай	team=∁ Milka_Krok §6[§e27 ур§6] §8§lХоукай
+profile=Bboy_Fire	display=∅ Bboy_Fire §6[§e30 ур§6] §b§lЛИГА АВАТАРА	team=∅ Bboy_Fire §6[§e30 ур§6] §b§lЛИГА АВАТАРА
+profile=Bananachel2085	display=∂ Bananachel2085 §6[§e34 ур§6] §dМортис	team=∂ Bananachel2085 §6[§e34 ур§6] §dМортис
+profile=mmilana770	display=∀§7 mmilana770 §6[§e26 ур§6] §eНаруто	team=∀§7 mmilana770 §6[§e26 ур§6] §eНаруто
+profile=m1xxx	display=∊ m1xxx §6[§e8 ур§6] §a§l✔	team=∊m1xxx §6[§e8 ур§6] §a§l✔
+profile=Candyorbita	display=∀§7 Candyorbita §6[§e38 ур§6] §4Хулиган	team=∀§7 Candyorbita §6[§e38 ур§6] §4Хулиган
+profile=Skibidi_babuha	display=∄ Skibidi_babuha §6[§e27 ур§6] §dМортис	team=∄ Skibidi_babuha §6[§e27 ур§6] §dМортис
+profile=ofjgh	display=∀§7 ofjgh §6[§e30 ур§6] §6C-3РО	team=∀§7 ofjgh §6[§e30 ур§6] §6C-3РО
+profile=xawwzxc666	display=∀§7 xawwzxc666 §6[§e43 ур§6] §aФонкер	team=∀§7 xawwzxc666 §6[§e43 ур§6] §aФонкер
+profile=jkjkaiwd	display=∀§7 jkjkaiwd §6[§e34 ур§6] §eНаруто	team=∀§7 jkjkaiwd §6[§e34 ур§6] §eНаруто
+profile=sizhysbobrom	display=∀§7 sizhysbobrom §6[§e48 ур§6] §eAAAAAAAH	team=∀§7 sizhysbobrom §6[§e48 ур§6] §eAAAAAAAH
+profile=psih_654893	display=∀§7 psih_654893 §6[§e58 ур§6] §4§lКровосос	team=∀§7 psih_654893 §6[§e58 ур§6] §4§lКровосос
+profile=123321www	display=∂ 123321www [1 ур] Стихийный	team=∂ 123321www [1 ур] Стихийный
+profile=timur3305	display=∁ timur3305 [2 ур] Стихийный	team=∁ timur3305 [2 ур] Стихийный
+profile=koty_kotik	display=∃ koty_kotik §6[§e80 ур§6] §7§lМандалорец	team=∃ koty_kotik §6[§e80 ур§6] §7§lМандалорец
+profile=DANIIK2100	display=∀ DANIIK2100 [22 ур] Стихийный	team=∀§7 DANIIK2100 [22 ур] Стихийный
+profile=190983	display=∀§7 190983 §6[§e35 ур§6] §c§lГачи мэн	team=∀§7 190983 §6[§e35 ур§6] §c§lГачи мэн
+profile=KOTIK953	display=∁ KOTIK953 §6[§e16 ур§6] §6ЛОРД	team=∁ KOTIK953 §6[§e16 ур§6] §6ЛОРД
+profile=IvanMoguchev	display=∂ IvanMoguchev §6[§e30 ур§6] §3Позер	team=∂ IvanMoguchev §6[§e30 ур§6] §3Позер
+profile=pudgik22867	display=∃ pudgik22867 §6[§e32 ур§6] §dСакура	team=∃ pudgik22867 §6[§e32 ур§6] §dСакура
+profile=NekichTam31	display=∀§7 NekichTam31 §6[§e43 ур§6] §cДед Мороз	team=∀§7 NekichTam31 §6[§e43 ур§6] §cДед Мороз
+profile=w1sh3r	display=∀§7 w1sh3r §6[§e9 ур§6] §6Царь	team=∀§7 w1sh3r §6[§e9 ур§6] §6Царь
+profile=Milka11	display=∁ Milka11 §6[§e47 ур§6] §6UwU	team=∁ Milka11 §6[§e47 ур§6] §6UwU
+profile=rainbow_chel	display=∇ RaInBoW [40 ур] ВЛАСТЬ	team=∇ rainbow_chel [40 ур] ВЛАСТЬ
+profile=gghhed	display=∆ gghhed §6[§e54 ур§6] §b§lЛИГА АВАТАРА	team=∆ gghhed §6[§e54 ур§6] §b§lЛИГА АВАТАРА
+profile=0Puffer_fish0	display=∂ 0Puffer_fish0 [0 ур] Корра	team=∂ 0Puffer_fish0 [0 ур] Корра
+profile=13qweqwe12	display=∂ 13qweqwe12 §6[§e27 ур§6] §3РЕЙ	team=∂ 13qweqwe12 §6[§e27 ур§6] §3РЕЙ
+profile=ttfyhdhgdudb46	display=∁ ttfyhdhgdudb46 §6[§e1 ур§6] §7Командор	team=∁ ttfyhdhgdudb46 §6[§e1 ур§6] §7Командор
+profile=wsswswswswsww	display=∀ wsswswswswsww [0 ур] Тоф	team=∀§7 wsswswswswsww [0 ур] Тоф
+profile=matvii63	display=∀ matvii63 [1 ур] Стихийный	team=∀§7 matvii63 [1 ур] Стихийный
+profile=aspooo	display=∄ aspooo §6[§e33 ур§6] §3Холоп	team=∄ aspooo §6[§e33 ур§6] §3Холоп
+profile=DXDmerchYT	display=∇ DXDmerchYT [32 ур] новыйгод 	team=∇ DXDmerchYT [32 ур] новыйгод
+profile=Muichiro140414	display=∀§7 Muichiro140414 §6[§e24 ур§6] §8Джабба	team=∀§7 Muichiro140414 §6[§e24 ур§6] §8Джабба
+profile=LAYS_1223	display=∁ LAYS_1223 [1 ур] Стихийный	team=∁ LAYS_1223 [1 ур] Стихийный
+profile=artmkius134	display=∂ artmkius134 §6[§e40 ур§6] §cМегумин	team=∂ artmkius134 §6[§e40 ур§6] §cМегумин
+profile=Artist911	display=∁ Artist911 §6[§e35 ур§6] §c§lКлоун	team=∁ Artist911 §6[§e35 ур§6] §c§lКлоун
+profile=keriki06	display=∀§7 keriki06 §6[§e10 ур§6] §7Niko-Niko	team=∀§7 keriki06 §6[§e10 ур§6] §7Niko-Niko
+profile=X7RED22	display=∃ X7RED22 [50 ур] Сокка	team=∃ X7RED22 [50 ур] Сокка
+profile=VOID_WALKER	display=∀§7 VOID_WALKER §6[§e43 ур§6] §cДжуси	team=∀§7 VOID_WALKER §6[§e43 ур§6] §cДжуси
+profile=lykaweko773	display=∀§7 lykaweko773 §6[§e46 ур§6] §9Школьница	team=∀§7 lykaweko773 §6[§e46 ур§6] §9Школьница
+profile=EGIPET	display=∀§7 EGIPET §6[§e26 ур§6] §c§lКлоун	team=∀§7 EGIPET §6[§e26 ур§6] §c§lКлоун
+profile=ANDREYKA67	display=∀§7 ANDREYKA67 §6[§e35 ур§6] §4§lКровосос	team=∀§7 ANDREYKA67 §6[§e35 ур§6] §4§lКровосос
+profile=Polov1nca_YT	display=∂ Polov1nca_YT §6[§e33 ур§6] §6Царь	team=∂ Polov1nca_YT §6[§e33 ур§6] §6Царь
+profile=0sMiN0SKa	display=∀§7 0sMiN0SKa §6[§e30 ур§6] §4Хулиган	team=∀§7 0sMiN0SKa §6[§e30 ур§6] §4Хулиган
+profile=devvsnipes	display=∇ devvsnipes [100 ур] ГОСПОДИН	team=∇ devvsnipes [100 ур] ГОСПОДИН
+profile=BAPOHA51	display=∁ BAPOHA51 §6[§e19 ур§6] §fКанек§4и	team=∁ BAPOHA51 §6[§e19 ур§6] §fКанек§4и
+profile=zzhakuppov	display=∁ zzhakuppov §6[§e32 ур§6] §a300$	team=∁ zzhakuppov §6[§e32 ур§6] §a300$
+profile=Nikita_Besmertny	display=∔ ∄ Nikita_Besmertny §6[§e43 ур§6] §0§lВЕНОМ	team=∔ ∄ Nikita_Besmertny §6[§e43 ур§6] §0§lВЕНОМ
+profile=gazanc132499	display=∂ gazanc132499 [25 ур] Стихийный	team=∂ gazanc132499 [25 ур] Стихийный
+profile=3JI0u_KJl0uH	display=∇ UNDORF1N [2 ур] ИщуАльтушку 	team=∇ 3JI0u_KJl0uH [2 ур] ИщуАльтушку
+profile=mimishka139	display=∀§7 mimishka139 §6[§e42 ур§6] §c§lЗвезда 18+	team=∀§7 mimishka139 §6[§e42 ур§6] §c§lЗвезда 18+
+profile=ontoninadori	display=∀ ontoninadori [27 ур] Стихийный	team=∀§7 ontoninadori [27 ур] Стихийный
+profile=67_52_67_52	display=∅ 67_52_67_52 §6[§e33 ур§6] §5Фрэнк	team=∅ 67_52_67_52 §6[§e33 ур§6] §5Фрэнк
+profile=baes	display=∄ baes §6[§e31 ур§6] §eМилфа	team=∄ baes §6[§e31 ур§6] §eМилфа
+profile=bestfrend	display=∀§7 bestfrend §6[§e35 ур§6] §bЛУ	team=∀§7 bestfrend §6[§e35 ур§6] §bЛУ
+profile=Muhomor_123_kek	display=∂ Muhomor_123_kek [32 ур] Тоф	team=∂ Muhomor_123_kek [32 ур] Тоф
+profile=kakylencia	display=∀§7 kakylencia §6[§e45 ур§6] §aСтроитель	team=∀§7 kakylencia §6[§e45 ур§6] §aСтроитель
+profile=kojug1123	display=∀ kojug1123 [1 ур] Стихийный	team=∀§7 kojug1123 [1 ур] Стихийный
+profile=Riman67	display=∁ Riman67 [23 ур] Тоф	team=∁ Riman67 [23 ур] Тоф
+profile=Belobog08	display=∆ Bell_Zogratis §6[§e80 ур§6] §5Э§fмилия	team=∆ Belobog08 §6[§e80 ур§6] §5Э§fмилия
+profile=Almaznick999	display=∀ Almaznick999 [1 ур] Стихийный	team=∀§7 Almaznick999 [1 ур] Стихийный
+profile=g1r0s1k	display=∅ G_1_R_0_S_1_K [35 ур] Аанг	team=∅ g1r0s1k [35 ур] Аанг
+profile=m1nyen	display=∅ m1nyen §6[§e64 ур§6] §e§lЗАДРОТ	team=∅ m1nyen §6[§e64 ур§6] §e§lЗАДРОТ
+profile=artodop156	display=∀§7 artodop156 §6[§e72 ур§6] §6Царь	team=∀§7 artodop156 §6[§e72 ур§6] §6Царь
+profile=zumk	display=∀ zumk [32 ур] Стихийный	team=∀§7 zumk [32 ур] Стихийный
+profile=Destroyer2	display=∁ Destroyer2 [40 ур] Тоф	team=∁ Destroyer2 [40 ур] Тоф
+profile=kachelka2285242	display=∀§7 kachelka2285242 §6[§e32 ур§6] §4§lКровосос	team=∀§7 kachelka2285242 §6[§e32 ур§6] §4§lКровосос
+profile=nikitosik202377	display=∀§7 nikitosik202377 §6[§e58 ур§6] §4§lКровосос	team=∀§7 nikitosik202377 §6[§e58 ур§6] §4§lКровосос

@@ -1,0 +1,34 @@
+{
+  "modules": {
+    "Chat Tweaks": {
+      "enabled": true,
+      "settings": {
+        "Timestamps": true,
+        "Top Left Date": false,
+        "Resizable Chat": true,
+        "AI Watcher": true,
+        "Screenshots": true,
+        "Telegram Alerts": true,
+        "AI Chat Notices": true,
+        "Click To Copy": true,
+        "Striped Rows": true,
+        "Chat Width": 320.0,
+        "Chat Height": 180.0,
+        "Window Opacity": 92.0,
+        "Accent Glow": 60.0
+      }
+    }
+  },
+  "aiProvider": "custom",
+  "openaiApiKey": "",
+  "openaiModel": "",
+  "groqApiKey": "",
+  "groqModel": "",
+  "deepseekApiKey": "",
+  "deepseekModel": "",
+  "telegramBotToken": "9134983373:AAFFoBS3Tsei4XLRmKWkdOjW93FD2EEjQCQ",
+  "telegramChatId": "6454525201",
+  "customApiKey": "sk-pv-9a8faa188826d918cd3cbc76d987a505",
+  "customBaseUrl": "https://plusvibeapi.ru/v1",
+  "customModel": "qwen3.6-35b"
+}

@@ -1,0 +1,50 @@
+/sc ок
+/alerts
+/sc это оск проекта
+/sc не эт другое
+/kick gifternoester #спамлс
+/whois elegy
+/nick devvsnipes_sharit
+/sw off
+/nick devvsnipes_sharit
+/warp pvp
+/trader
+/sw off
+/trader
+/warp pvp
+/spawn
+/day
+/warp pvp
+/spawn
+/alts Ray4
+/alts RayF4r0ff22
+/sc meyzyy его надо было замутить зач кикнул
+/sc я его кикал
+/tempban Leafh0pperWary 14d #оскпр
+/unmute H1elsen
+/tempmute H1elsen 30m #мат
+/unmute Milka11
+/warp pvp
+/spawn
+/l 9fd3d0146e5c3998
+/trader
+/daily
+/don
+/hub
+/sw off
+/bp
+/don
+/duelauto
+/рги
+/hub
+/tpa SUS_ZUZ
+/alert
+/alerts
+/sw off
+/hub
+/tpa SUS_ZUZ
+/alerts
+/hub
+/sc ∑ ку
+/sc ци
+/sc да
