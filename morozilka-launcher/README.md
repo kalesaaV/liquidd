@@ -1,82 +1,59 @@
-# LiquidLauncher
+<p align="center">
+  <img src="ui/public/img/logo.svg" width="112" alt="Morozilka Client">
+</p>
 
-A custom Minecraft launcher for LiquidBounce.
+# Morozilka Client
 
-[![Website](https://img.shields.io/badge/Website-liquidbounce.net-4677FF?style=for-the-badge)](https://liquidbounce.net)
-[![Forum](https://img.shields.io/badge/Forum-forums.ccbluex.net-4677FF?style=for-the-badge)](https://forums.ccbluex.net)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://liquidbounce.net/discord)
-[![YouTube](https://img.shields.io/badge/YouTube-CCBlueX-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/CCBlueX)
+Лаунчер Minecraft, который ощущается как высокотехнологичная морозильная камера: замороженное стекло, иней по краям
+окна, пар жидкого азота и цифровой термометр, уходящий в шоковую заморозку при запуске игры.
 
-## Installation
+Morozilka Client — форк [LiquidLauncher](https://github.com/CCBlueX/LiquidLauncher) v0.8.0 (CCBlueX, GPL-3.0) на Tauri 2
+и Svelte.
 
-Download the launcher for Windows, macOS or Linux from [liquidbounce.net](https://liquidbounce.net/download) or the [releases](https://github.com/CCBlueX/LiquidLauncher/releases).
+## Что внутри камеры
 
-- **Arch Linux:** `liquidlauncher-bin` or `liquidlauncher-appimage` from the AUR
-- **NixOS:** `nix run github:CCBlueX/LiquidLauncher`, or add the flake's `packages.${pkgs.system}.default` to `environment.systemPackages`
+- **Иней и морозные узоры** по периметру и в углах окна. Слой не перехватывает клики и нарастает, пока игра
+  скачивается и запускается.
+- **Термометр камеры** в верхней панели: держит −24.5 °C с колебанием ±0.2 °C, по кнопке «Запуск» плавно опускается
+  до −40.0 °C и показывает `FREEZING...`.
+- **Пар и ледяная пыль**: азотный туман стелется по низу окна, в фоне плавают редкие кристаллы.
+- **Звук** синтезируется через Web Audio API, без аудиофайлов: ледяной клик на кнопках и звук заморозки при старте.
+  Отключается в «Настройки → Общие → Звуки интерфейса».
+- **Крио-переключатель** запуска: лёд на кнопке трескается и тает под курсором.
+- **Криогенная трубка** вместо полосы прогресса: заполняется светящимся жидким азотом.
 
-## Screenshots
+Палитра: фон `#060B14` / `#0B1526`, панели `rgba(13, 25, 45, 0.7)` с `backdrop-filter: blur(14px)` и рамкой
+`rgba(165, 243, 252, 0.3)`, акценты `#00E5FF`, `#7DD3FC`, `#F0F9FF`. Все цвета заданы переменными в
+[`ui/src/app.css`](ui/src/app.css).
 
-<table>
-  <tr>
-    <td><img src="gh_assets/screenshot-1.png" alt="Login screen"></td>
-    <td><img src="gh_assets/screenshot-2.png" alt="Home screen"></td>
-  </tr>
-  <tr>
-    <td><img src="gh_assets/screenshot-3.png" alt="Build and mod selection"></td>
-    <td><img src="gh_assets/screenshot-4.png" alt="Settings"></td>
-  </tr>
-  <tr>
-    <td><img src="gh_assets/screenshot-5.png" alt="Client log"></td>
-  </tr>
-</table>
+## Сборка
 
-## Issues
-
-If you notice any bugs or missing features, let us know by opening an [issue](https://github.com/CCBlueX/LiquidLauncher/issues). For support, [contact us](https://ccbluex.net/contact). The imprint is at [ccbluex.net/imprint](https://ccbluex.net/imprint).
-
-## License
-
-This project is subject to the [GNU General Public License v3.0](LICENSE). This does only apply for source code located directly in this clean repository. During the development and compilation process, additional source code may be used to which we have obtained no rights. Such code is not covered by the GPL license.
-
-For those who are unfamiliar with the license, here is a summary of its main points. This is by no means legal advice nor legally binding.
-
-You are allowed to
-
-- use
-- share
-- modify
-
-this project entirely or partially for free and even commercially. However, please consider the following:
-
-- **You must disclose the source code of your modified work and the source code you took from this project. This means you are not allowed to use code from this project (even partially) in a closed-source (or even obfuscated) application.**
-- **Your modified application must also be licensed under the GPL**
-
-Do the above and share your source code with everyone; just like we do.
-
-## Icons
-
-We use [Clarity Line Icons](https://www.svgrepo.com/collection/clarity-line-icons/) for this project.
-
-## Compile it yourself!
-
-LiquidLauncher is using Tauri and is written in the programming language Rust, so make sure that it is installed properly. Instructions can be found on [Rust's website](https://www.rust-lang.org/learn/get-started). It also requires NodeJS and bun.
+Нужны [Rust](https://www.rust-lang.org/learn/get-started) 1.95+, [bun](https://bun.sh) и
+[системные зависимости Tauri](https://tauri.app/start/prerequisites/).
 
 ```sh
-git clone --recurse-submodules https://github.com/CCBlueX/LiquidLauncher
-cd LiquidLauncher/ui
+cd morozilka-launcher/ui
 bun install && bun run build
-bun run launcher dev    # start the launcher
-bun run launcher build  # or build it
+bun run launcher dev    # запустить лаунчер
+bun run launcher build  # собрать установщик
 ```
 
-## Contributing
+## Что осталось от LiquidLauncher
 
-We appreciate contributions. So if you want to support us, feel free to make changes to LiquidLauncher's source code and submit a pull request.
+Под оформлением работает та же логика, что и в LiquidLauncher: запуск игры, аккаунты Microsoft и офлайн, сборки,
+моды, Marketplace и Modrinth.
 
-## Commits
+- Клиент, его сборки, новости, премиум-аккаунт и загрузка логов по-прежнему обслуживаются сервисами LiquidBounce
+  (`api.liquidbounce.net` и другие). Название «Morozilka Client» — это оформление лаунчера; в текстах новостей и
+  списке изменений название клиента заменяется при показе.
+- Если на компьютере уже есть LiquidLauncher, Morozilka Client продолжает использовать его папки настроек и данных,
+  пока у него нет собственного `options.json`: аккаунты, моды и файлы игры остаются на месте. На чистой системе
+  данные хранятся в папке `Morozilka-Client`.
+- Автообновление убрано: оно ставило бы поверх форка оригинальный LiquidLauncher. Загрузка переводов с серверов
+  LiquidBounce тоже убрана, используются переводы из [`ui/src/locales`](ui/src/locales).
 
-`type(scope): subject`, lowercase, no trailing period.
+## Лицензия
 
-`feat` `fix` `refactor` `chore` `docs`
-
-Add a short body when the subject alone leaves the next reader guessing.
+[GNU General Public License v3.0](LICENSE). Исходный код LiquidLauncher © CCBlueX и его авторы; изменения
+Morozilka Client распространяются на тех же условиях. Иконки интерфейса —
+[Clarity Line Icons](https://www.svgrepo.com/collection/clarity-line-icons/).
