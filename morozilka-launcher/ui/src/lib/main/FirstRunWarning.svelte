@@ -20,12 +20,11 @@
     <ButtonSetting
             text={$_("firstRun.quickStart")}
             on:click={() => openUrl("https://liquidbounce.net/docs/get-started")}
-            color="#B83529"
+            kind="plain"
     />
 
     <ButtonSetting
             text={$_("common.continue")}
             on:click={() => dispatch('continue')}
-            color="#4677FF"
     />
 </SettingsContainer>

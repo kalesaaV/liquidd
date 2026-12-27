@@ -20,12 +20,11 @@
     <ButtonSetting
             text={$_("versionWarning.switch")}
             on:click={() => dispatch('switchToLatest')}
-            color="#4677FF"
     />
     <ButtonSetting
             disabled={launchVersionWarningCountdown > 0}
             text={launchVersionWarningCountdown > 0 ? $_("versionWarning.launchAnywayIn", { values: { seconds: launchVersionWarningCountdown } }) : $_("versionWarning.launchAnyway")}
             on:click={() => dispatch('runClientAnyway')}
-            color="#B83529"
+            kind="thaw"
     />
 </SettingsContainer>

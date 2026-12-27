@@ -29,12 +29,12 @@
         font-family: monospace;
         font-size: 13px;
         line-height: 1.45;
-        color: white;
+        color: var(--ice-white);
         user-select: text;
     }
 
     .time, .source, .logger {
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--ice-faint);
     }
 
     .source {
@@ -44,7 +44,7 @@
     }
 
     .source.launcher {
-        color: #4677FF;
+        color: var(--ice-cyan);
     }
 
     .level {
@@ -60,29 +60,29 @@
     }
 
     .message.frame {
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--ice-faint);
         word-break: break-all;
     }
 
     .info .level {
-        color: #60b675;
+        color: var(--mint);
     }
 
     .warn .level {
-        color: #ff9800;
+        color: var(--amber);
     }
 
     .error .level, .fatal .level, .error .message, .fatal .message {
-        color: #ff4444;
+        color: var(--thaw);
     }
 
     .debug .level, .trace .level, .debug .message, .trace .message {
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--ice-faint);
     }
 
     mark {
         color: inherit;
-        background-color: rgba(70, 119, 255, 0.5);
+        background-color: rgba(0, 229, 255, 0.35);
         border-radius: 2px;
     }
 </style>

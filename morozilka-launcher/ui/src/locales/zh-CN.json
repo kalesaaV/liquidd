@@ -24,12 +24,8 @@
   },
   "errors": {
     "options": "无法加载启动器设置",
-    "api": "无法连接到 LiquidBounce API",
+    "api": "无法连接到 Morozilka Client API",
     "system": "你的系统配置似乎有问题。\n\n{error}"
-  },
-  "update": {
-    "failedTitle": "启动器更新失败",
-    "failed": "启动器无法自动更新，将在下次启动时重试。\n\n{error}"
   },
   "main": {
     "welcome": "欢迎回来，{name}。",
@@ -39,8 +35,6 @@
   "progress": {
     "startingClient": "正在启动客户端...",
     "refreshingSession": "正在刷新 Minecraft 会话...",
-    "updatingLauncher": "正在将启动器更新到 v{version}...",
-    "installingUpdate": "正在安装更新...",
     "loadingVersionManifest": "正在加载版本清单...",
     "loadingVersionProfile": "正在加载版本配置...",
     "installingAddon": "正在安装附加组件 {name}",
@@ -80,6 +74,7 @@
       "concurrentDownloads": "并发下载数",
       "connectionsSuffix": " 个连接",
       "keepLauncherOpen": "保持启动器运行",
+      "sound": "界面音效",
       "signOut": "退出 Minecraft 账号",
       "clearData": "清除数据",
       "dataCleared": "数据已清除。",
@@ -113,11 +108,11 @@
       "manageAccount": "管理账号",
       "logout": "退出登录",
       "description": "升级 Premium 不仅能支持客户端的持续开发，还能获得披风，并可跳过启动器中的广告。",
-      "login": "使用 LiquidBounce 账号登录",
+      "login": "使用 Morozilka Client 账号登录",
       "loginFailed": "客户端账号验证失败：{error}",
       "logoutFailed": "退出客户端账号失败：{error}"
     },
-    "liquidBounceAccount": {
+    "clientAccount": {
       "username": "用户名",
       "donatorPerks": "捐赠者特权",
       "active": "已激活",
@@ -157,7 +152,7 @@
     "downloads": "{count, plural, other {# 次下载}}",
     "notFor": "不适用于 {version}",
     "offline": "无法检查市场：{error}",
-    "restart": "重启 LiquidBounce 以应用 {count, plural, other {# 项更改}}。",
+    "restart": "重启 Morozilka Client 以应用 {count, plural, other {# 项更改}}。",
     "removeQuestion": "要移除 {name} 吗？没有它，{names} 将无法正常工作。",
     "screenshots": "截图",
     "versions": "版本",
@@ -184,7 +179,7 @@
   "facts": {
     "blatantOrCloset": {
       "title": "Blatant 还是 Closet，由你决定！",
-      "description": "LiquidBounce 内置大量 Blatant 和 Closet 作弊功能，是完美的一站式客户端。"
+      "description": "Morozilka Client 内置大量 Blatant 和 Closet 作弊功能，是完美的一站式客户端。"
     },
     "multiVersion": {
       "title": "多版本支持",
@@ -192,27 +187,23 @@
     },
     "multiServer": {
       "title": "多服务器支持",
-      "description": "LiquidBounce 为众多服务器提供功能和绕过方案。"
+      "description": "Morozilka Client 为众多服务器提供功能和绕过方案。"
     },
     "autoConfig": {
       "title": "自动配置系统",
-      "description": "加入知名服务器时，LiquidBounce 的自动配置系统会自动为你应用最佳设置。"
+      "description": "加入知名服务器时，Morozilka Client 的自动配置系统会自动为你应用最佳设置。"
     },
     "customizable": {
       "title": "高度可定制",
-      "description": "LiquidBounce 的界面完全可定制，你可以按自己的喜好更换整个界面。"
-    },
-    "downloads": {
-      "title": "累计 {count, number} 次下载",
-      "description": "LiquidBounce 是有史以来最受欢迎的作弊客户端之一。"
+      "description": "Morozilka Client 的界面完全可定制，你可以按自己的喜好更换整个界面。"
     },
     "openSource": {
       "title": "免费且开源",
-      "description": "LiquidBounce 的源代码公开可用。"
+      "description": "Morozilka Client 的源代码公开可用。"
     },
     "scriptApi": {
       "title": "ScriptAPI",
-      "description": "LiquidBounce 的 Script API 让用户可以编写自己的模块和命令。"
+      "description": "Morozilka Client 的 Script API 让用户可以编写自己的模块和命令。"
     }
   },
   "login": {
@@ -250,7 +241,7 @@
     },
     "terminate": "终止",
     "log": "日志",
-    "launch": "启动 LiquidBounce"
+    "launch": "启动"
   },
   "errorScreen": {
     "title": "发生错误",
@@ -260,20 +251,20 @@
     "contactSupport": "联系支持"
   },
   "firstRun": {
-    "title": "欢迎使用 LiquidBounce！",
-    "description": "首次启动或 LiquidBounce 有新版本时，会弹出一个下载窗口。这是我们为客户端获取广告收入的方式。如果你不想看到广告，可以购买 LiquidBounce Premium。你也可以查看快速入门指南，了解 LiquidBounce 的使用技巧。",
+    "title": "欢迎使用 Morozilka Client！",
+    "description": "首次启动或 Morozilka Client 有新版本时，会弹出一个下载窗口。这是我们为客户端获取广告收入的方式。如果你不想看到广告，可以购买 Morozilka Client Premium。你也可以查看快速入门指南，了解 Morozilka Client 的使用技巧。",
     "quickStart": "快速入门指南"
   },
   "versionWarning": {
     "title": "你即将启动一个不受支持的版本！",
-    "description": "所选的 LiquidBounce 版本已不再获得官方支持。我们建议切换到最新版本，它支持 1.7 及以上的所有 Minecraft 版本。",
+    "description": "所选的 Morozilka Client 版本已不再获得官方支持。我们建议切换到最新版本，它支持 1.7 及以上的所有 Minecraft 版本。",
     "switch": "切换到最新版本",
     "launchAnyway": "仍然启动",
     "launchAnywayIn": "仍然启动（{seconds}）"
   },
   "insecure": {
     "title": "安全警告",
-    "message": "LiquidLauncher 无法连接到安全的（HTTPS）API 端点，但可以连接到不安全的（HTTP）端点。",
+    "message": "Morozilka Client 无法连接到安全的（HTTPS）API 端点，但可以连接到不安全的（HTTP）端点。",
     "risks": "安全风险：",
     "riskUnencrypted": "你的连接未加密，网络中的其他人可能看到其内容",
     "riskIntercepted": "收发的数据可能被恶意人员截获或篡改",

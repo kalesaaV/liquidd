@@ -20,10 +20,10 @@
 <style>
     .select {
         width: 100%;
-        background-color: rgba(0, 0, 0, .26);
+        background-color: var(--ice-inset);
         border: none;
-        border-bottom: solid 1px #4677FF;
-        color: white;
+        border-bottom: solid 1px var(--ice-cyan-deep);
+        color: var(--ice-white);
         font-family: "Inter", sans-serif;
         padding: 5px;
         border-radius: 3px;
@@ -31,13 +31,13 @@
     }
 
     .title {
-        color: white;
+        color: var(--ice-white);
         margin-bottom: 5px;
     }
 
     .select-setting option {
-        background-color: white;
-        color: black;
+        background-color: var(--ice-deep);
+        color: var(--ice-white);
         font-family: monospace;
     }
 </style>

@@ -1,11 +1,10 @@
 <script>
     import {invoke} from "@tauri-apps/api/core";
-    import {listen} from "@tauri-apps/api/event";
-    import {message} from "@tauri-apps/plugin-dialog";
     import {exit} from "@tauri-apps/plugin-process";
     import {onMount} from "svelte";
     import {_} from "svelte-i18n";
-    import {bundled, languages, useLanguage} from "../i18n.js";
+    import {useLanguage} from "../i18n.js";
+    import {soundEnabled} from "../freezer.js";
     import MainScreen from "./main/MainScreen.svelte";
     import LoginScreen from "./login/LoginScreen.svelte";
     import LoadingScreen from "./main/LoadingScreen.svelte";
@@ -20,47 +19,10 @@
     let systemLocale = null;
 
     $: if (options) useLanguage(options.launcher.language ?? systemLocale);
+    $: if (options) soundEnabled.set(options.launcher.soundEnabled ?? true);
 
     // Asks if the user allows non-secure connections
     let allowNonSecure = false;
-
-    // Set once the launcher starts updating itself, drives the splash progress bar
-    let updateProgress = null;
-
-    async function handleUpdate() {
-        const unlisten = await listen("progress-update", (event) => {
-            const { type, value } = event.payload;
-            updateProgress ??= { value: 0, max: 0, label: null, speed: 0 };
-
-            switch (type) {
-                case "max":
-                    updateProgress.max = value;
-                    break;
-                case "progress":
-                    updateProgress.value = value;
-                    break;
-                case "label":
-                    updateProgress.label = value;
-                    break;
-                case "speed":
-                    updateProgress.speed = value;
-                    break;
-            }
-        });
-
-        try {
-            await invoke("check_for_updates");
-        } catch (e) {
-            console.error("Update process failed:", e);
-            await message($_("update.failed", { values: { error: `${e}` } }), {
-                title: $_("update.failedTitle"),
-                kind: "error"
-            });
-        } finally {
-            unlisten();
-            updateProgress = null;
-        }
-    }
 
     async function setupOptions() {
         try {
@@ -114,16 +76,9 @@
         }
     }
 
-    async function setupLanguages() {
-        const downloaded = await invoke("get_languages");
-        const unlisted = bundled.filter(language => !downloaded.some(({code}) => code === language.code));
-        languages.set([...unlisted, ...downloaded]);
-        await useLanguage(options.launcher.language ?? systemLocale);
-    }
-
     onMount(async () => {
         await setupOptions();
-        await Promise.all([handleUpdate(), setupClient(), checkSystem(), setupLanguages()]);
+        await Promise.all([setupClient(), checkSystem()]);
         loading = false;
     });
 </script>
@@ -132,7 +87,7 @@
     {#if error}
         <ErrorScreen {error} />
     {:else if loading || !client}
-        <LoadingScreen progressState={updateProgress} />
+        <LoadingScreen />
     {:else if client && !client.is_secure && !allowNonSecure}
         <NonSecureConnectionScreen
             on:allowNonSecure={() => {

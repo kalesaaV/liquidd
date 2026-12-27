@@ -25,7 +25,7 @@
 
 <div class="launch-area">
     <div class="version-info">
-        <div class="banner" style="background-image: linear-gradient(to bottom, transparent, #4677ffc5), url({versionInfo.bannerUrl});">
+        <div class="banner" style="background-image: linear-gradient(to bottom, transparent 35%, rgba(6, 11, 20, 0.88)), url({versionInfo.bannerUrl});">
             <div class="title">{versionInfo.title}</div>
             <div class="date">{versionInfo.date}</div>
         </div>
@@ -41,13 +41,12 @@
 
     {#if instance}
         <div class="running-button-wrapper">
-            <ButtonLaunchArea text={$_("launch.terminate")} active={true} on:click={() => dispatch("terminate")} /> 
-            <ButtonLaunchArea text={$_("launch.log")} active={false} on:click={() => dispatch("showClientLog")} />  
+            <ButtonLaunchArea text={$_("launch.terminate")} kind="thaw" on:click={() => dispatch("terminate")} />
+            <ButtonLaunchArea text={$_("launch.log")} kind="plain" on:click={() => dispatch("showClientLog")} />
         </div>
     {:else}
         <ButtonLaunchArea
                 text={$_("launch.launch")}
-                active={false}
                 disabled={!canLaunch}
                 on:click={() => dispatch("launch")}
         />
@@ -60,13 +59,18 @@
         display: flex;
         row-gap: 20px;
         max-height: 100%;
+        /* Room for the glow of the cryo switch. */
+        margin: -10px;
+        padding: 10px;
         overflow: hidden;
     }
 
     .version-info .banner {
         border-radius: 12px;
+        border: 1px solid var(--glass-border);
         height: 100px;
         background-size: cover;
+        background-position: center;
         overflow: hidden;
         position: relative;
         display: flex;
@@ -74,17 +78,19 @@
     }
 
     .version-info .banner .title {
-        font-weight: 800;
-        color: white;
-        font-size: 18px;
-        margin: 10px 20px;
+        font-weight: 600;
+        color: var(--ice-white);
+        font-size: 17px;
+        margin: 10px 16px;
+        text-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
     }
 
     .version-info .date {
         font-size: 12px;
         padding: 5px 12px;
-        background-color: rgba(0, 0, 0, .58);
-        color: white;
+        background-color: rgba(6, 11, 20, 0.7);
+        border: 1px solid var(--ice-line);
+        color: var(--ice-blue);
         border-radius: 4px;
         position: absolute;
         top: 8px;
@@ -95,7 +101,7 @@
         flex: 1;
         min-height: 64px;
         font-size: 12px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         overflow: auto;
         white-space: pre-line;
         font-family: "Inter", sans-serif;

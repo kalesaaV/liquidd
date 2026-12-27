@@ -2,7 +2,7 @@
     import {fly} from "svelte/transition";
     import {_} from "svelte-i18n";
 
-    const facts = ["blatantOrCloset", "multiVersion", "multiServer", "autoConfig", "customizable", "downloads", "openSource", "scriptApi"];
+    const facts = ["blatantOrCloset", "multiVersion", "multiServer", "autoConfig", "customizable", "openSource", "scriptApi"];
 
     let currentFact = 0;
 
@@ -30,7 +30,7 @@
 <div class="wrapper">
     {#key currentFact}
         <div class="fact" in:fly={{duration: 200, x: 50}} out:fly={{duration: 200, x: -50}}>
-            <div class="title">{$_(`facts.${facts[currentFact]}.title`, { values: { count: 6000000 } })}</div>
+            <div class="title">{$_(`facts.${facts[currentFact]}.title`)}</div>
             <div class="description">{$_(`facts.${facts[currentFact]}.description`)}</div>
             <div class="buttons-wrapper">
                 <button
@@ -70,13 +70,17 @@
 
     .title {
         font-size: 40px;
-        color: white;
         font-weight: 600;
+        background: linear-gradient(180deg, var(--ice-white) 30%, var(--ice-blue) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.25));
     }
 
     .description {
         font-size: 18px;
-        color: rgba(255, 255, 255, 0.5);
+        color: var(--ice-dim);
     }
 
     .buttons-wrapper {
@@ -88,16 +92,18 @@
         height: 44px;
         width: 44px;
         border-radius: 50%;
-        border: solid 2px rgba(255, 255, 255, 0.5);
-        background-color: transparent;
+        border: solid 1px var(--glass-border);
+        background-color: var(--ice-inset);
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: ease background-color 0.2s;
+        transition: ease background-color 0.2s, ease border-color 0.2s, ease box-shadow 0.2s;
         cursor: pointer;
     }
 
     .button-switch-fact:hover {
-        background-color: rgba(255, 255, 255, 0.1);
+        background-color: rgba(0, 229, 255, 0.14);
+        border-color: var(--ice-cyan);
+        box-shadow: var(--cryo-glow);
     }
 </style>

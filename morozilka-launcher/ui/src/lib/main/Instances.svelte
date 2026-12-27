@@ -42,7 +42,7 @@
             </label>
             {#if isChosen && !choice}
                 <button class="versions" type="button" on:click={() => dispatch("showVersionSelect")} transition:slide={{duration}}>
-                    <img src="img/icon/icon-version-lb.png" alt="LiquidBounce">
+                    <img src="img/logo.svg" alt="Morozilka Client">
                     <span>{lbVersion}</span>
                     <img src="img/icon/icon-version-mc.png" alt="Minecraft">
                     <span>1.7 - {mcVersion}</span>
@@ -50,7 +50,7 @@
                 </button>
             {:else if isChosen}
                 <div class="versions" transition:slide={{duration}}>
-                    <img src="img/icon/icon-version-lb.png" alt="LiquidBounce">
+                    <img src="img/logo.svg" alt="Morozilka Client">
                     <span>{choice.lbVersion}</span>
                 </div>
             {/if}
@@ -78,23 +78,24 @@
     }
 
     .card {
-        background-color: rgba(0, 0, 0, .26);
-        border: solid 1px transparent;
-        border-radius: 6px;
-        transition: ease border-color .2s, ease background-color .2s;
+        background-color: var(--ice-inset);
+        border: solid 1px var(--ice-line);
+        border-radius: 8px;
+        transition: ease border-color .2s, ease background-color .2s, ease box-shadow .2s;
     }
 
     .card:hover {
-        border-color: rgba(70, 119, 255, .5);
+        border-color: rgba(0, 229, 255, .5);
     }
 
     .card.chosen {
-        border-color: #4677FF;
-        background-color: rgba(70, 119, 255, .16);
+        border-color: var(--ice-cyan);
+        background-color: rgba(0, 229, 255, .1);
+        box-shadow: 0 0 14px rgba(0, 229, 255, .2), inset 0 0 12px rgba(0, 229, 255, .08);
     }
 
     .card:has(:focus-visible) {
-        outline: solid 2px white;
+        outline: solid 2px var(--ice-white);
         outline-offset: -2px;
     }
 
@@ -116,7 +117,7 @@
 
     .title {
         font-size: 12px;
-        color: white;
+        color: var(--ice-white);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -128,7 +129,7 @@
 
     .identity, .state, .pid {
         font-size: 10px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .identity {
@@ -152,7 +153,7 @@
         border: none;
         font-family: "Inter", sans-serif;
         font-size: 12px;
-        color: white;
+        color: var(--ice-white);
         text-align: left;
         cursor: pointer;
     }

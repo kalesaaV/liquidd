@@ -20,18 +20,18 @@
     }
 
     .title {
-        color: white;
+        color: var(--ice-white);
         margin-bottom: 5px;
     }
 
     .wrapped-settings {
-        background-color: rgba(0, 0, 0, 0.26);
+        background-color: var(--ice-inset);
         border-radius: 6px;
     }
 
     .wrapped-settings:not(:empty) {
         padding: 10px;
-        border-bottom: solid 1px #4677ff;
+        border-bottom: solid 1px var(--ice-cyan-deep);
         display: grid;
         grid-template-rows: max-content;
         row-gap: 5px;

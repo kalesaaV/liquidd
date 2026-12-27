@@ -8,6 +8,6 @@
 
 <style>
     .description {
-        color: white;
+        color: var(--ice-white);
     }
 </style>

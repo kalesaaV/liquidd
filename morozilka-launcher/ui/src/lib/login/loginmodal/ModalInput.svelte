@@ -17,14 +17,21 @@
     .wrapper {
         display: grid;
         grid-template-columns: max-content 1fr;
-        background-color: rgba(0, 0, 0, .26);
+        background-color: var(--ice-inset);
+        border: 1px solid var(--ice-line);
         padding: 8px;
-        border-radius: 6px;
+        border-radius: 8px;
         column-gap: 14px;
+        transition: ease border-color .2s, ease box-shadow .2s;
+    }
+
+    .wrapper:focus-within {
+        border-color: var(--ice-cyan);
+        box-shadow: 0 0 14px rgba(0, 229, 255, 0.3);
     }
 
     .icon {
-        background-color: #4677FF;
+        background: var(--cryo-gradient);
         height: 38px;
         width: 38px;
         border-radius: 6px;
@@ -38,6 +45,12 @@
         border: none;
         font-size: 16px;
         font-family: "Inter", sans-serif;
-        color: white;
+        color: var(--ice-white);
+        min-width: 0;
+    }
+
+    /* The wrapper shows the focus. */
+    .input:focus {
+        box-shadow: none;
     }
 </style>

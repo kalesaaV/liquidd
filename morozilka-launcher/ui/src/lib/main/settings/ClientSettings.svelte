@@ -203,8 +203,8 @@
         {@const offline = notice.kind === "offline" ? $_("marketplace.offline", { values: { error: notice.error } }) : null}
         <SettingWrapper title={$_("settings.client.build")}>
             <ItemRow
-                    icon="img/icon/icon-version-lb.png"
-                    name={library.liquidbounce ? `LiquidBounce ${library.liquidbounce} · Minecraft ${library.minecraft}` : offline}
+                    icon="img/logo.svg"
+                    name={library.liquidbounce ? `Morozilka Client ${library.liquidbounce} · Minecraft ${library.minecraft}` : offline}
                     description={!selection ? null : selection.latest
                         ? $_(selection.release ? "builds.latestRelease" : "builds.latestNightly")
                         : `${$shortDate(selection.date)} · ${selection.commit}`}
@@ -300,11 +300,11 @@
 
     .empty {
         font-size: 12px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .strong {
-        color: white;
+        color: var(--ice-white);
         white-space: normal;
         word-break: break-word;
     }

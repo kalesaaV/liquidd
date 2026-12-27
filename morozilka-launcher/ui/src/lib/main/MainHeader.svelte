@@ -1,11 +1,9 @@
 <script>
     import TitleBar from "../common/TitleBar.svelte";
-    import Logo from "../common/Logo.svelte";
     import StatusBar from "./statusbar/StatusBar.svelte";
     import TextStatus from "./statusbar/TextStatus.svelte";
     import ProgressStatus from "./statusbar/ProgressStatus.svelte";
     import Account from "./Account.svelte";
-    import ButtonClose from "../common/ButtonClose.svelte";
     import {_} from "svelte-i18n";
 
     export let account;
@@ -14,7 +12,6 @@
 </script>
 
 <TitleBar>
-    <Logo />
     <StatusBar>
         {#if !running}
             <TextStatus
@@ -25,10 +22,10 @@
         {/if}
     </StatusBar>
     <Account
+            slot="end"
             username={account?.name}
             uuid={account?.id}
             accountType={account?.type}
             on:showSettings
     />
-    <ButtonClose />
 </TitleBar>

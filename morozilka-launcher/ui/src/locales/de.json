@@ -24,12 +24,8 @@
   },
   "errors": {
     "options": "Die Launcher-Einstellungen konnten nicht geladen werden",
-    "api": "Keine Verbindung zur LiquidBounce-API",
+    "api": "Keine Verbindung zur Morozilka Client-API",
     "system": "Mit der Konfiguration deines Systems scheint etwas nicht zu stimmen.\n\n{error}"
-  },
-  "update": {
-    "failedTitle": "Launcher-Update fehlgeschlagen",
-    "failed": "Der Launcher konnte sich nicht updaten und versucht es beim nächsten Start erneut.\n\n{error}"
   },
   "main": {
     "welcome": "Willkommen zurück, {name}.",
@@ -39,8 +35,6 @@
   "progress": {
     "startingClient": "Client wird gestartet...",
     "refreshingSession": "Minecraft-Session wird erneuert...",
-    "updatingLauncher": "Launcher wird auf v{version} geupdatet...",
-    "installingUpdate": "Update wird installiert...",
     "loadingVersionManifest": "Versionsmanifest wird geladen...",
     "loadingVersionProfile": "Versionsprofil wird geladen...",
     "installingAddon": "Add-on {name} wird installiert",
@@ -80,6 +74,7 @@
       "concurrentDownloads": "Gleichzeitige Downloads",
       "connectionsSuffix": " Verbindungen",
       "keepLauncherOpen": "Launcher geöffnet lassen",
+      "sound": "Interface-Sounds",
       "signOut": "Aus dem Minecraft-Account ausloggen",
       "clearData": "Daten löschen",
       "dataCleared": "Daten gelöscht.",
@@ -113,11 +108,11 @@
       "manageAccount": "Account verwalten",
       "logout": "Ausloggen",
       "description": "Mit Premium unterstützt du nicht nur die Weiterentwicklung des Clients, sondern bekommst auch ein Cape und kannst die Werbung im Launcher überspringen.",
-      "login": "Mit LiquidBounce-Account einloggen",
+      "login": "Mit Morozilka Client-Account einloggen",
       "loginFailed": "Login mit dem Client-Account fehlgeschlagen: {error}",
       "logoutFailed": "Logout vom Client-Account fehlgeschlagen: {error}"
     },
-    "liquidBounceAccount": {
+    "clientAccount": {
       "username": "Benutzername",
       "donatorPerks": "Donator-Perks",
       "active": "Aktiv",
@@ -157,7 +152,7 @@
     "downloads": "{count, plural, one {# Download} other {# Downloads}}",
     "notFor": "Nicht für {version}",
     "offline": "Der Marketplace konnte nicht geprüft werden: {error}",
-    "restart": "Starte LiquidBounce neu, um {count, plural, one {# Änderung} other {# Änderungen}} zu übernehmen.",
+    "restart": "Starte Morozilka Client neu, um {count, plural, one {# Änderung} other {# Änderungen}} zu übernehmen.",
     "removeQuestion": "{name} entfernen? Ohne {name} {count, plural, one {funktioniert} other {funktionieren}} {names} nicht mehr.",
     "screenshots": "Screenshots",
     "versions": "Versionen",
@@ -184,7 +179,7 @@
   "facts": {
     "blatantOrCloset": {
       "title": "Blatant oder Closet Cheating – du entscheidest!",
-      "description": "LiquidBounce bringt viele Blatant- und Closet-Cheats mit und ist damit der perfekte All-in-one-Client."
+      "description": "Morozilka Client bringt viele Blatant- und Closet-Cheats mit und ist damit der perfekte All-in-one-Client."
     },
     "multiVersion": {
       "title": "Multi-Version-Support",
@@ -192,27 +187,23 @@
     },
     "multiServer": {
       "title": "Multi-Server-Support",
-      "description": "LiquidBounce bietet Funktionen und Bypasses für viele verschiedene Server."
+      "description": "Morozilka Client bietet Funktionen und Bypasses für viele verschiedene Server."
     },
     "autoConfig": {
       "title": "Auto-Config-System",
-      "description": "Das Auto-Config-System von LiquidBounce wendet automatisch die besten Einstellungen an, wenn du einem bekannten Server beitrittst."
+      "description": "Das Auto-Config-System von Morozilka Client wendet automatisch die besten Einstellungen an, wenn du einem bekannten Server beitrittst."
     },
     "customizable": {
       "title": "Anpassbar",
-      "description": "Die UI von LiquidBounce ist komplett anpassbar. Du kannst die gesamte UI nach deinem Geschmack austauschen."
-    },
-    "downloads": {
-      "title": "{count, number} Downloads insgesamt",
-      "description": "LiquidBounce ist einer der beliebtesten Hacked Clients aller Zeiten."
+      "description": "Die UI von Morozilka Client ist komplett anpassbar. Du kannst die gesamte UI nach deinem Geschmack austauschen."
     },
     "openSource": {
       "title": "Kostenlos & Open Source",
-      "description": "Der Quellcode von LiquidBounce ist öffentlich verfügbar."
+      "description": "Der Quellcode von Morozilka Client ist öffentlich verfügbar."
     },
     "scriptApi": {
       "title": "Script-API",
-      "description": "Mit der Script-API von LiquidBounce kannst du eigene Module und Commands schreiben."
+      "description": "Mit der Script-API von Morozilka Client kannst du eigene Module und Commands schreiben."
     }
   },
   "login": {
@@ -250,7 +241,7 @@
     },
     "terminate": "Beenden",
     "log": "Log",
-    "launch": "LiquidBounce starten"
+    "launch": "Starten"
   },
   "errorScreen": {
     "title": "Ein Fehler ist aufgetreten",
@@ -260,20 +251,20 @@
     "contactSupport": "Support kontaktieren"
   },
   "firstRun": {
-    "title": "Willkommen bei LiquidBounce!",
-    "description": "Beim ersten Start oder wenn ein neues Update von LiquidBounce verfügbar ist, erscheint ein Download-Fenster. So erzielen wir Werbeeinnahmen für den Client. Wenn du keine Werbung sehen möchtest, kannst du LiquidBounce Premium kaufen. Schau dir auch die Schnellstartanleitung an, um Tipps zur Nutzung von LiquidBounce zu bekommen.",
+    "title": "Willkommen bei Morozilka Client!",
+    "description": "Beim ersten Start oder wenn ein neues Update von Morozilka Client verfügbar ist, erscheint ein Download-Fenster. So erzielen wir Werbeeinnahmen für den Client. Wenn du keine Werbung sehen möchtest, kannst du Morozilka Client Premium kaufen. Schau dir auch die Schnellstartanleitung an, um Tipps zur Nutzung von Morozilka Client zu bekommen.",
     "quickStart": "Schnellstartanleitung"
   },
   "versionWarning": {
     "title": "Du startest gleich eine nicht unterstützte Version!",
-    "description": "Die gewählte Version von LiquidBounce wird nicht mehr offiziell unterstützt. Wir empfehlen, zur neuesten Version zu wechseln, die mit allen Minecraft-Versionen ab 1.7 funktioniert.",
+    "description": "Die gewählte Version von Morozilka Client wird nicht mehr offiziell unterstützt. Wir empfehlen, zur neuesten Version zu wechseln, die mit allen Minecraft-Versionen ab 1.7 funktioniert.",
     "switch": "Zur neuesten Version wechseln",
     "launchAnyway": "Trotzdem starten",
     "launchAnywayIn": "Trotzdem starten ({seconds})"
   },
   "insecure": {
     "title": "Sicherheitswarnung",
-    "message": "LiquidLauncher kann sich nicht mit dem sicheren (HTTPS) API-Endpunkt verbinden, wohl aber mit einem unsicheren (HTTP) Endpunkt.",
+    "message": "Morozilka Client kann sich nicht mit dem sicheren (HTTPS) API-Endpunkt verbinden, wohl aber mit einem unsicheren (HTTP) Endpunkt.",
     "risks": "Sicherheitsrisiken:",
     "riskUnencrypted": "Deine Verbindung ist nicht verschlüsselt und kann für andere in deinem Netzwerk sichtbar sein",
     "riskIntercepted": "Gesendete und empfangene Daten können von Angreifern abgefangen oder verändert werden",

@@ -78,7 +78,7 @@
         border: none;
         border-radius: 6px;
         overflow: hidden;
-        background-color: rgba(0, 0, 0, .26);
+        background-color: var(--ice-inset);
         cursor: zoom-in;
     }
 
@@ -100,7 +100,7 @@
         justify-content: center;
         border: none;
         border-radius: 50%;
-        background-color: rgba(0, 0, 0, .6);
+        background-color: rgba(6, 11, 20, .7);
         cursor: pointer;
         opacity: 0;
         transition: ease opacity .2s;
@@ -128,7 +128,7 @@
         gap: 10px;
         margin-top: 5px;
         font-size: 12px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .viewer {
@@ -142,10 +142,10 @@
         gap: 10px;
         padding: 40px;
         border: none;
-        background-color: rgba(0, 0, 0, .85);
+        background-color: rgba(6, 11, 20, .9);
         font-family: "Inter", sans-serif;
         font-size: 14px;
-        color: white;
+        color: var(--ice-white);
         cursor: zoom-out;
     }
 

@@ -174,13 +174,13 @@
     }
 
     .name {
-        color: white;
+        color: var(--ice-white);
         font-size: 16px;
     }
 
     .meta, .summary, .muted {
         font-size: 12px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .meta {
@@ -200,21 +200,21 @@
     }
 
     .version {
-        color: white;
+        color: var(--ice-white);
     }
 
     .version.dim {
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .tag {
         font-size: 12px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         text-align: right;
         white-space: nowrap;
     }
 
     .tag.strong {
-        color: white;
+        color: var(--ice-white);
     }
 </style>

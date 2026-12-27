@@ -1,7 +1,7 @@
 <script>
     import ToggleSetting from "../../settings/ToggleSetting.svelte";
     import SettingWrapper from "../../settings/SettingWrapper.svelte";
-    import LiquidBounceAccount from "../../settings/LiquidBounceAccount.svelte";
+    import ClientAccount from "../../settings/ClientAccount.svelte";
     import Description from "../../settings/Description.svelte";
     import ButtonSetting from "../../settings/ButtonSetting.svelte";
     import {invoke} from "@tauri-apps/api/core";
@@ -43,7 +43,7 @@
 
 {#if clientAccount}
     <SettingWrapper title={$_("settings.premium.accountInformation")}>
-        <LiquidBounceAccount account={clientAccount} />
+        <ClientAccount account={clientAccount} />
     </SettingWrapper>
 
     {#if !clientAccount.premium}
@@ -55,12 +55,11 @@
     <ButtonSetting
             text={$_("settings.premium.manageAccount")}
             on:click={() => openUrl("https://user.liquidbounce.net")}
-            color="#4677FF"
     />
     <ButtonSetting
             text={$_("settings.premium.logout")}
             on:click={logout}
-            color="#B83529"
+            kind="thaw"
     />
 {:else}
     <Description
@@ -70,6 +69,5 @@
     <ButtonSetting
             text={$_("settings.premium.login")}
             on:click={login}
-            color="#4677FF"
     />
 {/if}

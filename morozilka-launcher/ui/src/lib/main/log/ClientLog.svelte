@@ -15,10 +15,10 @@
     let query = "";
 
     const filters = [
-        { key: "error", levels: ["FATAL", "ERROR"], color: "#ff4444", shown: true },
-        { key: "warn", levels: ["WARN"], color: "#ff9800", shown: true },
-        { key: "info", levels: ["INFO"], color: "#60b675", shown: true },
-        { key: "debug", levels: ["DEBUG", "TRACE"], color: "rgba(255, 255, 255, 0.7)", shown: true },
+        { key: "error", levels: ["FATAL", "ERROR"], color: "var(--thaw)", shown: true },
+        { key: "warn", levels: ["WARN"], color: "var(--amber)", shown: true },
+        { key: "info", levels: ["INFO"], color: "var(--mint)", shown: true },
+        { key: "debug", levels: ["DEBUG", "TRACE"], color: "rgba(186, 230, 253, 0.8)", shown: true },
     ];
 
     $: pattern = query ? new RegExp("(" + query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i") : null;
@@ -106,7 +106,7 @@
 
     <div class="settings">
         <ToggleSetting title={$_("log.autoScroll")} disabled={false} bind:value={autoScroll} />
-        <ButtonSetting text={$_("log.upload")} color="#4677FF" small on:click={handleUploadSetting}></ButtonSetting>
+        <ButtonSetting text={$_("log.upload")} small on:click={handleUploadSetting}></ButtonSetting>
     </div>
 </div>
 
@@ -118,14 +118,16 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 0.58);
-        backdrop-filter: blur(10px);
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
         padding: 25px;
-        border-radius: 6px;
+        border-radius: 12px;
         z-index: 1000;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--glass-shadow), 0 0 40px rgba(0, 180, 216, 0.18);
     }
 
     .settings {
@@ -150,7 +152,9 @@
 
     .title {
         font-size: 16px;
-        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--ice-white);
     }
 
     .filters {
@@ -179,9 +183,9 @@
     .filter span {
         display: block;
         padding: 3px 8px;
-        border: solid 1px rgba(255, 255, 255, 0.15);
+        border: solid 1px var(--ice-line);
         border-radius: 4px;
-        color: rgba(255, 255, 255, 0.45);
+        color: var(--ice-faint);
         font-size: 12px;
         cursor: pointer;
     }
@@ -192,7 +196,7 @@
     }
 
     .filter input:focus-visible + span {
-        outline: solid 1px #4677FF;
+        outline: solid 1px var(--ice-cyan);
     }
 
     .button-hide {

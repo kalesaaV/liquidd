@@ -218,12 +218,17 @@
     bind:value={options.launcher.keepLauncherOpen}
 />
 
+<ToggleSetting
+    title={$_("settings.general.sound")}
+    disabled={false}
+    bind:value={options.launcher.soundEnabled}
+/>
+
 <ButtonSetting
     text={$_("settings.general.signOut")}
     on:click={logout}
-    color="#4677FF"
 />
 
-<ButtonSetting text={$_("settings.general.clearData")} on:click={clearData} color="#B83529" />
+<ButtonSetting text={$_("settings.general.clearData")} on:click={clearData} kind="thaw" />
 
 <LauncherVersion version={launcherVersion} />

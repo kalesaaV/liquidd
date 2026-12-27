@@ -36,7 +36,7 @@
         align-items: center;
         column-gap: 10px;
         overflow: hidden;
-        background: linear-gradient(to left, rgba(0, 0, 0, .36) 50%, #4677ff 50%);
+        background: linear-gradient(to left, var(--ice-inset-strong) 50%, var(--ice-cyan-deep) 50%);
         background-size: 200% 100%;
         background-position: right bottom;
         will-change: background-position;
@@ -59,13 +59,13 @@
     }
     
     .icon-only:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(125, 211, 252, 0.2);
     }
 
     .icon {
         height: 25px;
         width: 25px;
-        background-color: #4677FF;
+        background: var(--cryo-gradient);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -82,6 +82,6 @@
     .text {
         font-size: 14px;
         font-weight: 500;
-        color: white;
+        color: var(--ice-white);
     }
 </style>

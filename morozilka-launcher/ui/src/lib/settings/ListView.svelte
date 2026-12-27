@@ -92,6 +92,6 @@
     .aside {
         font-size: 12px;
         line-height: 17px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 </style>

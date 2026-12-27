@@ -1,6 +1,6 @@
 .range-setting .noUi-handle {
-    background-color: #4677ff;
-    box-shadow: unset;
+    background-color: var(--ice-cyan);
+    box-shadow: 0 0 8px var(--ice-cyan);
     border: none;
     border-radius: 50%;
     height: 12px !important;
@@ -17,10 +17,10 @@
     margin: 10px 0;
     height: 2px;
     border: none;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(125, 211, 252, 0.2);
     box-shadow: unset;
 }
 
 .range-setting .noUi-connect {
-    background-color: #4677ff;
+    background-color: var(--ice-cyan);
 }

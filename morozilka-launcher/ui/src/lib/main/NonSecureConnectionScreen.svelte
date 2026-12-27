@@ -2,8 +2,6 @@
     import {createEventDispatcher} from "svelte";
     import VerticalFlexWrapper from "../common/VerticalFlexWrapper.svelte";
     import TitleBar from "../common/TitleBar.svelte";
-    import Logo from "../common/Logo.svelte";
-    import ButtonClose from "../common/ButtonClose.svelte";
     import {openUrl} from "@tauri-apps/plugin-opener";
     import ButtonSetting from "../settings/ButtonSetting.svelte";
     import {_} from "svelte-i18n";
@@ -20,10 +18,7 @@
 </script>
 
 <VerticalFlexWrapper blur={false}>
-    <TitleBar>
-        <Logo />
-        <ButtonClose />
-    </TitleBar>
+    <TitleBar />
 
     <div class="warning-container">
         <h1>{$_("insecure.title")}</h1>
@@ -42,9 +37,9 @@
         </div>
 
         <div class="action-buttons">
-            <ButtonSetting text={$_("insecure.getWarp")} color="#4677ff" on:click={() => openUrl('https://1.1.1.1/')}></ButtonSetting>
-            <ButtonSetting text={$_("insecure.allow")} color="#B83529" on:click={handleAllowConnection}></ButtonSetting>
-            <ButtonSetting text={$_("common.cancel")} color="#707070" on:click={handleCancel}></ButtonSetting>
+            <ButtonSetting text={$_("insecure.getWarp")} on:click={() => openUrl('https://1.1.1.1/')}></ButtonSetting>
+            <ButtonSetting text={$_("insecure.allow")} kind="thaw" on:click={handleAllowConnection}></ButtonSetting>
+            <ButtonSetting text={$_("common.cancel")} kind="plain" on:click={handleCancel}></ButtonSetting>
         </div>
     </div>
 </VerticalFlexWrapper>
@@ -58,12 +53,12 @@
         padding: 2rem;
         max-width: 800px;
         margin: 0 auto;
-        color: white;
+        color: var(--ice-white);
         flex: 1;
     }
 
     h1 {
-        color: #ff9800;
+        color: var(--amber);
         font-size: 2.5rem;
         margin-bottom: 1rem;
     }
@@ -75,7 +70,8 @@
     }
 
     .warning-details {
-        background-color: rgba(0, 0, 0, 0.3);
+        background-color: var(--ice-inset-strong);
+        border: 1px solid var(--glass-border);
         padding: 1.5rem;
         border-radius: 6px;
         width: 100%;
@@ -84,7 +80,7 @@
 
     .warning-details h3 {
         margin-bottom: 0.75rem;
-        color: #ff9800;
+        color: var(--amber);
     }
 
     .warning-details ul {

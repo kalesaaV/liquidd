@@ -1,5 +1,5 @@
 {
-  "name": "liquidlauncher",
+  "name": "morozilka-client",
   "private": true,
   "version": "0.8.0",
   "type": "module",
@@ -14,7 +14,6 @@
     "@sveltejs/vite-plugin-svelte": "^3.1.2",
     "@tauri-apps/cli": "^2.13.0",
     "svelte": "^4.2.20",
-    "svelte-loading-spinners": "^0.3.6",
     "vite": "^5.4.21"
   },
   "dependencies": {

@@ -1,10 +1,9 @@
-<div class="wrapper">
+<div class="wrapper frosted-glass">
     <slot />
 </div>
 
 <style>
     .wrapper {
-        background-color: rgba(0, 0, 0, 0.26);
         border-radius: 12px;
         flex: 1;
         display: grid;

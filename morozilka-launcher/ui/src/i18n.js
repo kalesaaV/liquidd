@@ -1,6 +1,5 @@
 import { addMessages, date, dictionary, init, locale } from "svelte-i18n";
-import { derived, get, writable } from "svelte/store";
-import { invoke } from "@tauri-apps/api/core";
+import { derived, get, readable } from "svelte/store";
 import metadata from "./locales/languages.json";
 
 const catalogs = import.meta.glob(["./locales/*.json", "!./locales/languages.json"], { eager: true, import: "default" });
@@ -10,8 +9,8 @@ export const bundled = Object.entries(metadata).map(([code, { name, minecraft }]
 
 export const english = bundled.find(language => language.code === "en");
 
-/** The languages to offer: the bundled ones and those published for this version since. */
-export const languages = writable(bundled);
+/** The languages to offer. */
+export const languages = readable(bundled);
 
 for (const [code, { catalog }] of Object.entries(metadata)) {
     addMessages(code, catalogs[`./locales/${catalog ?? code}.json`]);
@@ -33,26 +32,10 @@ export function matchLanguage(tag, codes) {
         ?? "en";
 }
 
-let request = 0;
-const published = new Set();
-
-/**
- * Switches to the language closest to `tag`. A published language is downloaded first, which also
- * brings fixes for a bundled one; when that fails, a bundled copy still works.
- */
-export async function useLanguage(tag) {
-    const current = ++request;
-    const offered = get(languages);
-    const code = matchLanguage(tag, offered.map(language => language.code));
-    if (offered.find(language => language.code === code)?.sha256 && !published.has(code)) {
-        try {
-            addMessages(code, await invoke("get_translation", { code }));
-            published.add(code);
-        } catch (error) {
-            console.error(`Failed to load the ${code} translation:`, error);
-        }
-    }
-    if (current === request && get(dictionary)[code]) locale.set(code);
+/** Switches to the language closest to `tag`. */
+export function useLanguage(tag) {
+    const code = matchLanguage(tag, bundled.map(language => language.code));
+    if (get(dictionary)[code]) locale.set(code);
 }
 
 /** `Sep 26`, with the year when it is not this one. */

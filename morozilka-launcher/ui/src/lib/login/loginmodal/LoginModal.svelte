@@ -116,7 +116,7 @@
     });
 </script>
 
-<div class="modal">
+<div class="modal frosted-glass">
     {#if view === "webview"}
         <div class="title">{$_("login.microsoftTitle")}</div>
 
@@ -173,7 +173,6 @@
 
 <style>
     .modal {
-        background-color: rgba(0, 0, 0, 0.26);
         padding: 30px;
         border-radius: 12px;
         width: 320px;
@@ -183,7 +182,7 @@
     }
 
     .title {
-        color: white;
+        color: var(--ice-white);
         font-size: 22px;
         margin: 0 auto;
         position: relative;
@@ -199,7 +198,8 @@
         left: 50%;
         bottom: -20px;
         transform: translateX(-50%);
-        background-color: #4677FF;
+        background: var(--cryo-gradient);
+        box-shadow: var(--cryo-glow);
         border-radius: 5px;
     }
 
@@ -208,7 +208,7 @@
         align-items: center;
         gap: 12px;
         margin: -5px 20px;
-        color: rgba(255, 255, 255, .4);
+        color: var(--ice-faint);
         font-size: 12px;
         font-weight: 600;
         text-transform: uppercase;
@@ -220,11 +220,11 @@
         content: "";
         flex: 1;
         height: 1px;
-        background: rgba(255, 255, 255, .15);
+        background: var(--ice-line);
     }
 
     .hint {
-        color: rgba(255, 255, 255, 0.5);
+        color: var(--ice-dim);
         font-size: 12px;
         text-align: center;
         line-height: 1.4;
@@ -236,7 +236,7 @@
         border: none;
         padding: 0;
         margin: 0;
-        color: #4677FF;
+        color: var(--ice-cyan);
         font-weight: 600;
         font-size: inherit;
         font-family: inherit;
@@ -251,13 +251,15 @@
         height: 54px;
         padding: 0 8px 0 16px;
         border-radius: 8px;
-        background: rgba(0, 0, 0, .26);
+        background: var(--ice-inset);
+        border: 1px solid var(--ice-line);
     }
 
     .code-text {
         flex: 1;
         min-width: 0;
-        color: white;
+        color: var(--ice-cyan);
+        text-shadow: 0 0 10px rgba(0, 229, 255, 0.55);
         font-size: 21px;
         font-weight: 700;
         letter-spacing: 3px;
@@ -271,18 +273,18 @@
         padding: 0 14px;
         border: none;
         border-radius: 6px;
-        background: #4677FF;
-        color: white;
+        background: var(--cryo-gradient);
+        color: var(--ice-ink);
         font-family: "Inter", sans-serif;
         font-size: 12px;
         font-weight: 700;
         letter-spacing: .4px;
         cursor: pointer;
-        transition: ease background-color .2s;
+        transition: ease box-shadow .2s;
     }
 
     .copy-button:hover {
-        background: #3E69E2;
+        box-shadow: var(--cryo-glow);
     }
 
     .qr-row {
@@ -314,13 +316,13 @@
     }
 
     .qr-copy-title {
-        color: rgba(255, 255, 255, .85);
+        color: var(--ice-white);
         font-size: 12px;
         font-weight: 700;
     }
 
     .qr-copy-desc {
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         font-size: 12px;
     }
 
@@ -336,7 +338,8 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: #4677FF;
+        background: var(--ice-cyan);
+        box-shadow: 0 0 8px var(--ice-cyan);
         animation: pulse 1.4s ease-in-out infinite;
     }
 
@@ -346,7 +349,7 @@
     }
 
     .waiting span {
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         font-size: 12px;
     }
 </style>

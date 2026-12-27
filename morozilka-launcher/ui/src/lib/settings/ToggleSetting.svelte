@@ -25,7 +25,7 @@
     }
 
     .title {
-        color: white;
+        color: var(--ice-white);
     }
 
     .slider {
@@ -34,7 +34,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background-color: #707070;
+        background-color: rgba(125, 211, 252, 0.22);
         transition: ease 0.4s;
         height: 8px;
         border-radius: 4px;
@@ -50,7 +50,7 @@
         width: 12px;
         top: -2px;
         left: 0px;
-        background-color: white;
+        background-color: var(--ice-white);
         transition: ease 0.4s;
         border-radius: 50%;
     }
@@ -60,20 +60,22 @@
     }
 
     .checkbox:checked + .slider {
-        background-color: #4860a7;
+        background-color: rgba(0, 180, 216, 0.6);
     }
 
     .checkbox:checked + .slider::before {
         transform: translateX(10px);
-        background-color: #4677ff;
+        background-color: var(--ice-cyan);
+        box-shadow: 0 0 8px var(--ice-cyan);
     }
 
     .checkbox:disabled + .slider {
-        background-color: #6d6363 !important;
+        background-color: rgba(125, 211, 252, 0.1) !important;
     }
 
     .checkbox:disabled + .slider::before {
         transform: translateX(10px);
-        background-color: #786d6d;
+        background-color: #4B5E74;
+        box-shadow: none;
     }
 </style>

@@ -57,7 +57,7 @@
     }
 
     .row.openable:hover, .row.openable:focus-within {
-        border-color: #4677FF;
+        border-color: var(--ice-cyan);
     }
 
     .icon {
@@ -71,7 +71,7 @@
         text-align: left;
         background: transparent;
         border: none;
-        color: white;
+        color: var(--ice-white);
         font-family: "Inter", sans-serif;
         font-size: 14px;
         cursor: pointer;
@@ -100,13 +100,13 @@
     }
 
     .dim .name {
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .line {
         font-size: 12px;
         line-height: 15px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
     }
 
     .side {
@@ -119,7 +119,7 @@
 
     .status {
         font-size: 12px;
-        color: white;
+        color: var(--ice-white);
         white-space: nowrap;
     }
 

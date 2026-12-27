@@ -12,9 +12,12 @@
     import ClientLog from "./log/ClientLog.svelte";
     import Settings from "./settings/Settings.svelte";
     import FirstRunWarning from "./FirstRunWarning.svelte";
-    import {onMount} from "svelte";
+    import {onDestroy, onMount} from "svelte";
     import {_, date, locale} from "svelte-i18n";
     import {english, languages} from "../../i18n.js";
+    import {rebrand} from "../../brand.js";
+    import {freezing} from "../../freezer.js";
+    import {playFreeze} from "../../sound.js";
 
     export let client;
     export let options;
@@ -26,6 +29,7 @@
     let instance = null;
     let launching = false;
     $: starting = launching || instances.some(listed => listed.state === "starting");
+    $: freezing.set(starting);
 
     let logs = {};
     let logShown = null;
@@ -182,6 +186,7 @@
         try {
             launching = true;
             progressState = { max: 0, value: 0, label: { key: "startingClient" }, speed: 0 };
+            playFreeze();
 
             await authenticate();
             await checkMemory();
@@ -333,6 +338,8 @@
         refreshInstances();
         await updateData();
     });
+
+    onDestroy(() => freezing.set(false));
 </script>
 
 {#if firstRunWarningShown}
@@ -390,14 +397,14 @@
     <ContentWrapper>
         <LaunchArea
                 versionInfo={{
-                    bannerUrl: "img/banner.png",
+                    bannerUrl: "img/banner.svg",
                     title: versionState.currentBuild ?
-                        `LiquidBounce v${versionState.currentBuild.lbVersion}` :
+                        `Morozilka Client v${versionState.currentBuild.lbVersion}` :
                         $_("common.loading"),
                     date: versionState.currentBuild ?
                         $date(new Date(versionState.currentBuild.date), { year: "numeric", month: "numeric", day: "numeric" }) :
                         $_("common.loading"),
-                    description: versionState.currentBuild?.changelog || $_("common.loading")
+                    description: rebrand(versionState.currentBuild?.changelog) || $_("common.loading")
                 }}
                 mcVersion={versionState.currentBuild?.mcVersion || $_("common.loading")}
                 lbVersion={versionState.currentBuild?.lbVersion || $_("common.loading")}

@@ -1,6 +1,4 @@
 <script>
-    import ButtonClose from "../common/ButtonClose.svelte";
-    import Logo from "../common/Logo.svelte";
     import SocialBar from "../common/social/SocialBar.svelte";
     import TitleBar from "../common/TitleBar.svelte";
     import VerticalFlexWrapper from "../common/VerticalFlexWrapper.svelte";
@@ -11,10 +9,7 @@
 </script>
 
 <VerticalFlexWrapper blur={false}>
-    <TitleBar>
-        <Logo />
-        <ButtonClose />
-    </TitleBar>
+    <TitleBar />
     
     <div class="main-section-wrapper">
         <Facts />

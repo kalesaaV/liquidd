@@ -24,12 +24,8 @@
   },
   "errors": {
     "options": "ランチャーの設定を読み込めませんでした",
-    "api": "LiquidBounce API に接続できませんでした",
+    "api": "Morozilka Client API に接続できませんでした",
     "system": "システムの構成に問題があるようです。\n\n{error}"
-  },
-  "update": {
-    "failedTitle": "ランチャーのアップデートに失敗しました",
-    "failed": "ランチャーを自動でアップデートできませんでした。次回の起動時に再試行します。\n\n{error}"
   },
   "main": {
     "welcome": "おかえりなさい、{name} さん。",
@@ -39,8 +35,6 @@
   "progress": {
     "startingClient": "クライアントを起動中...",
     "refreshingSession": "Minecraft のセッションを更新中...",
-    "updatingLauncher": "ランチャーを v{version} にアップデート中...",
-    "installingUpdate": "アップデートをインストール中...",
     "loadingVersionManifest": "バージョンマニフェストを読み込み中...",
     "loadingVersionProfile": "バージョンプロファイルを読み込み中...",
     "installingAddon": "アドオン {name} をインストール中",
@@ -80,6 +74,7 @@
       "concurrentDownloads": "同時ダウンロード数",
       "connectionsSuffix": " 接続",
       "keepLauncherOpen": "ランチャーを開いたままにする",
+      "sound": "インターフェースの効果音",
       "signOut": "Minecraft アカウントからサインアウト",
       "clearData": "データを消去",
       "dataCleared": "データを消去しました。",
@@ -113,11 +108,11 @@
       "manageAccount": "アカウント管理",
       "logout": "ログアウト",
       "description": "Premium に加入すると、クライアントの継続的な開発を支援できるだけでなく、マントが手に入り、ランチャーの広告をスキップできるようになります。",
-      "login": "LiquidBounce アカウントでログイン",
+      "login": "Morozilka Client アカウントでログイン",
       "loginFailed": "クライアントアカウントの認証に失敗しました: {error}",
       "logoutFailed": "クライアントアカウントからのログアウトに失敗しました: {error}"
     },
-    "liquidBounceAccount": {
+    "clientAccount": {
       "username": "ユーザー名",
       "donatorPerks": "寄付者特典",
       "active": "有効",
@@ -157,7 +152,7 @@
     "downloads": "{count, plural, other {# ダウンロード}}",
     "notFor": "{version} には非対応",
     "offline": "マーケットプレイスを確認できません: {error}",
-    "restart": "{count, plural, other {# 件の変更}}を適用するには LiquidBounce を再起動してください。",
+    "restart": "{count, plural, other {# 件の変更}}を適用するには Morozilka Client を再起動してください。",
     "removeQuestion": "{name} を削除しますか？{names} はこれがないと動作しなくなります。",
     "screenshots": "スクリーンショット",
     "versions": "バージョン",
@@ -184,7 +179,7 @@
   "facts": {
     "blatantOrCloset": {
       "title": "Blatant か Closet か、選ぶのはあなた！",
-      "description": "LiquidBounce には Blatant 向けと Closet 向けのチートが多数搭載されており、これ一つで何でもこなせるクライアントです。"
+      "description": "Morozilka Client には Blatant 向けと Closet 向けのチートが多数搭載されており、これ一つで何でもこなせるクライアントです。"
     },
     "multiVersion": {
       "title": "マルチバージョン対応",
@@ -192,27 +187,23 @@
     },
     "multiServer": {
       "title": "マルチサーバー対応",
-      "description": "LiquidBounce は多くのサーバー向けの機能とバイパスを備えています。"
+      "description": "Morozilka Client は多くのサーバー向けの機能とバイパスを備えています。"
     },
     "autoConfig": {
       "title": "AutoConfig システム",
-      "description": "LiquidBounce の AutoConfig システムは、有名なサーバーに参加したときに最適な設定を自動的に適用します。"
+      "description": "Morozilka Client の AutoConfig システムは、有名なサーバーに参加したときに最適な設定を自動的に適用します。"
     },
     "customizable": {
       "title": "カスタマイズ可能",
-      "description": "LiquidBounce の UI は自由にカスタマイズできます。UI 全体を好みに合わせて変更できます。"
-    },
-    "downloads": {
-      "title": "累計 {count, number} ダウンロード",
-      "description": "LiquidBounce は史上最も人気のあるハッククライアントの一つです。"
+      "description": "Morozilka Client の UI は自由にカスタマイズできます。UI 全体を好みに合わせて変更できます。"
     },
     "openSource": {
       "title": "無料でオープンソース",
-      "description": "LiquidBounce のソースコードは公開されています。"
+      "description": "Morozilka Client のソースコードは公開されています。"
     },
     "scriptApi": {
       "title": "ScriptAPI",
-      "description": "LiquidBounce の Script API を使えば、独自のモジュールやコマンドを作成できます。"
+      "description": "Morozilka Client の Script API を使えば、独自のモジュールやコマンドを作成できます。"
     }
   },
   "login": {
@@ -250,7 +241,7 @@
     },
     "terminate": "終了",
     "log": "ログ",
-    "launch": "LiquidBounce を起動"
+    "launch": "起動"
   },
   "errorScreen": {
     "title": "エラーが発生しました",
@@ -260,20 +251,20 @@
     "contactSupport": "サポートに問い合わせる"
   },
   "firstRun": {
-    "title": "LiquidBounce へようこそ！",
-    "description": "初回起動時や LiquidBounce の新しいアップデートがあるときは、ダウンロードウィンドウが表示されます。これはクライアントの広告収入を得るための仕組みです。広告を表示したくない場合は、LiquidBounce Premium を購入できます。LiquidBounce の使い方のヒントは、クイックスタートガイドもご覧ください。",
+    "title": "Morozilka Client へようこそ！",
+    "description": "初回起動時や Morozilka Client の新しいアップデートがあるときは、ダウンロードウィンドウが表示されます。これはクライアントの広告収入を得るための仕組みです。広告を表示したくない場合は、Morozilka Client Premium を購入できます。Morozilka Client の使い方のヒントは、クイックスタートガイドもご覧ください。",
     "quickStart": "クイックスタートガイド"
   },
   "versionWarning": {
     "title": "サポート対象外のバージョンを起動しようとしています！",
-    "description": "選択した LiquidBounce のバージョンは公式サポートが終了しています。1.7 以降のすべての Minecraft バージョンで動作する最新バージョンへの切り替えをおすすめします。",
+    "description": "選択した Morozilka Client のバージョンは公式サポートが終了しています。1.7 以降のすべての Minecraft バージョンで動作する最新バージョンへの切り替えをおすすめします。",
     "switch": "最新バージョンに切り替える",
     "launchAnyway": "このまま起動",
     "launchAnywayIn": "このまま起動（{seconds}）"
   },
   "insecure": {
     "title": "セキュリティ警告",
-    "message": "LiquidLauncher は安全な（HTTPS）API エンドポイントに接続できませんでしたが、安全でない（HTTP）エンドポイントには接続できました。",
+    "message": "Morozilka Client は安全な（HTTPS）API エンドポイントに接続できませんでしたが、安全でない（HTTP）エンドポイントには接続できました。",
     "risks": "セキュリティ上のリスク:",
     "riskUnencrypted": "通信が暗号化されておらず、同じネットワーク上の他者に見られる可能性があります",
     "riskIntercepted": "送受信するデータが悪意のある第三者に傍受・改ざんされる可能性があります",

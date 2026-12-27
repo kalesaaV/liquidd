@@ -36,13 +36,13 @@
     }
 
     .strong {
-        color: white;
+        color: var(--ice-white);
     }
 
     .note {
         font-size: 12px;
         line-height: 15px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         word-break: break-word;
     }
 

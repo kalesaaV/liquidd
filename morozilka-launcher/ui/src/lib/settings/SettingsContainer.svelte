@@ -34,16 +34,18 @@
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background-color: rgba(0, 0, 0, 0.58);
-        backdrop-filter: blur(10px);
+        background: var(--glass-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+        border: 1px solid var(--glass-border);
         padding: 25px;
-        border-radius: 6px;
+        border-radius: 12px;
         z-index: 1000;
         max-height: calc(100% - 100px);
         overflow: hidden;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        box-shadow: var(--glass-shadow), 0 0 40px rgba(0, 180, 216, 0.18);
     }
 
     .container.fill {
@@ -59,19 +61,27 @@
 
     .title {
         font-size: 16px;
-        color: white;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: var(--ice-white);
     }
 
     .button-hide {
         background-color: transparent;
         border: none;
         cursor: pointer;
+        transition: ease filter .2s;
+    }
+
+    .button-hide:hover {
+        filter: drop-shadow(0 0 6px var(--thaw));
     }
 
     .settings {
-        background-color: rgba(0, 0, 0, 0.26);
-        padding: 10px;
-        border-radius: 6px;
+        background-color: var(--ice-inset);
+        border: 1px solid var(--ice-line);
+        padding: 12px;
+        border-radius: 8px;
         display: flex;
         flex-direction: column;
         row-gap: 20px;

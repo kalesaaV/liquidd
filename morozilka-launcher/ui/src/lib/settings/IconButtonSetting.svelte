@@ -18,7 +18,7 @@
         padding: 0;
         border: none;
         background-color: transparent;
-        color: white;
+        color: var(--ice-white);
         font-family: "Inter", sans-serif;
         font-size: 14px;
         display: grid;

@@ -24,12 +24,8 @@
   },
   "errors": {
     "options": "Failed to load launcher options",
-    "api": "Failed to establish connection with LiquidBounce API",
+    "api": "Failed to establish connection with Morozilka Client API",
     "system": "Looks like there is a configuration issue with your system.\n\n{error}"
-  },
-  "update": {
-    "failedTitle": "Launcher update failed",
-    "failed": "The launcher could not update itself and will try again on the next start.\n\n{error}"
   },
   "main": {
     "welcome": "Welcome back, {name}.",
@@ -39,8 +35,6 @@
   "progress": {
     "startingClient": "Starting client...",
     "refreshingSession": "Refreshing Minecraft session...",
-    "updatingLauncher": "Updating launcher to v{version}...",
-    "installingUpdate": "Installing update...",
     "loadingVersionManifest": "Loading version manifest...",
     "loadingVersionProfile": "Loading version profile...",
     "installingAddon": "Installing add-on {name}",
@@ -82,6 +76,7 @@
       "concurrentDownloads": "Concurrent Downloads",
       "connectionsSuffix": " connections",
       "keepLauncherOpen": "Keep launcher running",
+      "sound": "Interface sounds",
       "signOut": "Sign out of Minecraft Account",
       "clearData": "Clear Data",
       "dataCleared": "Data cleared.",
@@ -122,11 +117,11 @@
       "manageAccount": "Manage Account",
       "logout": "Logout",
       "description": "By going premium, you not only support the ongoing development of the client but also receive a cape and the ability to bypass ads on the launcher.",
-      "login": "Login with LiquidBounce Account",
+      "login": "Login with Morozilka Client Account",
       "loginFailed": "Failed to authenticate client account: {error}",
       "logoutFailed": "Failed to log out of client account: {error}"
     },
-    "liquidBounceAccount": {
+    "clientAccount": {
       "username": "Username",
       "donatorPerks": "Donator Perks",
       "active": "Active",
@@ -166,7 +161,7 @@
     "downloads": "{count, plural, one {# download} other {# downloads}}",
     "notFor": "Not for {version}",
     "offline": "Unable to check the marketplace: {error}",
-    "restart": "Restart LiquidBounce to apply {count, plural, one {# change} other {# changes}}.",
+    "restart": "Restart Morozilka Client to apply {count, plural, one {# change} other {# changes}}.",
     "removeQuestion": "Remove {name}? {names} {count, plural, one {stops} other {stop}} working without it.",
     "screenshots": "Screenshots",
     "versions": "Versions",
@@ -193,7 +188,7 @@
   "facts": {
     "blatantOrCloset": {
       "title": "Blatant or Closet Cheating - You Decide!",
-      "description": "LiquidBounce comes with many built-in blatant and closet cheats, making it the perfect all-in-one client."
+      "description": "Morozilka Client comes with many built-in blatant and closet cheats, making it the perfect all-in-one client."
     },
     "multiVersion": {
       "title": "Multi-Version Support",
@@ -201,27 +196,23 @@
     },
     "multiServer": {
       "title": "Multi-Server Support",
-      "description": "LiquidBounce provides features and bypasses for many different servers."
+      "description": "Morozilka Client provides features and bypasses for many different servers."
     },
     "autoConfig": {
       "title": "Auto Config System",
-      "description": "LiquidBounce's Auto Config System will automatically apply the best settings for you when joining a well-known server."
+      "description": "Morozilka Client's Auto Config System will automatically apply the best settings for you when joining a well-known server."
     },
     "customizable": {
       "title": "Customizable",
-      "description": "LiquidBounce's UI is fully customizable. You can change out the entire UI to your liking."
-    },
-    "downloads": {
-      "title": "{count, number} Total Downloads",
-      "description": "LiquidBounce is one of the most popular hacked clients of all time."
+      "description": "Morozilka Client's UI is fully customizable. You can change out the entire UI to your liking."
     },
     "openSource": {
       "title": "Free & Open Source",
-      "description": "LiquidBounce's source code is publicly available."
+      "description": "Morozilka Client's source code is publicly available."
     },
     "scriptApi": {
       "title": "ScriptAPI",
-      "description": "LiquidBounce's Script API allows users to write their own modules and commands."
+      "description": "Morozilka Client's Script API allows users to write their own modules and commands."
     }
   },
   "login": {
@@ -259,7 +250,7 @@
     },
     "terminate": "Terminate",
     "log": "Log",
-    "launch": "Launch LiquidBounce"
+    "launch": "Launch"
   },
   "errorScreen": {
     "title": "Error Occurred",
@@ -269,20 +260,20 @@
     "contactSupport": "Contact Support"
   },
   "firstRun": {
-    "title": "Welcome to LiquidBounce!",
-    "description": "During the first launch or when a new update of LiquidBounce is available, a download window will show up. This is our way of generating advertising revenue for the client. If you do not want to see advertisements, you can purchase LiquidBounce Premium. You might also want to check out the quick start guide for tips on how to use LiquidBounce.",
+    "title": "Welcome to Morozilka Client!",
+    "description": "During the first launch or when a new update of Morozilka Client is available, a download window will show up. This is our way of generating advertising revenue for the client. If you do not want to see advertisements, you can purchase Morozilka Client Premium. You might also want to check out the quick start guide for tips on how to use Morozilka Client.",
     "quickStart": "Quick Start Guide"
   },
   "versionWarning": {
     "title": "You are about to launch an unsupported version!",
-    "description": "The selected version of LiquidBounce is no longer officially supported. We recommend switching to the newest version, which works with all Minecraft versions from 1.7 onward.",
+    "description": "The selected version of Morozilka Client is no longer officially supported. We recommend switching to the newest version, which works with all Minecraft versions from 1.7 onward.",
     "switch": "Switch to the newest version",
     "launchAnyway": "Launch anyway",
     "launchAnywayIn": "Launch anyway ({seconds})"
   },
   "insecure": {
     "title": "Security Warning",
-    "message": "LiquidLauncher is unable to connect to the secure (HTTPS) API endpoint, but was able to establish a connection to a non-secure (HTTP) endpoint.",
+    "message": "Morozilka Client is unable to connect to the secure (HTTPS) API endpoint, but was able to establish a connection to a non-secure (HTTP) endpoint.",
     "risks": "Security Risks:",
     "riskUnencrypted": "Your connection is not encrypted and may be visible to others on your network",
     "riskIntercepted": "Data sent and received could be intercepted or modified by malicious actors",

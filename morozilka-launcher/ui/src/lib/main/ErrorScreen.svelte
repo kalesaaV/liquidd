@@ -1,8 +1,6 @@
 <script>
     import VerticalFlexWrapper from "../common/VerticalFlexWrapper.svelte";
     import TitleBar from "../common/TitleBar.svelte";
-    import Logo from "../common/Logo.svelte";
-    import ButtonClose from "../common/ButtonClose.svelte";
     import { openUrl } from "@tauri-apps/plugin-opener";
     import ButtonCopyClipboard from "../common/ButtonCopyClipboard.svelte";
     import ButtonSetting from "../settings/ButtonSetting.svelte";
@@ -15,10 +13,7 @@
 </script>
 
 <VerticalFlexWrapper blur={false}>
-    <TitleBar>
-        <Logo />
-        <ButtonClose />
-    </TitleBar>
+    <TitleBar />
 
     <div class="error-container">
         <h1>{$_("errorScreen.title")}</h1>
@@ -37,8 +32,8 @@
         {/if}
 
         <div class="help-buttons">
-            <ButtonSetting text={$_("errorScreen.quickHelp")} color="#4677ff" on:click={() => openUrl('https://liquidbounce.net/docs/Tutorials/Fixing%20LiquidLauncher')}></ButtonSetting>
-            <ButtonSetting text={$_("errorScreen.contactSupport")} color="#45a049" on:click={() => openUrl('https://ccbluex.net/contact')}></ButtonSetting>
+            <ButtonSetting text={$_("errorScreen.quickHelp")} on:click={() => openUrl('https://liquidbounce.net/docs/Tutorials/Fixing%20LiquidLauncher')}></ButtonSetting>
+            <ButtonSetting text={$_("errorScreen.contactSupport")} kind="plain" on:click={() => openUrl('https://github.com/kalesaaV/liquidd/issues')}></ButtonSetting>
         </div>
     </div>
 </VerticalFlexWrapper>
@@ -52,12 +47,12 @@
         padding: 2rem;
         max-width: 800px;
         margin: 0 auto;
-        color: white;
+        color: var(--ice-white);
         flex: 1;
     }
 
     h1 {
-        color: #ff4444;
+        color: var(--thaw);
         font-size: 2.5rem;
         margin-bottom: 1rem;
     }
@@ -69,7 +64,8 @@
     }
 
     .error-details {
-        background-color: rgba(0, 0, 0, 0.3);
+        background-color: var(--ice-inset-strong);
+        border: 1px solid var(--glass-border);
         padding: 1rem;
         border-radius: 6px;
         width: 100%;

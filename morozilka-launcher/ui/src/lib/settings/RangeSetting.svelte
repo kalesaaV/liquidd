@@ -231,7 +231,7 @@
 
     .title {
         grid-area: a;
-        color: white;
+        color: var(--ice-white);
     }
 
     .slider {
@@ -241,7 +241,7 @@
 
     .value {
         grid-area: b;
-        color: white;
+        color: var(--ice-white);
         text-align: right;
     }
 
@@ -249,7 +249,7 @@
         background-color: transparent;
         border: none;
         font-size: 16px;
-        color: white;
+        color: var(--ice-white);
         display: inline;
         width: min-content;
         font-family: "Inter", sans-serif;

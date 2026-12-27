@@ -39,7 +39,7 @@
         padding-left: 30px;
         font-size: 12px;
         line-height: 15px;
-        color: rgba(255, 255, 255, .5);
+        color: var(--ice-dim);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;

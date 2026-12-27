@@ -169,6 +169,6 @@
     }
 
     .strong {
-        color: white;
+        color: var(--ice-white);
     }
 </style>
