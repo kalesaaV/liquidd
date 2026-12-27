@@ -23,6 +23,8 @@ A fork of LiquidLauncher v0.8.0 (CCBlueX, GPL-3.0), rebranded and restyled as a 
 - Colors come from the custom properties in `ui/src/app.css`; panels use the `.frosted-glass` class.
 - Freezer effects live in `ui/src/lib/freezer` and follow the `freezing` store (`ui/src/freezer.js`), which
   `MainScreen` sets while the game is starting.
+- Ambient effects that animate all the time (dust, vapor, the thermometer) stop while the `resting` store is true:
+  the window is in the background and no game is starting. New always-on animations must follow it too.
 - Sounds are synthesized in `ui/src/sound.js` (Web Audio API, no audio files) and follow the `soundEnabled` store,
   which mirrors `options.launcher.soundEnabled`.
 - Text that comes from LiquidBounce's API (news, changelog) goes through `rebrand()` from `ui/src/brand.js`.

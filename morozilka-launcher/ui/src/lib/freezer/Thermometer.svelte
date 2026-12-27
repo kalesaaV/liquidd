@@ -1,6 +1,6 @@
 <script>
     import { onMount } from "svelte";
-    import { freezing } from "../../freezer.js";
+    import { freezing, resting } from "../../freezer.js";
     import SevenSegment from "./SevenSegment.svelte";
 
     // °C
@@ -14,6 +14,8 @@
     let nextWobble = 0;
 
     function tick() {
+        if ($resting) return;
+
         const now = performance.now();
         if (now >= nextWobble) {
             wobble = (Math.random() * 2 - 1) * WOBBLE;
@@ -35,7 +37,8 @@
 
     $: reading = temperature.toFixed(1);
     // 0 at the holding temperature, 1 in deep shock freeze.
-    $: depth = Math.min(1, Math.max(0, (HOLD - temperature) / (HOLD - SHOCK)));
+    // Follows the reading, not the raw value, so the gauge repaints only when a digit changes.
+    $: depth = Math.min(1, Math.max(0, (HOLD - Number(reading)) / (HOLD - SHOCK)));
 </script>
 
 <div

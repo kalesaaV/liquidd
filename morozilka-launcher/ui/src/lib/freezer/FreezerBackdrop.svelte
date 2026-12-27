@@ -1,5 +1,5 @@
 <script>
-    import { freezing } from "../../freezer.js";
+    import { freezing, resting } from "../../freezer.js";
 
     const random = (min, max) => min + Math.random() * (max - min);
 
@@ -44,7 +44,7 @@
     });
 </script>
 
-<div class="backdrop" class:freezing={$freezing} aria-hidden="true">
+<div class="backdrop" class:freezing={$freezing} class:resting={$resting} aria-hidden="true">
     <div class="dust">
         {#each dust as particle}
             <span
@@ -239,6 +239,11 @@
             transform: translate3d(30px, -46vh, 0) scale(1.5, 1.3);
             opacity: 0;
         }
+    }
+
+    .resting .particle,
+    .resting .plume {
+        animation-play-state: paused;
     }
 
     @media (prefers-reduced-motion: reduce) {
