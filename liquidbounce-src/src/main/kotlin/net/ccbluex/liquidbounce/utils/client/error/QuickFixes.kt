@@ -60,7 +60,7 @@ object QuickFixes {
                 "Disable System-wide proxy",
                 "Disable Web Security/AV software",
                 "Disable Smart App Control",
-                "Restart LiquidBounce and try again."
+                "Restart the game and try again."
             )
         }
     )
@@ -71,7 +71,7 @@ object QuickFixes {
             arrayOf(
                 "Disable System-wide proxy",
                 "Disable Web Security/AV software",
-                "Restart LiquidBounce and try again."
+                "Restart the game and try again."
             )
         }
     )
