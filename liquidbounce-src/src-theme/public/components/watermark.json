@@ -1,12 +1,12 @@
 {
   "name": "Watermark",
-  "description": "Displays LiquidBounce branding and client information.",
+  "description": "Displays the Morozilka Client capsule and client information.",
   "enabled": true,
   "singleton": true,
   "alignment": {
     "horizontalAlignment": "Left",
-    "horizontalOffset": 15,
+    "horizontalOffset": 12,
     "verticalAlignment": "Top",
-    "verticalOffset": 15
+    "verticalOffset": 12
   }
 }

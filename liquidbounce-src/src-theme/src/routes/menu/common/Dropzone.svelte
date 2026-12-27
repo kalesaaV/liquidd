@@ -69,7 +69,7 @@
     gap: 8px;
     width: 100%;
     padding: 28px 60px;
-    border-radius: 5px;
+    border-radius: 12px;
     background-color: var(--menu-input-background-color);
     border: 2px dashed var(--menu-base-50-color);
     font-family: "Inter", sans-serif;

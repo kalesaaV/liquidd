@@ -21,6 +21,7 @@
 
 package net.ccbluex.liquidbounce.utils.client
 
+import net.ccbluex.liquidbounce.LiquidBounce
 import net.ccbluex.liquidbounce.event.EventManager
 import net.ccbluex.liquidbounce.event.events.NotificationEvent
 import net.ccbluex.liquidbounce.features.addon.AddonApi
@@ -44,11 +45,11 @@ import net.minecraft.network.chat.TextColor
 import java.io.File
 
 // Chat formatting
-private val clientPrefix: Component = clientTag("LiquidBounce")
+private val clientPrefix: Component = clientTag(LiquidBounce.BRAND_NAME)
 
 internal fun clientTag(name: String): Component = "".asText()
     .withStyle(ChatFormatting.RESET, ChatFormatting.GRAY)
-    .append(gradientText(name, Color4b.fromHex("#4677ff"), Color4b.fromHex("#24AA7F")))
+    .append(gradientText(name, Color4b.fromHex("#00e5ff"), Color4b.fromHex("#7dd3fc")))
     .append(" ▸ ".asText().withStyle(ChatFormatting.RESET, ChatFormatting.GRAY))
 
 @AddonApi

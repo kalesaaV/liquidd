@@ -94,7 +94,8 @@
     z-index: 1001;
     box-sizing: border-box;
     background-color: var(--menu-header-notification-background-color);
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 14px;
     display: grid;
     grid-template-areas:
         "a b"

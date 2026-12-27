@@ -94,8 +94,8 @@
   }
 
   .nested-settings {
-    border-left: solid 2px var(--clickgui-setting-group-border-color);
-    padding-left: 7px;
+    border-left: solid 1px var(--clickgui-setting-group-border-color);
+    padding-left: 10px;
     margin-bottom: 10px;
   }
 </style>

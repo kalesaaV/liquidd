@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "liquidbounce",
   "version": "${version}",
-  "name": "LiquidBounce",
-  "description": "A free mixin-based injection hacked-client for Minecraft using the Fabric modding toolchain.",
+  "name": "Morozilka Client",
+  "description": "The deep-freeze edition of LiquidBounce. A free mixin-based injection hacked-client for Minecraft using the Fabric modding toolchain.",
   "authors": [
     "CCBlueX"
   ],

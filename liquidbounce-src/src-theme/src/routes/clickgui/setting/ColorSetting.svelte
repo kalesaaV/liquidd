@@ -142,7 +142,7 @@
         margin-top: -2px;
         margin-bottom: -2px;
         width: 30px;
-        border-radius: 3px;
+        border-radius: 7px;
         background-color: blue;
         border-style: none;
     }

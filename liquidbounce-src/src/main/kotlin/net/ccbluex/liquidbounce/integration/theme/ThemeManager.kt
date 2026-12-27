@@ -75,7 +75,7 @@ object ThemeManager : Config("theme") {
 
     private val loadMutex = Mutex()
 
-    private var currentTheme by text("Theme", "liquidbounce").onChanged {
+    private var currentTheme by text("Theme", "morozilka").onChanged {
         // Loading the config sets it before the themes are there
         if (themes.isNotEmpty()) {
             Splash.useTheme(theme)

@@ -5,7 +5,6 @@ import type {
     Alignment,
     Browser,
     ClientInfo,
-    ClientUpdate,
     ClientUser,
     ConfigurableSetting,
     ConnectionDetails,
@@ -261,6 +260,10 @@ export async function exitClient() {
     await fetch(`${API_BASE}/client/exit`, {
         method: "POST"
     });
+}
+
+export async function isScreenOpen(): Promise<boolean> {
+    return (await fetch(`${API_BASE}/client/screen`)).ok;
 }
 
 export async function openScreen(name: string) {
@@ -786,13 +789,6 @@ export async function setComponentSettings(id: string, settings: ConfigurableSet
 export async function getClientInfo(): Promise<ClientInfo> {
     const response = await fetch(`${API_BASE}/client/info`);
     const data: ClientInfo = await response.json();
-
-    return data;
-}
-
-export async function getClientUpdate(): Promise<ClientUpdate> {
-    const response = await fetch(`${API_BASE}/client/update`);
-    const data: ClientUpdate = await response.json();
 
     return data;
 }

@@ -30,5 +30,11 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    border-radius: 12px;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: var(--accent-subtle-background-color);
+    }
   }
 </style>

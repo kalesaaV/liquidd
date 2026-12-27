@@ -51,8 +51,9 @@
     flex-direction: column;
     gap: 4px;
     background-color: var(--effects-background-color);
-    border-radius: 5px;
-    padding: 4px 6px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 12px;
+    padding: 7px 10px;
   }
 
   .effect {

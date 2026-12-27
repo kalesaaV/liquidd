@@ -1,17 +1,17 @@
 {
-  "id": "liquidbounce",
-  "name": "LiquidBounce",
+  "id": "morozilka",
+  "name": "Morozilka",
   "version": "0.1.0",
   "authors": ["CCBlueX"],
   "splash": {
     "animation": "splash/animation.json",
-    "background": "#181a1b",
-    "text": "#ffffff",
-    "accent": "#4677ff"
+    "background": "#060b14",
+    "text": "#f0f9ff",
+    "accent": "#00e5ff"
   },
   "colors": {
-    "Accent": "#4677ff",
-    "Tint": "#000000"
+    "Accent": "#00e5ff",
+    "Tint": "#060b14"
   },
   "screens": [
     "clickgui",

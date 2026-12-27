@@ -253,6 +253,7 @@ export interface PlayerData {
     food: number;
     air: number;
     maxAir: number;
+    ping: number;
     experienceLevel: number;
     experienceProgress: number;
     effects: StatusEffect[];
@@ -474,22 +475,6 @@ export interface ClientInfo {
     inGame: boolean;
     viaFabricPlus: boolean;
     hasProtocolHack: boolean;
-}
-
-export interface ClientUpdate {
-    development: boolean;
-    commit: string;
-    update: {
-        buildId: number | undefined;
-        commitId: string | undefined;
-        branch: string | undefined;
-        clientVersion: string | undefined;
-        minecraftVersion: string | undefined;
-        release: boolean;
-        date: string;
-        message: string;
-        url: string;
-    } | undefined;
 }
 
 export interface Browser {

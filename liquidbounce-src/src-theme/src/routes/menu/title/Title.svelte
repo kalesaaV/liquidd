@@ -1,138 +1,103 @@
 <script lang="ts">
-    import MainButton from "./buttons/MainButton.svelte";
-    import ChildButton from "./buttons/ChildButton.svelte";
-    import ConfettiBackground from "./ConfettiBackground.svelte";
-    import ButtonContainer from "../common/buttons/ButtonContainer.svelte";
-    import IconTextButton from "../common/buttons/IconTextButton.svelte";
-    import IconButton from "../common/buttons/IconButton.svelte";
+    import {fly, scale} from "svelte/transition";
     import {
-        openLink,
         exitClient,
-        getClientUpdate,
+        openLink,
         openScreen,
         toggleBackgroundShaderEnabled,
         toggleBasicMode
     } from "../../../integration/rest";
-    import {fly} from "svelte/transition";
-    import {onMount} from "svelte";
-    import {notification} from "../common/header/notification_store";
-    import {isAnniversary} from "../../../util/utils";
-    import {escapeLayer} from "../../../integration/escape";
+    import Logo from "../../../components/Logo.svelte";
+    import ButtonContainer from "../common/buttons/ButtonContainer.svelte";
+    import IconButton from "../common/buttons/IconButton.svelte";
     import {prefetchServers} from "../multiplayer/server_store";
-
-    let regularButtonsShown = true;
-    let clientButtonsShown = false;
-
-    onMount(() => {
-        setTimeout(async () => {
-            const clientUpdate = await getClientUpdate();
-
-            if (clientUpdate.update) {
-                notification.set({
-                    title: `LiquidBounce ${clientUpdate.update.clientVersion} has been released!`,
-                    message: `Download it from liquidbounce.net!`,
-                    error: false,
-                    delay: 99999999
-                });
-            }
-        }, 2000);
-    });
-
-    function toggleButtons() {
-        if (clientButtonsShown) {
-            clientButtonsShown = false;
-            regularButtonsShown = true;
-        } else {
-            regularButtonsShown = false;
-            clientButtonsShown = true;
-        }
-    }
-
-    const layer = escapeLayer(toggleButtons);
-    $: layer.setOpen(clientButtonsShown);
+    import TitleButton from "./TitleButton.svelte";
 </script>
 
 <div class="title-screen">
-    {#if isAnniversary()}
-        <ConfettiBackground/>
-    {/if}
+    <div class="logo" in:scale|global={{duration: 420, start: 0.9}}>
+        <Logo size={164} stacked/>
+    </div>
 
-    <div class="content">
-        <div class="main-buttons">
-            {#if regularButtonsShown}
-                <MainButton title="Singleplayer" icon="singleplayer" index={0}
-                            on:click={() => openScreen("singleplayer")}/>
-
-                <MainButton title="Multiplayer" icon="multiplayer" let:parentHovered
-                            on:mouseenter={prefetchServers}
-                            on:click={() => openScreen("multiplayer")} index={1}>
-                    <ChildButton title="Realms" icon="realms" {parentHovered}
-                                 on:click={() => openScreen("multiplayer_realms")}/>
-                </MainButton>
-                <MainButton title="LiquidBounce" icon="liquidbounce" on:click={toggleButtons} index={2}/>
-                <MainButton title="Options" icon="options" on:click={() => openScreen("options")} index={3}/>
-            {:else if clientButtonsShown}
-                <MainButton title="Proxy Manager" icon="proxymanager" on:click={() => openScreen("proxymanager")}
-                            index={0}/>
-                <MainButton title="Click GUI" icon="clickgui" on:click={() => openScreen("clickgui")} index={1}/>
-                <!-- <MainButton title="Scripts" icon="scripts" index={2}/> -->
-                <MainButton title="Back" icon="back-large" on:click={toggleButtons} index={2}/>
-            {/if}
-        </div>
-
-        <div class="additional-buttons" in:fly|global={{duration: 180, y: 20}}>
-            <ButtonContainer>
-                <IconTextButton icon="icon-exit.svg" title="Exit" on:click={exitClient}/>
-                <IconTextButton icon="icon-eye.svg" title="Basic Mode" on:click={toggleBasicMode}/>
-                <IconButton icon="change-background" title="Toggle Shader" on:click={toggleBackgroundShaderEnabled}/>
-            </ButtonContainer>
-        </div>
-
-        <div class="social-buttons" in:fly|global={{duration: 180, y: 20}}>
-            <ButtonContainer>
-                <IconButton title="Forum" icon="nodebb" on:click={() => openLink("MAINTAINER_FORUM")}/>
-                <IconButton title="GitHub" icon="github" on:click={() => openLink("MAINTAINER_GITHUB")}/>
-                <IconButton title="Discord" icon="discord" on:click={() => openLink("MAINTAINER_DISCORD")}/>
-                <IconButton title="Twitter" icon="twitter" on:click={() => openLink("MAINTAINER_TWITTER")}/>
-                <IconButton title="YouTube" icon="youtube" on:click={() => openLink("MAINTAINER_YOUTUBE")}/>
-                <IconTextButton title="liquidbounce.net" icon="icon-liquidbounce.net.svg"
-                                on:click={() => openLink("CLIENT_WEBSITE")}/>
-            </ButtonContainer>
+    <div class="buttons">
+        <TitleButton title="Singleplayer" icon="singleplayer" index={0} onclick={() => openScreen("singleplayer")}/>
+        <TitleButton
+                title="Multiplayer"
+                icon="multiplayer"
+                index={1}
+                onclick={() => openScreen("multiplayer")}
+                onmouseenter={prefetchServers}
+        />
+        <div class="pair">
+            <TitleButton title="Options" icon="options" index={2} compact onclick={() => openScreen("options")}/>
+            <TitleButton title="Exit" icon="exit" index={3} compact onclick={exitClient}/>
         </div>
     </div>
+
+    <div class="shortcuts" in:fly|global={{duration: 320, y: 18, delay: 260}}>
+        <ButtonContainer>
+            <IconButton title="Click GUI" icon="clickgui" on:click={() => openScreen("clickgui")}/>
+            <IconButton title="Proxy Manager" icon="proxymanager" on:click={() => openScreen("proxymanager")}/>
+            <IconButton title="Realms" icon="realms" on:click={() => openScreen("multiplayer_realms")}/>
+            <IconButton title="Basic Mode" icon="eye" on:click={toggleBasicMode}/>
+            <IconButton title="Toggle Shader" icon="change-background" on:click={toggleBackgroundShaderEnabled}/>
+        </ButtonContainer>
+    </div>
+
+    <button class="credit" onclick={() => openLink("MAINTAINER_GITHUB")}>
+        Based on LiquidBounce by CCBlueX, GPL-3.0
+    </button>
 </div>
 
-<style>
-    .title-screen {
-        position: relative;
-        isolation: isolate;
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-    }
+<style lang="scss">
+  .title-screen {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 90px;
+  }
 
-    .content {
-        flex: 1;
-        display: grid;
-        grid-template-areas:
-            "a ."
-            "b c";
-        grid-template-rows: 1fr max-content;
-        grid-template-columns: 1fr max-content;
-    }
+  .logo {
+    margin-bottom: 52px;
+  }
 
-    .main-buttons {
-        display: flex;
-        flex-direction: column;
-        row-gap: 25px;
-        grid-area: a;
-    }
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 460px;
+  }
 
-    .additional-buttons {
-        grid-area: b;
-    }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
 
-    .social-buttons {
-        grid-area: c;
+  .shortcuts {
+    margin-top: 26px;
+  }
+
+  .credit {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    padding: 0;
+    transform: translateX(-50%);
+    border: none;
+    background: none;
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    color: var(--menu-text-dimmed-color);
+    opacity: 0.7;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 1;
     }
+  }
 </style>

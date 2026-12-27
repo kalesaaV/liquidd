@@ -28,9 +28,9 @@
     box-sizing: border-box;
     width: 100%;
     background-color: var(--clickgui-hud-editor-drawer-component-background-color);
-    border: solid 2px var(--clickgui-hud-editor-drawer-component-border-color);
+    border: solid 1px var(--clickgui-hud-editor-drawer-component-border-color);
     padding: 10px;
-    border-radius: 5px;
+    border-radius: 10px;
     cursor: pointer;
 
     &:disabled {

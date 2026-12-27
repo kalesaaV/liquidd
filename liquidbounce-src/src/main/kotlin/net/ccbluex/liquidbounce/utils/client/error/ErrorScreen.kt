@@ -45,7 +45,7 @@ class ErrorScreen private constructor(
     private val quickFix: String?,
     private val needToReport: Boolean,
 ) : SplashPhaseScreen(
-    translation("liquidbounce.splash.error.title", LiquidBounce.CLIENT_NAME),
+    translation("liquidbounce.splash.error.title", LiquidBounce.BRAND_NAME),
     SplashTimeline.Phase.ERROR,
 ) {
 

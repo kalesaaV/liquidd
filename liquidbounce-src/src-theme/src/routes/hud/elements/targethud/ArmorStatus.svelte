@@ -2,50 +2,63 @@
     import type {ItemStack} from "../../../../integration/types";
     import {itemTextureUrl} from "../../../../integration/rest";
 
-    export let itemStack: ItemStack;
+    let {itemStack}: {
+        itemStack: ItemStack;
+    } = $props();
 
-    let damage = Math.ceil(10 - (itemStack.damage / itemStack.maxDamage * 10));
-    $: damage = Math.ceil(10 - (itemStack.damage / itemStack.maxDamage * 10));
+    const durability = $derived(100 * (itemStack.maxDamage - itemStack.damage) / itemStack.maxDamage);
 </script>
 
 <div class="armor-status">
-    <img class="icon" src={itemTextureUrl(itemStack.identifier)} alt={itemStack.identifier} />
-    <div class="durability">
-        {#each Array.from({ length: 10 }, (x, i) => 10 - i) as index}
-            <div class="point" class:active={index <= damage}></div>
-        {/each}
-    </div>
+    <img src={itemTextureUrl(itemStack.identifier)} alt={itemStack.identifier}/>
+    {#if itemStack.maxDamage > 0}
+        <div class="durability">
+            <div style="width: {durability}%"></div>
+        </div>
+    {:else if itemStack.count > 1}
+        <span class="count">{itemStack.count}</span>
+    {/if}
 </div>
 
 <style lang="scss">
+  .armor-status {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 24px;
+    height: 26px;
 
-    .armor-status {
-        display: flex;
-        align-items: center;
-        column-gap: 5px;
+    img {
+      width: 20px;
+      height: 20px;
+      image-rendering: pixelated;
     }
+  }
 
-    .icon {
-        height: 30px;
-        width: 30px;
-        image-rendering: pixelated;
+  .durability {
+    width: 20px;
+    height: 3px;
+    margin-top: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--targethud-armor-durability-background-color);
+
+    div {
+      height: 100%;
+      border-radius: 2px;
+      background-color: var(--targethud-armor-durability-color);
+      transition: width 0.5s ease;
     }
+  }
 
-    .durability {
-        display: flex;
-        flex-direction: column;
-        row-gap: 1px;
-
-        .point {
-            background-color: var(--targethud-armor-point-background-color);
-            height: 3px;
-            width: 5px;
-            border-radius: 1px;
-            transition: ease background-color 0.7s;
-
-            &.active {
-                background-color: var(--targethud-armor-point-active-color);
-            }
-        }
-    }
+  .count {
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--targethud-text-color);
+    text-shadow: 1px 1px var(--item-count-shadow-color);
+  }
 </style>

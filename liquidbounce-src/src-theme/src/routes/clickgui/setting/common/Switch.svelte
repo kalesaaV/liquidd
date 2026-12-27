@@ -1,5 +1,6 @@
 <script lang="ts">
     import {createEventDispatcher} from "svelte";
+    import Toggle from "./Toggle.svelte";
 
     export let value: boolean;
     export let name: string;
@@ -8,12 +9,9 @@
 </script>
 
 <label class="switch-container">
-    <span class="switch">
-        <input type="checkbox" bind:checked={value} on:change={() => dispatch("change")}/>
-        <span class="slider"></span>
-    </span>
-
+    <input type="checkbox" bind:checked={value} on:change={() => dispatch("change")}/>
     <span class="name">{name}</span>
+    <Toggle active={value}/>
 </label>
 
 <style lang="scss">
@@ -21,59 +19,22 @@
   .switch-container {
     display: flex;
     align-items: center;
+    column-gap: 8px;
     cursor: pointer;
   }
 
+  input {
+    display: none;
+  }
+
   .name {
+    flex: 1;
+    min-width: 0;
     font-weight: 500;
     color: var(--clickgui-text-color);
     font-size: 12px;
-    margin-left: 7px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-
-  .slider {
-    position: absolute;
-    top: 2px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: var(--clickgui-switch-track-color);
-    transition: 0.15s cubic-bezier(0.23, 1, 0.32, 1);
-    height: 8px;
-    border-radius: 4px;
-
-    &::before {
-      position: absolute;
-      content: "";
-      height: 12px;
-      width: 12px;
-      top: -2px;
-      left: 0;
-      background-color: var(--clickgui-switch-thumb-color);
-      transition: 0.15s cubic-bezier(0.23, 1, 0.32, 1);
-      border-radius: 50%;
-    }
-  }
-
-  .switch {
-    position: relative;
-    width: 22px;
-    height: 12px;
-
-    input {
-      display: none;
-    }
-
-    input:checked + .slider {
-      background-color: var(--clickgui-switch-track-active-color);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(10px);
-      background-color: var(--clickgui-switch-thumb-active-color);
-    }
   }
 </style>

@@ -9,7 +9,7 @@
 <div class="basic-menu" in:fly|global={{duration: 180, x: -24}}>
     <div class="buttons">
         <ButtonContainer vertical>
-            <IconButton title="Full Mode" icon="liquidbounce" on:click={toggleBasicMode}/>
+            <IconButton title="Full Mode" icon="morozilka" on:click={toggleBasicMode}/>
             <IconButton title="Click GUI" icon="clickgui" on:click={() => openScreen("clickgui")}/>
             <IconButton title="Alt Manager" icon="user" on:click={() => openScreen("altmanager")}/>
             <IconButton title="Proxy Manager" icon="proxymanager" on:click={() => openScreen("proxymanager")}/>

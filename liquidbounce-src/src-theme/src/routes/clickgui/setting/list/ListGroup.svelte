@@ -96,6 +96,6 @@
     gap: 3px;
     margin: 0 5px 4px 2px;
     padding: 3px 0 3px 6px;
-    border-left: solid 2px var(--clickgui-setting-group-border-color);
+    border-left: solid 1px var(--clickgui-setting-group-border-color);
   }
 </style>

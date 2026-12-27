@@ -119,7 +119,8 @@
         background-clip: content-box;
         display: flex;
         flex-direction: column;
-        border-radius: 5px;
+        border: solid 1px var(--glass-border-color);
+        border-radius: 12px;
         overflow: hidden;
     }
 
@@ -127,7 +128,8 @@
       background-clip: content-box;
       background-color: var(--tabgui-modules-background-color);
       margin-left: 6px;
-      border-radius: 5px;
+      border: solid 1px var(--glass-border-color);
+      border-radius: 12px;
       min-width: 100px;
       display: flex;
       flex-direction: column;

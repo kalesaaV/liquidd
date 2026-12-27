@@ -5,8 +5,8 @@
   "singleton": true,
   "alignment": {
     "horizontalAlignment": "Left",
-    "horizontalOffset": 15,
+    "horizontalOffset": 12,
     "verticalAlignment": "Top",
-    "verticalOffset": 90
+    "verticalOffset": 58
   }
 }

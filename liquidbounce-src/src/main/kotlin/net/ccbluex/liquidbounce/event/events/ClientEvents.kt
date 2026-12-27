@@ -104,6 +104,9 @@ class GameModeChangeEvent(val gameMode: GameType) : Event(), WebSocketEvent
 @Tag("targetChange")
 class TargetChangeEvent(val target: PlayerData?) : Event(), WebSocketEvent
 
+@Tag("combatStateChange")
+class CombatStateChangeEvent(val inCombat: Boolean) : Event(), WebSocketEvent
+
 @Tag("blockCountChange")
 class BlockCountChangeEvent(val nextBlock: Block?, val count: Int?) : Event(), WebSocketEvent
 

@@ -13,7 +13,7 @@
     background-color: var(--clickgui-button-background-color);
     border: none;
     padding: 6px 10px;
-    border-radius: 3px;
+    border-radius: 7px;
     width: 100%;
     cursor: pointer;
     transition: ease background-color .2s;

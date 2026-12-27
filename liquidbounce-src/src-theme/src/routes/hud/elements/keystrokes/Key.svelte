@@ -30,7 +30,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 500;
     transition: ease box-shadow .2s;

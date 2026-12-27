@@ -1,0 +1,21 @@
+@mixin glass($radius: 12px) {
+  background-color: var(--glass-background-color);
+  border: solid 1px var(--glass-border-color);
+  border-radius: $radius;
+  box-shadow: inset 0 1px 0 var(--glass-highlight-color), 0 6px 20px var(--glass-shadow-color);
+}
+
+@mixin cryo-tube($height: 8px) {
+  position: relative;
+  height: $height;
+  border: solid 1px var(--cryo-tube-border-color);
+  border-radius: $height;
+  background-color: var(--cryo-tube-background-color);
+  box-shadow: inset 0 1px 3px var(--cryo-tube-shadow-color);
+}
+
+@mixin nitrogen {
+  background-image: linear-gradient(to bottom, var(--cryo-tube-shine-color), transparent 45%),
+  linear-gradient(to right, var(--cryo-nitrogen-start-color), var(--cryo-nitrogen-end-color));
+  box-shadow: 0 0 9px var(--cryo-glow-color);
+}

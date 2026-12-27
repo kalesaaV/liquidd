@@ -101,7 +101,7 @@ class ErrorHandler private constructor(
         return builder.toString().trimEnd().also { builder.setLength(0) }
     }
 
-    private inline val title get() = "${LiquidBounce.CLIENT_NAME} Nextgen"
+    private inline val title get() = LiquidBounce.BRAND_NAME
 
     private val builder = StringBuilder()
 

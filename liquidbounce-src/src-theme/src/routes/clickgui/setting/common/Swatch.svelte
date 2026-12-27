@@ -18,8 +18,8 @@
     height: 20px;
     padding: 2px;
     border: none;
-    border-radius: 3px;
-    outline: 1px solid var(--clickgui-grid-color);
+    border-radius: 7px;
+    outline: 1px solid var(--glass-border-color);
     outline-offset: -1px;
     background-color: transparent;
     cursor: pointer;

@@ -65,7 +65,8 @@
 
   .scoreboard {
     width: max-content;
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 12px;
     overflow: hidden;
     font-size: 14px;
   }

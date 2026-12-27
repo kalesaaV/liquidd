@@ -35,7 +35,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 5px 0 0 5px;
+    border-radius: 12px 0 0 12px;
   }
 
   .input {
@@ -45,7 +45,7 @@
     background-color: var(--menu-input-background-color);
     border: none;
     padding: 0 20px 0 18px;
-    border-radius: 0 5px 5px 0;
+    border-radius: 0 12px 12px 0;
     border-left: solid 2px var(--menu-input-divider-color);
     width: 100%;
 

@@ -1,27 +1,36 @@
-
-.noUi-handle {
-    background-color: var(--clickgui-slider-handle-color);
-    box-shadow: unset;
-    border: none;
-    border-radius: 50%;
-    height: 12px !important;
-    width: 12px !important;
-    transform: translate(-5px, 1px);
-}
-
-.noUi-handle::after,
-.noUi-handle::before {
-    display: none;
-}
+@use "../../../freezer" as *;
 
 .noUi-target {
+    @include cryo-tube(8px);
     margin: 10px 0;
-    height: 2px;
-    border: none;
-    background-color: var(--clickgui-slider-track-color);
-    box-shadow: unset;
+}
+
+.noUi-connects {
+    border-radius: inherit;
 }
 
 .noUi-connect {
-    background-color: var(--clickgui-slider-fill-color);
+    @include nitrogen;
+}
+
+.noUi-horizontal .noUi-handle {
+    top: -4px;
+    right: -7px;
+    width: 14px;
+    height: 14px;
+    border: solid 2px var(--accent-color);
+    border-radius: 50%;
+    background-color: var(--clickgui-slider-handle-color);
+    box-shadow: 0 0 8px var(--cryo-glow-color);
+    transition: box-shadow 0.2s ease;
+
+    &:hover,
+    &.noUi-active {
+        box-shadow: 0 0 14px var(--accent-color);
+    }
+
+    &::after,
+    &::before {
+        display: none;
+    }
 }

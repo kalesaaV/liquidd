@@ -46,6 +46,9 @@ class LottieRenderer(
 
     var progress = 0f
 
+    /** The frame inside the [AMBIENT] layer; it runs on through jumps of the timeline. */
+    var ambientFrame = 0f
+
     /** GUI position of the [CONTENT] layer's anchor after the last [render]; NaN without one. */
     val content = Vector2f(Float.NaN, Float.NaN)
 
@@ -166,7 +169,7 @@ class LottieRenderer(
             )
 
             is LottieContent.Precomp ->
-                renderComposition(graphics, content.layers, (frame - layer.startTime) / layer.timeStretch, alpha)
+                renderComposition(graphics, content.layers, layer.contentFrame(frame, ambientFrame), alpha)
 
             is LottieContent.Shapes -> drawShapes(graphics, content.items, frame, alpha)
             LottieContent.Empty -> {}
@@ -265,6 +268,7 @@ class LottieRenderer(
     companion object {
         const val PROGRESS = "progress"
         const val CONTENT = "content"
+        const val AMBIENT = "ambient"
         private const val MIN_ALPHA = 0.002f
         private const val CORNER_SEGMENTS = 6
         private const val ELLIPSE_SEGMENTS = 48

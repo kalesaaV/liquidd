@@ -88,7 +88,7 @@ object Splash {
         }
 
         /** Draws [frame] contained in the screen and centered. */
-        fun draw(graphics: GuiGraphicsExtractor, frame: Float, progress: Float, alpha: Float) {
+        fun draw(graphics: GuiGraphicsExtractor, frame: Float, progress: Float, ambientMillis: Float, alpha: Float) {
             val animation = loaded.bundle.animation
             val width = graphics.guiWidth().toFloat()
             val height = graphics.guiHeight().toFloat()
@@ -97,6 +97,7 @@ object Splash {
                 translate((width - animation.width * scale) / 2f, (height - animation.height * scale) / 2f)
                 scale(scale)
                 renderer.progress = progress
+                renderer.ambientFrame = ambientMillis * animation.frameRate / 1000f
                 renderer.render(graphics, frame, alpha)
             }
         }
@@ -128,6 +129,7 @@ object Splash {
     private var smoothFrames = 0
 
     private var progress = 0f
+    private var ambientMillis = 0f
 
     private val settings get() = active?.loaded?.bundle?.settings
 
@@ -181,6 +183,7 @@ object Splash {
         requested = null
         hurried = false
         progress = 0f
+        ambientMillis = 0f
         SplashProgress.startup = LiquidBounce.taskManager?.isCompleted != true
     }
 
@@ -255,10 +258,12 @@ object Splash {
             this.progress = this.progress.approach(maxOf(progress, this.progress), millis, PROGRESS_RATE)
         }
 
+        ambientMillis += delta.coerceIn(0L, MAX_FRAME_MILLIS)
+
         val started = System.nanoTime()
         try {
             timeline.advance(millis, active.playSound)
-            active.draw(graphics, timeline.drawFrame, this.progress, alpha)
+            active.draw(graphics, timeline.drawFrame, this.progress, ambientMillis, alpha)
         } catch (e: Exception) {
             fail("Failed to draw the splash screen", e)
             return

@@ -98,6 +98,15 @@ class LottieAnimationTest {
     }
 
     @Test
+    fun `ambient layers loop on their own clock`() {
+        val layers = animation(
+            """[{"ty":3,"nm":"ambient","ip":0,"op":120},{"ty":3,"nm":"logo","ip":0,"op":120,"st":10}]"""
+        ).layers
+        assertEquals(30f, layers[0].contentFrame(90f, 150f), 1e-3f)
+        assertEquals(80f, layers[1].contentFrame(90f, 150f), 1e-3f)
+    }
+
+    @Test
     fun `marker names come from plain and After Effects style comments`() {
         val markers = animation(
             "[]",

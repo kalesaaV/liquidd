@@ -48,6 +48,7 @@
     display: flex;
     gap: 5px;
     padding: 6px;
+    border: solid 1px var(--glass-border-color);
     border-radius: 999px;
     background-color: var(--clickgui-tabs-background-color);
     box-shadow: 0 0 10px var(--clickgui-tabs-shadow-color);

@@ -20,7 +20,6 @@ package net.ccbluex.liquidbounce.features.module.modules.render
 
 import com.mojang.blaze3d.platform.InputConstants
 import net.ccbluex.liquidbounce.LiquidBounce
-import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.event.EventManager
 import net.ccbluex.liquidbounce.event.events.BrowserReadyEvent
 import net.ccbluex.liquidbounce.event.events.ClickGuiScaleChangeEvent
@@ -77,24 +76,6 @@ object ModuleClickGui :
             return screen is CustomSharedMinecraftScreen && screen.screenType == CustomScreenType.CLICK_GUI ||
                 screen is CustomStandaloneMinecraftScreen && screen.screenType == CustomScreenType.CLICK_GUI
         }
-
-    object Snapping : ToggleableValueGroup(this, "Snapping", true) {
-
-        @Suppress("UnusedPrivateProperty", "unused")
-        private val gridSize by int("GridSize", 10, 1..100, "px").onChanged {
-            EventManager.callEvent(ClickGuiValueChangeEvent(ModuleClickGui))
-        }
-
-        init {
-            inner.find { it.name == "Enabled" }?.onChanged {
-                EventManager.callEvent(ClickGuiValueChangeEvent(ModuleClickGui))
-            }
-        }
-    }
-
-    init {
-        tree(Snapping)
-    }
 
     @Suppress("UnusedPrivateProperty")
     private val useStandaloneScreen by boolean("Cache", true).onChanged {

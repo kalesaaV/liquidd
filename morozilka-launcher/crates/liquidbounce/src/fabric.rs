@@ -86,9 +86,10 @@ struct FabricModJson {
     breaks: HashMap<String, DependencySpec>,
 }
 
-/// Collected `fabricloader` and Fabric API (`fabric-api` / `fabric`) constraints from mods.
+/// Collected Minecraft, `fabricloader` and Fabric API (`fabric-api` / `fabric`) constraints from mods.
 #[derive(Debug, Default, Clone)]
 pub struct FabricConstraints {
+    pub minecraft_depends: Vec<Vec<String>>,
     pub loader_depends: Vec<Vec<String>>,
     pub loader_breaks: Vec<Vec<String>>,
     pub api_depends: Vec<Vec<String>>,
@@ -97,10 +98,15 @@ pub struct FabricConstraints {
 
 impl FabricConstraints {
     pub fn merge(&mut self, other: FabricConstraints) {
+        self.minecraft_depends.extend(other.minecraft_depends);
         self.loader_depends.extend(other.loader_depends);
         self.loader_breaks.extend(other.loader_breaks);
         self.api_depends.extend(other.api_depends);
         self.api_breaks.extend(other.api_breaks);
+    }
+
+    pub fn satisfies_minecraft(&self, version: &str) -> bool {
+        satisfies(version, &self.minecraft_depends, &[])
     }
 
     pub fn satisfies_loader(&self, version: &str) -> bool {
@@ -112,7 +118,7 @@ impl FabricConstraints {
     }
 }
 
-/// Parses `depends` and `breaks` constraints for `fabricloader` and Fabric API from a
+/// Parses `depends` and `breaks` constraints for Minecraft, `fabricloader` and Fabric API from a
 /// `fabric.mod.json` byte slice.
 pub fn parse_mod_json(bytes: &[u8]) -> Result<FabricConstraints> {
     let mod_json: FabricModJson = serde_json::from_slice(bytes)?;
@@ -120,6 +126,7 @@ pub fn parse_mod_json(bytes: &[u8]) -> Result<FabricConstraints> {
 
     for (id, spec) in mod_json.depends {
         match id.as_str() {
+            "minecraft" => constraints.minecraft_depends.push(spec.into_vec()),
             "fabricloader" => constraints.loader_depends.push(spec.into_vec()),
             "fabric-api" | "fabric" => constraints.api_depends.push(spec.into_vec()),
             _ => {}
@@ -483,6 +490,15 @@ mod tests {
         assert!(constraints.satisfies_api("0.168.0+26.3"));
         assert!(!constraints.satisfies_api("0.165.0+26.3"));
         assert!(!constraints.satisfies_api("0.200.0+26.3"));
+    }
+
+    #[test]
+    fn checks_the_minecraft_versions_of_a_mod() {
+        let constraints = parse_mod_json(br#"{"depends":{"minecraft":">26.2 <26.4"}}"#).unwrap();
+        assert!(constraints.satisfies_minecraft("26.3"));
+        assert!(!constraints.satisfies_minecraft("26.2"));
+        assert!(!constraints.satisfies_minecraft("1.21.4"));
+        assert!(FabricConstraints::default().satisfies_minecraft("1.21.4"));
     }
 
     #[test]

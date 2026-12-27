@@ -60,7 +60,8 @@
   .menu-list {
     background-color: var(--menu-button-container-background-color);
     flex: 1;
-    border-radius: 5px;
+    border: solid 1px var(--glass-border-color);
+    border-radius: 16px;
     margin-bottom: 25px;
     position: relative;
   }

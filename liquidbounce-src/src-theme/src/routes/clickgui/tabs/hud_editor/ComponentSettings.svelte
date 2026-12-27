@@ -115,8 +115,9 @@
     .settings {
       background-color: var(--clickgui-hud-editor-component-settings-background-color);
       padding: 5px 10px;
-      border-radius: 5px;
-      width: 200px;
+      border: solid 1px var(--glass-border-color);
+      border-radius: 12px;
+      width: 220px;
       box-shadow: 0 0 10px var(--clickgui-hud-editor-component-settings-shadow-color);
       max-height: 350px;
       overflow: auto;

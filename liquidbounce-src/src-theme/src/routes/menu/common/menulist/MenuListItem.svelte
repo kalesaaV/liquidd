@@ -57,7 +57,7 @@
     background-color: var(--menu-list-item-background-color);
     padding: 15px 25px;
     column-gap: 15px;
-    border-radius: 5px;
+    border-radius: 12px;
     transition: ease background-color .2s;
     align-items: center;
     cursor: grab;
