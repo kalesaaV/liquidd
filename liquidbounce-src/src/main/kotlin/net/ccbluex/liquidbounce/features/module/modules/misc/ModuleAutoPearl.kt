@@ -1,0 +1,223 @@
+/*
+ * This file is part of LiquidBounce (https://github.com/CCBlueX/LiquidBounce)
+ *
+ * Copyright (c) 2015 - 2026 CCBlueX
+ *
+ * LiquidBounce is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * LiquidBounce is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with LiquidBounce. If not, see <https://www.gnu.org/licenses/>.
+ */
+package net.ccbluex.liquidbounce.features.module.modules.misc
+
+import net.ccbluex.agent.simulation.SimulatedInput
+import net.ccbluex.agent.simulation.SimulatedPlayer
+import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
+import net.ccbluex.liquidbounce.config.types.list.Tagged
+import net.ccbluex.liquidbounce.event.SuspendHandlerBehavior
+import net.ccbluex.liquidbounce.event.events.PacketEvent
+import net.ccbluex.liquidbounce.event.events.RotationUpdateEvent
+import net.ccbluex.liquidbounce.event.handler
+import net.ccbluex.liquidbounce.event.requires
+import net.ccbluex.liquidbounce.event.suspendHandler
+import net.ccbluex.liquidbounce.event.tickConditional
+import net.ccbluex.liquidbounce.event.wrapContinuationInterceptor
+import net.ccbluex.liquidbounce.features.global.GlobalSettingsTarget
+import net.ccbluex.liquidbounce.features.module.ClientModule
+import net.ccbluex.liquidbounce.features.module.ModuleCategories
+import net.ccbluex.liquidbounce.features.module.modules.combat.killaura.ModuleKillAura
+import net.ccbluex.liquidbounce.utils.aiming.RotationsValueGroup
+import net.ccbluex.liquidbounce.utils.aiming.data.Rotation
+import net.ccbluex.liquidbounce.utils.aiming.projectiles.pearlRotation
+import net.ccbluex.liquidbounce.utils.aiming.utils.RotationUtil
+import net.ccbluex.liquidbounce.utils.combat.CombatManager
+import net.ccbluex.liquidbounce.utils.combat.CustomTargets
+import net.ccbluex.liquidbounce.utils.entity.fromClientPlayer
+import net.ccbluex.liquidbounce.utils.inventory.Slots
+import net.ccbluex.liquidbounce.utils.inventory.useHotbarSlotOrOffhand
+import net.ccbluex.liquidbounce.utils.kotlin.Priority
+import net.ccbluex.liquidbounce.utils.math.toRadians
+import net.ccbluex.liquidbounce.utils.movement.DirectionalInput
+import net.ccbluex.liquidbounce.utils.render.trajectory.TrajectoryInfo
+import net.ccbluex.liquidbounce.utils.render.trajectory.TrajectoryInfoRenderer
+import net.ccbluex.liquidbounce.utils.render.trajectory.TrajectoryType
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket
+import net.minecraft.util.Mth
+import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.EntitySpawnReason
+import net.minecraft.world.entity.EntityTypes
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl
+import net.minecraft.world.item.Items
+import net.minecraft.world.phys.HitResult
+import net.minecraft.world.phys.Vec3
+import kotlin.math.min
+
+private const val MAX_SIMULATED_TICKS = 240
+
+/**
+ * Auto pearl module
+ *
+ * AutoPearl aims and throws a pearl at an enemies pearl trajectory
+ *
+ * @author sqlerrorthing
+ */
+object ModuleAutoPearl : ClientModule(
+    "AutoPearl",
+    ModuleCategories.COMBAT,
+    aliases = listOf("PearlFollower", "PearlTarget")
+) {
+
+    private val mode by enumChoice("Mode", Modes.TRIGGER)
+
+    private object Limits : ToggleableValueGroup(this, "Limits", true) {
+        val angle by int("Angle", 180, 0..180, suffix = "°")
+        val activationDistance by float("MinDistance", 8.0f, 0.0f..10.0f, suffix = "m")
+        val destDistance by float("DestinationDistance", 8.0f, 0.0f..30.0f, suffix = "m")
+    }
+
+    private object Rotate : ToggleableValueGroup(this, "Rotate", true) {
+        val rotations = tree(RotationsValueGroup(this))
+    }
+
+    init {
+        treeAll(Rotate, Limits)
+    }
+
+    private val combatPauseTime by int("CombatPauseTime", 0, 0..40, "ticks")
+    private val slotResetDelay by intRange("SlotResetDelay", 0..0, 0..40, "ticks")
+    private val customTargets = tree(CustomTargets(this, GlobalSettingsTarget.combat))
+
+    private val queue = ArrayDeque<Rotation>()
+
+    @Suppress("unused")
+    private val pearlSpawnHandler = handler<PacketEvent> { event ->
+        if (event.packet !is ClientboundAddEntityPacket || event.packet.type != EntityTypes.ENDER_PEARL) {
+            return@handler
+        }
+
+        Slots.OffhandWithHotbar.findSlot(Items.ENDER_PEARL) ?: return@handler
+
+        val data = event.packet
+        val entity = data.type.create(world, EntitySpawnReason.SPAWN_ITEM_USE) as ThrownEnderpearl
+        entity.recreateFromPacket(data)
+
+        mc.execute {
+            proceedPearl(
+                pearl = entity,
+                // entity.velocity & entity.pos doesn't work, don't use it
+                velocity = with(data) { Vec3(movement.x, movement.y, movement.z) },
+                pearlPos = with(data) { Vec3(x, y, z) }
+            )
+        }
+    }
+
+    @Suppress("unused")
+    private val throwHandler = suspendHandler<RotationUpdateEvent>(
+        context = wrapContinuationInterceptor(),
+        behavior = SuspendHandlerBehavior.Exclusive.Drop
+    ) {
+        val rotation = queue.removeFirstOrNull() ?: return@suspendHandler
+        val itemSlot by requires { Slots.OffhandWithHotbar.findSlot(Items.ENDER_PEARL) }
+        fun isAimed() = Rotate.rotations.rotateTo(
+            rotation, Priority.IMPORTANT_FOR_USAGE_3, tolerance = 1f
+        ).isMetByServer
+
+        CombatManager.pauseCombatForAtLeast(combatPauseTime)
+        if (Rotate.enabled && !isAimed() && tickConditional(20, ::isAimed)) {
+            return@suspendHandler
+        }
+
+        val (yaw, pitch) = rotation.normalize()
+        useHotbarSlotOrOffhand(itemSlot, slotResetDelay.random(), yaw, pitch)
+    }
+
+    private fun proceedPearl(
+        pearl: ThrownEnderpearl,
+        velocity: Vec3,
+        pearlPos: Vec3
+    ) {
+        if (queue.isNotEmpty() || !canTrigger(pearl)) {
+            return
+        }
+
+        val landing = runSimulation(
+            owner = pearl.owner ?: player,
+            velocity = velocity,
+            pos = pearlPos
+        ) ?: return
+
+        if (Limits.enabled && landing.location.closerThan(player.position(), Limits.activationDistance.toDouble())) {
+            return
+        }
+
+        val maxMiss = if (Limits.enabled) min(3.0, Limits.destDistance.toDouble()) else 3.0
+        val rotation = pearlRotation(throwerAfterTurn(landing.location), landing, maxMiss) ?: return
+        queue.add(rotation)
+    }
+
+    private fun throwerAfterTurn(destination: Vec3): SimulatedPlayer {
+        val thrower = SimulatedPlayer.fromClientPlayer(SimulatedInput.fromClientPlayer(DirectionalInput(player.input)))
+        if (Rotate.enabled) {
+            val turnTicks = Rotate.rotations.calculateTicks(Rotation.lookingAt(destination, player.eyePosition))
+            repeat(min(turnTicks, 20) + 1) { thrower.tick() }
+        }
+        return thrower
+    }
+
+    private fun canTrigger(pearl: ThrownEnderpearl): Boolean {
+        if (Limits.enabled && Mth.cos(Limits.angle.toDouble().toRadians()) > RotationUtil.crosshairCosToEntity(pearl)) {
+            return false
+        }
+
+        if (pearl.owner == null) {
+            return mode == Modes.TRIGGER
+        }
+
+        if (pearl.owner === player) {
+            return false
+        }
+
+        return when(mode) {
+            Modes.TRIGGER -> customTargets.shouldAttack(pearl.owner!!)
+            Modes.TARGET -> ModuleKillAura.targetTracker.target === pearl.owner
+        }
+    }
+
+    private fun runSimulation(
+        owner: Entity,
+        velocity: Vec3,
+        pos: Vec3,
+        trajectoryInfo: TrajectoryInfo = TrajectoryInfo.GENERIC,
+        renderOffset: Vec3 = Vec3.ZERO
+    ): HitResult? =
+        TrajectoryInfoRenderer(
+            simulationOwner = owner,
+            displayOwner = owner,
+            icon = Items.ENDER_PEARL.defaultInstance,
+            velocity = velocity,
+            pos = pos,
+            trajectoryInfo = trajectoryInfo,
+            trajectoryType = TrajectoryType.ENDER_PEARL,
+            areaEffect = null,
+            type = TrajectoryInfoRenderer.Type.REAL,
+            renderOffset = renderOffset
+        ).runSimulation(MAX_SIMULATED_TICKS).hitResult
+
+    override fun onDisabled() {
+        queue.clear()
+    }
+
+    private enum class Modes(override val tag: String) : Tagged {
+        TRIGGER("Trigger"),
+        TARGET("Target")
+    }
+
+}
