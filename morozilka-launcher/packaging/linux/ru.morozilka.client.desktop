@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Morozilka Client
+Comment=A Minecraft launcher that feels like a deep freezer
+Exec=morozilka-client
+Icon=ru.morozilka.client
+Terminal=false
+Categories=Game;
+StartupWMClass=morozilka-client

@@ -1,0 +1,110 @@
+@font-face {
+    font-family: "Inter";
+    font-weight: 600;
+    src: url("font/Inter-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 500;
+    src: url("font/Inter-Medium.ttf");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 400;
+    src: url("font/Inter-Regular.ttf");
+}
+
+/* Deep Freeze: the inside of a freezer chamber behind frosted glass. */
+:root {
+    --ice-void: #060B14;
+    --ice-deep: #0B1526;
+
+    --glass-bg: rgba(13, 25, 45, 0.7);
+    --glass-border: rgba(165, 243, 252, 0.3);
+    --glass-blur: blur(14px);
+    --glass-shadow: 0 12px 40px rgba(2, 8, 20, 0.55), inset 0 1px 0 rgba(240, 249, 255, 0.08);
+
+    --ice-cyan: #00E5FF;
+    --ice-cyan-deep: #00B4D8;
+    --ice-blue: #7DD3FC;
+    --ice-white: #F0F9FF;
+    --ice-dim: rgba(186, 230, 253, 0.66);
+    --ice-faint: rgba(186, 230, 253, 0.42);
+    --ice-line: rgba(165, 243, 252, 0.16);
+    --ice-inset: rgba(125, 211, 252, 0.07);
+    --ice-inset-strong: rgba(4, 12, 24, 0.5);
+    /* Text on the cyan of a cryo button. */
+    --ice-ink: #03131F;
+
+    --cryo-gradient: linear-gradient(135deg, #00B4D8 0%, #00E5FF 100%);
+    --cryo-glow: 0 0 18px rgba(0, 229, 255, 0.45);
+
+    --thaw: #FF5C7A;
+    --thaw-deep: #C2264B;
+    --amber: #FFC46B;
+    --mint: #5EEAD4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-appearance: none;
+}
+
+*:focus {
+    outline: none;
+}
+
+body {
+    background: transparent;
+    color: var(--ice-white);
+    font-family: "Inter", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    user-select: none;
+    height: 100%;
+    overflow: hidden;
+}
+
+::selection {
+    background: rgba(0, 229, 255, 0.35);
+    color: var(--ice-white);
+}
+
+::placeholder {
+    color: var(--ice-faint);
+}
+
+::-webkit-scrollbar {
+    width: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, var(--ice-blue), var(--ice-cyan));
+    border-radius: 5px;
+}
+
+/* A panel of frozen glass. */
+.frosted-glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    transition: ease box-shadow .2s, ease border-color .2s;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+    border-bottom-color: var(--ice-cyan);
+    box-shadow: 0 8px 14px -10px var(--ice-cyan);
+}

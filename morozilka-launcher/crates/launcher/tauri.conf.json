@@ -1,0 +1,77 @@
+{
+  "productName": "Morozilka Client",
+  "version": "0.8.0",
+  "identifier": "ru.morozilka.client",
+  "build": {
+    "beforeBuildCommand": { "script": "bun run build", "cwd": "../../ui" },
+    "beforeDevCommand": { "script": "bun run dev", "cwd": "../../ui", "wait": false },
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../../ui/dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "Morozilka Client",
+        "label": "main",
+        "width": 1000,
+        "minWidth": 1000,
+        "height": 670,
+        "minHeight": 670,
+        "resizable": true,
+        "fullscreen": false,
+        "transparent": true,
+        "decorations": false,
+        "center": true,
+        "shadow": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "category": "Game",
+    "copyright": "Morozilka Client contributors, CCBlueX (GPL-3.0)",
+    "publisher": "Morozilka",
+    "externalBin": [],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "shortDescription": "Morozilka Client, a Minecraft launcher that feels like a deep freezer",
+    "longDescription": "Installs, updates and starts Morozilka Client together with Minecraft, the mod loader, Java and your mods.",
+    "license": "GPL-3.0",
+    "licenseFile": "../../LICENSE",
+    "resources": [],
+    "targets": "all",
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      }
+    },
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": true
+      },
+      "deb": {
+        "files": {
+          "/usr/share/metainfo/ru.morozilka.client.metainfo.xml": "../../packaging/linux/ru.morozilka.client.metainfo.xml"
+        }
+      }
+    },
+    "macOS": {
+      "entitlements": null,
+      "exceptionDomain": "",
+      "frameworks": [],
+      "providerShortName": null,
+      "signingIdentity": null
+    }
+  }
+}
