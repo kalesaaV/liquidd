@@ -23,6 +23,7 @@ import net.ccbluex.fastutil.forEachInt
 import net.ccbluex.liquidbounce.event.EventListener
 import net.ccbluex.liquidbounce.event.EventManager
 import net.ccbluex.liquidbounce.event.events.AttackEntityEvent
+import net.ccbluex.liquidbounce.event.events.CombatStateChangeEvent
 import net.ccbluex.liquidbounce.event.events.GameTickEvent
 import net.ccbluex.liquidbounce.event.events.PacketEvent
 import net.ccbluex.liquidbounce.event.events.TargetChangeEvent
@@ -67,6 +68,7 @@ object CombatManager : EventListener {
 
     const val PAUSE_COMBAT = 40 // 40 ticks = 2 seconds
     var duringCombat: Int = 0
+    private var reportedCombat = false
 
     /**
      * [Timer.realTicks] when the server last restarted our attack cooldown.
@@ -127,9 +129,14 @@ object CombatManager : EventListener {
     }
 
     private fun updateDuringCombat() {
-        if (duringCombat <= 0) return
+        if (duringCombat > 0) {
+            duringCombat--
+        }
 
-        duringCombat--
+        if (isInCombat != reportedCombat) {
+            reportedCombat = isInCombat
+            EventManager.callEvent(CombatStateChangeEvent(reportedCombat))
+        }
     }
 
     /**

@@ -58,6 +58,7 @@ import net.ccbluex.liquidbounce.event.events.ClientPlayerStatisticsEvent
 import net.ccbluex.liquidbounce.event.events.ClientShutdownEvent
 import net.ccbluex.liquidbounce.event.events.ClientStartEvent
 import net.ccbluex.liquidbounce.event.events.ClosedCaptionsEvent
+import net.ccbluex.liquidbounce.event.events.CombatStateChangeEvent
 import net.ccbluex.liquidbounce.event.events.ComponentsUpdateEvent
 import net.ccbluex.liquidbounce.event.events.ConnectionDetailsEvent
 import net.ccbluex.liquidbounce.event.events.DeathEvent
@@ -255,6 +256,7 @@ internal val ALL_EVENT_CLASSES: Array<Class<out Event>> = arrayOf(
     ConnectionDetailsEvent::class.java,
     ServerPingedEvent::class.java,
     TargetChangeEvent::class.java,
+    CombatStateChangeEvent::class.java,
     BlockCountChangeEvent::class.java,
     BedStateChangeEvent::class.java,
     GameModeChangeEvent::class.java,
