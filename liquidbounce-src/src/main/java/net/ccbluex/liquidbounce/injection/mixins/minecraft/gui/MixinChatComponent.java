@@ -21,17 +21,20 @@ package net.ccbluex.liquidbounce.injection.mixins.minecraft.gui;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.ccbluex.liquidbounce.features.module.modules.misc.betterchat.ModuleBetterChat;
+import net.ccbluex.liquidbounce.features.module.modules.misc.chattweaks.ModuleChatTweaks;
 import net.ccbluex.liquidbounce.interfaces.GuiMessageLineAddition;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.ArrayListDeque;
 import net.minecraft.util.FormattedCharSequence;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
@@ -70,6 +73,11 @@ public abstract class MixinChatComponent {
         allMessages = new ArrayListDeque<>(100);
         // ArrayDeque for addFirst operations
         trimmedMessages = new ArrayListDeque<>(100);
+    }
+
+    @ModifyVariable(method = {"addPlayerMessage", "addServerSystemMessage"}, at = @At("HEAD"), argsOnly = true)
+    private Component hookTimestamp(Component message) {
+        return ModuleChatTweaks.INSTANCE.timestamped(message);
     }
 
     /**
