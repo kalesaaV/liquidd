@@ -274,6 +274,9 @@ val Player.isSlowDueToUsingItem: Boolean
 
 fun Entity.lastRenderPos() = Vec3(this.xOld, this.yOld, this.zOld)
 
+fun Entity.hurtProgress(tickDelta: Float): Float =
+    if (this is LivingEntity && hurtTime > 0) ((hurtTime - tickDelta) / hurtDuration).coerceIn(0f, 1f) else 0f
+
 fun Player.wouldBeCloseToFallOff(position: Vec3): Boolean {
     val hitbox =
         this.dimensions
