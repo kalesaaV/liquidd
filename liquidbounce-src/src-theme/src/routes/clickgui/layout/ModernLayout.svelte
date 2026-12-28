@@ -21,7 +21,7 @@
     }: LayoutProps = $props();
 </script>
 
-<div class="window" in:scale|global={{duration: 320, start: 0.94, easing: expoOut}} out:fade|global={{duration: 120}}>
+<div class="window" in:scale|global={{duration: 200, start: 0.94, easing: expoOut}} out:fade|global={{duration: 120}}>
     <Sidebar
             {categories}
             active={searching ? null : activeCategory}
@@ -40,7 +40,7 @@
         </div>
 
         {#key searching ? null : activeCategory}
-            <div class="page" in:fly={{duration: 320, y: 12, easing: expoOut}}>
+            <div class="page" in:fly={{duration: 180, y: 12, easing: expoOut}}>
                 {#if !searching && activeCategory === SETTINGS}
                     <GlobalSettings/>
                 {:else if visibleModules.length > 0}

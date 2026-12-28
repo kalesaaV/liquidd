@@ -102,7 +102,7 @@
     </div>
 
     {#if expanded && configurable}
-        <div class="settings" transition:slide={{duration: 380, easing: expoOut}}>
+        <div class="settings" transition:slide={{duration: 180, easing: expoOut}}>
             {#each configurable.value as setting, index (setting.name)}
                 <GenericSetting {path} bind:setting={configurable.value[index]} on:change={updateSettings}/>
             {/each}
@@ -116,8 +116,8 @@
     border: solid 1px var(--clickgui-module-border-color);
     border-radius: 12px;
     background-color: var(--clickgui-module-background-color);
-    transition: border-color 0.3s var(--ease-out-cubic), background-color 0.3s var(--ease-out-cubic),
-    box-shadow 0.3s var(--ease-out-cubic);
+    transition: border-color 0.15s var(--ease-out-cubic), background-color 0.15s var(--ease-out-cubic),
+    box-shadow 0.15s var(--ease-out-cubic);
 
     &:hover {
       background-color: var(--clickgui-module-hover-background-color);
@@ -156,8 +156,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition: color 0.3s var(--ease-out-cubic), transform 0.45s var(--ease-out-expo),
-    text-shadow 0.3s var(--ease-out-cubic);
+    transition: color 0.15s var(--ease-out-cubic), transform 0.25s var(--ease-out-expo),
+    text-shadow 0.15s var(--ease-out-cubic);
 
     .enabled & {
       color: var(--clickgui-module-enabled-color);
@@ -198,7 +198,7 @@
     background: url("/img/clickgui/icon-settings-expand.svg") center / 9px no-repeat;
     opacity: 0.6;
     transform: rotate(-90deg);
-    transition: transform 0.45s var(--ease-out-expo), opacity 0.3s var(--ease-out-cubic);
+    transition: transform 0.25s var(--ease-out-expo), opacity 0.15s var(--ease-out-cubic);
     cursor: pointer;
 
     &:hover {

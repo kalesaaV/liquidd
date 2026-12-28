@@ -84,7 +84,7 @@
     right: 0;
     border-radius: 10px;
     background-color: var(--clickgui-category-active-background-color);
-    transition: transform 0.35s var(--ease-out-expo);
+    transition: transform 0.2s var(--ease-out-expo);
 
     &::before {
       content: "";

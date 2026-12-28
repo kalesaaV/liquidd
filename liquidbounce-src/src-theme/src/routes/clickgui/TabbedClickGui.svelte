@@ -1,7 +1,16 @@
 <script lang="ts">
     import ClickGui from "./ClickGui.svelte";
     import Tabs from "./tabs/Tabs.svelte";
-    import {type ClickGuiStyle, darken, openings, os, scaleFactor, searchAutoFocus, style} from "./clickgui_store";
+    import {
+        type ClickGuiStyle,
+        darken,
+        openings,
+        os,
+        scaleFactor,
+        searchAutoFocus,
+        snowfall,
+        style
+    } from "./clickgui_store";
     import type {ConfigurableSetting} from "../../integration/types";
     import {onMount} from "svelte";
     import {
@@ -95,6 +104,7 @@
         clickGuiScaleFactor = configurable.value.find(v => v.name === "Scale")?.value as number ?? 1;
         $style = configurable.value.find(v => v.name === "Style")?.value as ClickGuiStyle ?? "Modern";
         $searchAutoFocus = configurable.value.find(v => v.name === "SearchBarAutoFocus")?.value as boolean ?? true;
+        $snowfall = configurable.value.find(v => v.name === "Snowfall")?.value as boolean ?? false;
     }
 
     onMount(async () => {
@@ -132,7 +142,9 @@
 >
     {#if open && $darken && $style !== "Compact"}
         <div class="chamber" out:fade|global={{duration: 150}}>
-            <IceFall/>
+            {#if $snowfall}
+                <IceFall/>
+            {/if}
             <Frost/>
         </div>
     {/if}
@@ -155,5 +167,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    contain: strict;
+    will-change: transform;
   }
 </style>

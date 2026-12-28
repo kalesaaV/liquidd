@@ -28,7 +28,7 @@
         .filter(({category, modules}) => searching ? modules.length > 0 : modules.length > 0 || category.name === SETTINGS));
 </script>
 
-<div class="dropdown" in:fly|global={{duration: 320, y: -14, easing: expoOut}} out:fade|global={{duration: 120}}>
+<div class="dropdown" in:fly|global={{duration: 200, y: -14, easing: expoOut}} out:fade|global={{duration: 120}}>
     <div class="search">
         <SearchField bind:query bind:input={searchInput} onkeydown={onsearchkeydown}/>
     </div>
