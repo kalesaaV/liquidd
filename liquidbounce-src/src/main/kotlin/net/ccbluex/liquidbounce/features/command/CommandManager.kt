@@ -56,6 +56,7 @@ import net.ccbluex.liquidbounce.features.command.commands.client.liquidchat.Comm
 import net.ccbluex.liquidbounce.features.command.commands.client.marketplace.CommandMarketplace
 import net.ccbluex.liquidbounce.features.command.commands.deeplearn.CommandModels
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandCenter
+import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandChatTweaks
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandCome
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandCoordinates
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandFollow
@@ -63,6 +64,7 @@ import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandGoto
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandMapImage
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandPeek
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandPing
+import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandProv
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandRemoteView
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandSay
 import net.ccbluex.liquidbounce.features.command.commands.ingame.CommandServerInfo
@@ -162,6 +164,8 @@ object CommandManager : EventListener {
         register(CommandHide)
         register(CommandPanic)
         register(CommandSay)
+        register(CommandProv)
+        register(CommandChatTweaks)
         register(CommandTranslate)
         register(CommandAutoTranslate)
         register(CommandItemRename)
