@@ -1,6 +1,6 @@
 <script lang="ts">
     import {expoOut} from "svelte/easing";
-    import {fly} from "svelte/transition";
+    import {fade, fly} from "svelte/transition";
     import GlobalSettings from "../GlobalSettings.svelte";
     import ModuleCard from "../ModuleCard.svelte";
     import SearchField from "../SearchField.svelte";
@@ -28,7 +28,7 @@
         .filter(({category, modules}) => searching ? modules.length > 0 : modules.length > 0 || category.name === SETTINGS));
 </script>
 
-<div class="dropdown" transition:fly|global={{duration: 320, y: -14, easing: expoOut}}>
+<div class="dropdown" in:fly|global={{duration: 320, y: -14, easing: expoOut}} out:fade|global={{duration: 120}}>
     <div class="search">
         <SearchField bind:query bind:input={searchInput} onkeydown={onsearchkeydown}/>
     </div>

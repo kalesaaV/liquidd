@@ -1,6 +1,6 @@
 <script lang="ts">
     import {expoOut} from "svelte/easing";
-    import {fly, scale} from "svelte/transition";
+    import {fade, fly, scale} from "svelte/transition";
     import GlobalSettings from "../GlobalSettings.svelte";
     import ModuleCard from "../ModuleCard.svelte";
     import Sidebar from "../Sidebar.svelte";
@@ -21,7 +21,7 @@
     }: LayoutProps = $props();
 </script>
 
-<div class="window" transition:scale|global={{duration: 320, start: 0.94, easing: expoOut}}>
+<div class="window" in:scale|global={{duration: 320, start: 0.94, easing: expoOut}} out:fade|global={{duration: 120}}>
     <Sidebar
             {categories}
             active={searching ? null : activeCategory}

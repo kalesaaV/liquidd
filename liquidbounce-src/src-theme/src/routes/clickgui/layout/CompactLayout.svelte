@@ -1,6 +1,6 @@
 <script lang="ts">
     import {expoOut} from "svelte/easing";
-    import {fly, scale} from "svelte/transition";
+    import {fade, fly, scale} from "svelte/transition";
     import GlobalSettings from "../GlobalSettings.svelte";
     import ModuleCard from "../ModuleCard.svelte";
     import SearchField from "../SearchField.svelte";
@@ -21,7 +21,7 @@
     }: LayoutProps = $props();
 </script>
 
-<div class="window" transition:scale|global={{duration: 320, start: 0.97, easing: expoOut}}>
+<div class="window" in:scale|global={{duration: 320, start: 0.97, easing: expoOut}} out:fade|global={{duration: 120}}>
     <div class="heading">
         <span class="category">{searching ? "Search" : activeCategory ?? ""}</span>
         {#if searching || activeCategory !== SETTINGS}
