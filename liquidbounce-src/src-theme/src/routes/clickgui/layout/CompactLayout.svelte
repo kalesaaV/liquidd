@@ -21,7 +21,7 @@
     }: LayoutProps = $props();
 </script>
 
-<div class="window" in:scale|global={{duration: 320, start: 0.97, easing: expoOut}} out:fade|global={{duration: 120}}>
+<div class="window" in:scale|global={{duration: 200, start: 0.97, easing: expoOut}} out:fade|global={{duration: 120}}>
     <div class="heading">
         <span class="category">{searching ? "Search" : activeCategory ?? ""}</span>
         {#if searching || activeCategory !== SETTINGS}
@@ -44,7 +44,7 @@
     </div>
 
     {#key searching ? null : activeCategory}
-        <div class="page" in:fly={{duration: 320, y: 10, easing: expoOut}}>
+        <div class="page" in:fly={{duration: 180, y: 10, easing: expoOut}}>
             {#if !searching && activeCategory === SETTINGS}
                 <GlobalSettings/>
             {:else if visibleModules.length > 0}
@@ -129,7 +129,7 @@
     text-transform: uppercase;
     color: var(--clickgui-text-dimmed-color);
     cursor: pointer;
-    transition: color 0.3s var(--ease-out-cubic);
+    transition: color 0.15s var(--ease-out-cubic);
 
     &::after {
       content: "";
@@ -142,7 +142,7 @@
       box-shadow: 0 0 8px var(--accent-color);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.45s var(--ease-out-expo);
+      transition: transform 0.25s var(--ease-out-expo);
     }
 
     &:hover {

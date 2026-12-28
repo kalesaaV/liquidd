@@ -80,7 +80,7 @@
     </div>
 
     {#if config.expanded}
-        <div class="body" transition:slide={{duration: 380, easing: expoOut}}>
+        <div class="body" transition:slide={{duration: 180, easing: expoOut}}>
             {@render children()}
         </div>
     {/if}

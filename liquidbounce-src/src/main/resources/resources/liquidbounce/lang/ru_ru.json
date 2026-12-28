@@ -401,6 +401,7 @@
   "liquidbounce.module.chestCleaner.description": "Автоматически выбрасывает ненужные предметы из сундука.",
   "liquidbounce.module.chestStealer.description": "Автоматически берет все предметы из сундука.",
   "liquidbounce.module.clickGUI.description": "Показывает простое в использовании меню для переключения и настройки модулей.",
+  "liquidbounce.module.clickGUI.value.snowfall.description": "Снегопад за ClickGUI. Снижает производительность.",
   "liquidbounce.module.clientSpoofer.description": "Подменяет ваш игровой клиент другим.",
   "liquidbounce.module.clip.description": "Позволяет проходить сквозь блоки.",
   "liquidbounce.module.clip.messages.whoosh": "Вжуух!",

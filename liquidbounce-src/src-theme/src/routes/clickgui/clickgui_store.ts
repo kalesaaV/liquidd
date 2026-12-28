@@ -12,4 +12,6 @@ export const searchAutoFocus: Writable<boolean> = writable(true);
 
 export const darken = writable(true);
 
+export const snowfall: Writable<boolean> = writable(false);
+
 export const openings: Writable<number> = writable(0);

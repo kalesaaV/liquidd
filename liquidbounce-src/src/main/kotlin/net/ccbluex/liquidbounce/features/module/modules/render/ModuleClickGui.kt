@@ -68,6 +68,11 @@ object ModuleClickGui :
     }
 
     @Suppress("UnusedPrivateProperty", "unused")
+    private val snowfall by boolean("Snowfall", false).onChanged {
+        EventManager.callEvent(ClickGuiValueChangeEvent(this))
+    }
+
+    @Suppress("UnusedPrivateProperty", "unused")
     private val searchBarAutoFocus by boolean("SearchBarAutoFocus", true).onChanged {
         EventManager.callEvent(ClickGuiValueChangeEvent(this))
     }
