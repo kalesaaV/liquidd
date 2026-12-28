@@ -20,6 +20,7 @@ package net.ccbluex.liquidbounce.features.module.modules.render
 
 import com.mojang.blaze3d.platform.InputConstants
 import net.ccbluex.liquidbounce.LiquidBounce
+import net.ccbluex.liquidbounce.config.types.list.Tagged
 import net.ccbluex.liquidbounce.event.EventManager
 import net.ccbluex.liquidbounce.event.events.BrowserReadyEvent
 import net.ccbluex.liquidbounce.event.events.ClickGuiScaleChangeEvent
@@ -58,6 +59,11 @@ object ModuleClickGui :
     @Suppress("UnusedPrivateProperty")
     private val scale by float("Scale", 1f, 0.5f..2f).onChanged {
         EventManager.callEvent(ClickGuiScaleChangeEvent(it))
+        EventManager.callEvent(ClickGuiValueChangeEvent(this))
+    }
+
+    @Suppress("UnusedPrivateProperty", "unused")
+    private val style by enumChoice("Style", Style.MODERN).onChanged {
         EventManager.callEvent(ClickGuiValueChangeEvent(this))
     }
 
@@ -172,6 +178,12 @@ object ModuleClickGui :
             updateStandaloneScreen()
             mc.gui.setScreen(this.standaloneScreen ?: CustomSharedMinecraftScreen(CustomScreenType.CLICK_GUI))
         }
+    }
+
+    private enum class Style(override val tag: String) : Tagged {
+        DROPDOWN("Dropdown"),
+        MODERN("Modern"),
+        COMPACT("Compact")
     }
 
 }

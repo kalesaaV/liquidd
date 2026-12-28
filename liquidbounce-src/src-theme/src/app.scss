@@ -28,6 +28,11 @@
     font-style: normal;
 }
 
+:root {
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;

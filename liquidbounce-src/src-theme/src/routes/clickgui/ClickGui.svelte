@@ -1,22 +1,25 @@
 <script lang="ts">
     import type {InputBind, Module} from "../../integration/types";
     import {onMount, tick} from "svelte";
-    import {fly, scale} from "svelte/transition";
     import {getCategories, getModules, setModuleEnabled} from "../../integration/rest";
     import {groupByCategory} from "../../integration/util";
     import {listen} from "../../integration/ws";
     import {escapeLayer} from "../../integration/escape";
     import {persistentDataLoaded, setItem} from "../../integration/persistent_storage";
-    import {openings, searchAutoFocus} from "./clickgui_store";
-    import GlobalSettings from "./GlobalSettings.svelte";
-    import ModuleCard from "./ModuleCard.svelte";
+    import {type ClickGuiStyle, openings, searchAutoFocus, style} from "./clickgui_store";
     import ScaledClickGuiContent from "./ScaledClickGuiContent.svelte";
-    import Sidebar from "./Sidebar.svelte";
+    import CompactLayout from "./layout/CompactLayout.svelte";
+    import DropdownLayout from "./layout/DropdownLayout.svelte";
+    import ModernLayout from "./layout/ModernLayout.svelte";
+    import {SETTINGS} from "./layout/layout";
 
     const CATEGORY_KEY = "clickgui.category";
-    const SETTINGS = "Settings";
     const SETTINGS_ICON = "img/clickgui/icon-client.svg";
-    const COLUMNS = 2;
+    const LAYOUTS: Record<ClickGuiStyle, { component: typeof ModernLayout; columns: number }> = {
+        Dropdown: {component: DropdownLayout, columns: 1},
+        Modern: {component: ModernLayout, columns: 2},
+        Compact: {component: CompactLayout, columns: 3}
+    };
     const CATEGORY_ORDER = ["Combat", "Movement", "Render", "Player", "Misc", "World", "Exploit", "Fun"];
 
     let modules = $state<Module[]>([]);
@@ -46,8 +49,10 @@
     const visibleModules = $derived(pureQuery
         ? searchableModules.filter(({names}) => names.some(name => name.includes(pureQuery))).map(({module}) => module)
         : groupedModules[activeCategory ?? ""] ?? []);
-    const columns = $derived(Array.from({length: COLUMNS}, (_, column) =>
-        visibleModules.filter((_, index) => index % COLUMNS === column)));
+    const Layout = $derived(LAYOUTS[$style].component);
+    const columnCount = $derived(LAYOUTS[$style].columns);
+    const columns = $derived(Array.from({length: columnCount}, (_, column) =>
+        visibleModules.filter((_, index) => index % columnCount === column)));
     const selectedModule = $derived(pureQuery ? visibleModules[selectedIndex] : undefined);
 
     const layer = escapeLayer(() => query = "");
@@ -99,8 +104,8 @@
         }
 
         const steps: Record<string, number> = {
-            ArrowDown: COLUMNS,
-            ArrowUp: -COLUMNS,
+            ArrowDown: columnCount,
+            ArrowUp: -columnCount,
             Tab: event.shiftKey ? -1 : 1
         };
         const step = steps[event.key];
@@ -147,49 +152,22 @@
 
 <ScaledClickGuiContent>
     <div class="clickgui" bind:this={clickGuiElement}>
-        <div class="window" transition:scale|global={{duration: 200, start: 0.95}}>
-            <Sidebar
+        {#key $style}
+            <Layout
                     {categories}
-                    active={pureQuery ? null : activeCategory}
+                    {groupedModules}
+                    {activeCategory}
+                    searching={!!pureQuery}
+                    {visibleModules}
+                    {columns}
+                    {selectedModule}
                     bind:query
-                    bind:input={searchInput}
+                    bind:searchInput
                     onselect={selectCategory}
-                    onkeydown={handleSearchKeyDown}
+                    onsearchkeydown={handleSearchKeyDown}
+                    onbindchange={handleBindChange}
             />
-
-            <div class="content">
-                <div class="heading">
-                    <span class="category">{pureQuery ? "Search" : activeCategory ?? ""}</span>
-                    {#if pureQuery || activeCategory !== SETTINGS}
-                        <span class="amount">{visibleModules.length} modules</span>
-                    {/if}
-                </div>
-
-                {#key pureQuery ? null : activeCategory}
-                    <div class="page" in:fly={{duration: 220, y: 12}}>
-                        {#if !pureQuery && activeCategory === SETTINGS}
-                            <GlobalSettings/>
-                        {:else if visibleModules.length > 0}
-                            <div class="grid">
-                                {#each columns as column, index (index)}
-                                    <div class="column">
-                                        {#each column as module (module.name)}
-                                            <ModuleCard
-                                                    {module}
-                                                    selected={module === selectedModule}
-                                                    onbindchange={keyBind => handleBindChange(module, keyBind)}
-                                            />
-                                        {/each}
-                                    </div>
-                                {/each}
-                            </div>
-                        {:else if pureQuery}
-                            <div class="placeholder">No modules found</div>
-                        {/if}
-                    </div>
-                {/key}
-            </div>
-        </div>
+        {/key}
     </div>
 </ScaledClickGuiContent>
 
@@ -201,80 +179,5 @@
     align-items: center;
     justify-content: center;
     padding: 12px;
-  }
-
-  .window {
-    display: flex;
-    width: 780px;
-    height: 460px;
-    max-width: 100%;
-    max-height: 100%;
-    overflow: hidden;
-    border: solid 1px var(--glass-border-color);
-    border-radius: 16px;
-    background-color: var(--clickgui-window-background-color);
-    box-shadow: inset 0 1px 0 var(--glass-highlight-color), 0 18px 60px var(--clickgui-window-shadow-color);
-    user-select: none;
-  }
-
-  .content {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .heading {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    padding: 20px 20px 12px;
-
-    .category {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--clickgui-text-color);
-    }
-
-    .amount {
-      font-size: 12px;
-      color: var(--clickgui-text-dimmed-color);
-    }
-  }
-
-  .page {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 2px 10px 16px 20px;
-    margin-right: 6px;
-
-    &::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      background-color: var(--glass-border-color);
-    }
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    align-items: start;
-  }
-
-  .column {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .placeholder {
-    padding: 60px 0;
-    text-align: center;
-    font-size: 13px;
-    color: var(--clickgui-text-dimmed-color);
   }
 </style>

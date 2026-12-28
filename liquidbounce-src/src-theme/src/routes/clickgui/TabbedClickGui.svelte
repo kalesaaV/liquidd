@@ -1,7 +1,7 @@
 <script lang="ts">
     import ClickGui from "./ClickGui.svelte";
     import Tabs from "./tabs/Tabs.svelte";
-    import {darken, openings, os, scaleFactor, searchAutoFocus} from "./clickgui_store";
+    import {type ClickGuiStyle, darken, openings, os, scaleFactor, searchAutoFocus, style} from "./clickgui_store";
     import type {ConfigurableSetting} from "../../integration/types";
     import {onMount} from "svelte";
     import {
@@ -22,8 +22,11 @@
     import {fade} from "svelte/transition";
 
     const TAB_KEY = "clickgui.tab";
-    const WINDOW_WIDTH = 820;
-    const WINDOW_HEIGHT = 520;
+    const CANVAS: Record<ClickGuiStyle, { width: number; height: number }> = {
+        Dropdown: {width: 1220, height: 700},
+        Modern: {width: 820, height: 520},
+        Compact: {width: 820, height: 520}
+    };
     const COMPACT_SHARE = 0.74;
     const MAX_SHARE = 0.94;
 
@@ -41,7 +44,8 @@
     let innerHeight = $state(window.innerHeight);
 
     $effect(() => {
-        const fit = Math.min(innerWidth / WINDOW_WIDTH, innerHeight / WINDOW_HEIGHT);
+        const canvas = CANVAS[$style];
+        const fit = Math.min(innerWidth / canvas.width, innerHeight / canvas.height);
         const largest = Math.max(fit * COMPACT_SHARE, Math.min(1, fit * MAX_SHARE));
         $scaleFactor = 2 * clickGuiScaleFactor * Math.min(minecraftScaleFactor / 2, largest);
     });
@@ -89,6 +93,7 @@
 
     function applyValues(configurable: ConfigurableSetting) {
         clickGuiScaleFactor = configurable.value.find(v => v.name === "Scale")?.value as number ?? 1;
+        $style = configurable.value.find(v => v.name === "Style")?.value as ClickGuiStyle ?? "Modern";
         $searchAutoFocus = configurable.value.find(v => v.name === "SearchBarAutoFocus")?.value as boolean ?? true;
     }
 
@@ -125,7 +130,7 @@
         class="tabbed-clickgui"
         class:darken={$darken}
 >
-    {#if open && $darken}
+    {#if open && $darken && $style !== "Compact"}
         <div class="chamber" out:fade|global={{duration: 150}}>
             <IceFall/>
             <Frost/>

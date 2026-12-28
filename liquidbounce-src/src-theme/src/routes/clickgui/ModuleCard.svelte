@@ -1,5 +1,6 @@
 <script lang="ts">
     import {onMount, untrack} from "svelte";
+    import {expoOut} from "svelte/easing";
     import {slide} from "svelte/transition";
     import {getModuleSettings, setModuleEnabled, setModuleSettings} from "../../integration/rest";
     import type {BindSetting, ConfigurableSetting, InputBind, Module} from "../../integration/types";
@@ -10,8 +11,9 @@
     import Toggle from "./setting/common/Toggle.svelte";
     import BindDisplay from "./setting/bind/BindDisplay.svelte";
 
-    let {module, selected = false, onbindchange}: {
+    let {module, variant = "card", selected = false, onbindchange}: {
         module: Module;
+        variant?: "card" | "row" | "line";
         selected?: boolean;
         onbindchange: (keyBind: InputBind) => void;
     } = $props();
@@ -74,7 +76,7 @@
     });
 </script>
 
-<div class="card" class:enabled={module.enabled} class:expanded class:selected bind:this={element}>
+<div class="card {variant}" class:enabled={module.enabled} class:expanded class:selected bind:this={element}>
     <div
             class="head"
             role="button"
@@ -92,13 +94,15 @@
                 </span>
             {/if}
         </div>
-        <Toggle active={module.enabled}/>
+        {#if variant === "card"}
+            <Toggle active={module.enabled}/>
+        {/if}
         <div class="description">{description}</div>
         <button class="expand" aria-label="Expand settings" aria-expanded={expanded} onclick={toggleExpanded}></button>
     </div>
 
     {#if expanded && configurable}
-        <div class="settings" transition:slide={{duration: 220}}>
+        <div class="settings" transition:slide={{duration: 380, easing: expoOut}}>
             {#each configurable.value as setting, index (setting.name)}
                 <GenericSetting {path} bind:setting={configurable.value[index]} on:change={updateSettings}/>
             {/each}
@@ -112,7 +116,8 @@
     border: solid 1px var(--clickgui-module-border-color);
     border-radius: 12px;
     background-color: var(--clickgui-module-background-color);
-    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.3s var(--ease-out-cubic), background-color 0.3s var(--ease-out-cubic),
+    box-shadow 0.3s var(--ease-out-cubic);
 
     &:hover {
       background-color: var(--clickgui-module-hover-background-color);
@@ -151,7 +156,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    transition: color 0.2s ease;
+    transition: color 0.3s var(--ease-out-cubic), transform 0.45s var(--ease-out-expo),
+    text-shadow 0.3s var(--ease-out-cubic);
 
     .enabled & {
       color: var(--clickgui-module-enabled-color);
@@ -192,7 +198,7 @@
     background: url("/img/clickgui/icon-settings-expand.svg") center / 9px no-repeat;
     opacity: 0.6;
     transform: rotate(-90deg);
-    transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.2s ease;
+    transition: transform 0.45s var(--ease-out-expo), opacity 0.3s var(--ease-out-cubic);
     cursor: pointer;
 
     &:hover {
@@ -209,5 +215,79 @@
     margin: 0 13px;
     padding: 5px 0 6px;
     border-top: solid 1px var(--clickgui-module-border-color);
+  }
+
+  .row,
+  .line {
+    border-color: transparent;
+    border-radius: 8px;
+    background-color: transparent;
+
+    &.enabled {
+      box-shadow: none;
+    }
+
+    &.enabled:not(.selected) {
+      border-color: transparent;
+    }
+
+    .head {
+      padding: 7px 8px 7px 10px;
+    }
+
+    .title {
+      grid-area: 1 / 1;
+    }
+
+    .expand {
+      grid-area: 1 / 2;
+    }
+
+    .description {
+      grid-area: 2 / 1 / 3 / 3;
+    }
+
+    &:not(.expanded) .description {
+      display: none;
+    }
+
+    .settings {
+      margin: 0 10px;
+    }
+  }
+
+  .row {
+    .name {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    &.enabled {
+      background-color: var(--clickgui-category-active-background-color);
+    }
+  }
+
+  .line {
+    &:hover {
+      background-color: transparent;
+
+      .name {
+        transform: translateX(5px);
+        color: var(--clickgui-text-color);
+      }
+    }
+
+    .name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--clickgui-text-dimmed-color);
+    }
+
+    &.enabled {
+      .name {
+        color: var(--clickgui-module-enabled-color);
+        text-shadow: 0 0 12px var(--accent-color);
+      }
+    }
   }
 </style>
