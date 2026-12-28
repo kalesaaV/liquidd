@@ -40,6 +40,12 @@ enum class Easing(override val tag: String) : Tagged {
     QUAD_IN_OUT("QuadInOut") {
         override fun transform(x: Float) = 2 * (1 - x) * x * x + x * x
     },
+    CUBIC_OUT("CubicOut") {
+        override fun transform(x: Float) = 1 - (1 - x).pow(3)
+    },
+    QUART_OUT("QuartOut") {
+        override fun transform(x: Float) = 1 - (1 - x).pow(4)
+    },
     EXPONENTIAL_IN("ExponentialIn") {
         override fun transform(x: Float) = if (x == 0f) 0f else 2f.pow(10f * x - 10f)
     },
