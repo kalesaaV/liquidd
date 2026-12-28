@@ -18,7 +18,6 @@
  */
 package net.ccbluex.liquidbounce.utils.render
 
-import com.mojang.blaze3d.vertex.PoseStack
 import com.mojang.math.Axis
 import net.ccbluex.fastutil.toEnumSet
 import net.ccbluex.liquidbounce.LiquidBounce
@@ -32,7 +31,6 @@ import net.ccbluex.liquidbounce.config.utils.TextureMode
 import net.ccbluex.liquidbounce.event.events.OverlayRenderEvent
 import net.ccbluex.liquidbounce.event.events.WorldRenderEvent
 import net.ccbluex.liquidbounce.event.handler
-import net.ccbluex.liquidbounce.render.AnchorPoint
 import net.ccbluex.liquidbounce.render.ClientRenderPipelines
 import net.ccbluex.liquidbounce.render.FontManager
 import net.ccbluex.liquidbounce.render.WorldRenderEnvironment
@@ -41,7 +39,6 @@ import net.ccbluex.liquidbounce.render.drawCircle
 import net.ccbluex.liquidbounce.render.drawCircleOutline
 import net.ccbluex.liquidbounce.render.drawCustomMesh
 import net.ccbluex.liquidbounce.render.drawGradientCircle
-import net.ccbluex.liquidbounce.render.drawSquareTexture
 import net.ccbluex.liquidbounce.render.drawTexQuad
 import net.ccbluex.liquidbounce.render.drawTorus
 import net.ccbluex.liquidbounce.render.drawTriangle
@@ -51,14 +48,11 @@ import net.ccbluex.liquidbounce.render.engine.type.Color4b
 import net.ccbluex.liquidbounce.render.renderEnvironment
 import net.ccbluex.liquidbounce.render.utils.AnimatedValueGroup
 import net.ccbluex.liquidbounce.render.withPositionRelativeToCamera
-import net.ccbluex.liquidbounce.utils.client.clientStartDurationMs
 import net.ccbluex.liquidbounce.utils.text.plus
 import net.ccbluex.liquidbounce.utils.math.toRadians
 import net.ccbluex.liquidbounce.utils.combat.TargetTracker
 import net.ccbluex.liquidbounce.utils.entity.box
 import net.ccbluex.liquidbounce.utils.entity.interpolateCurrentPosition
-import net.ccbluex.liquidbounce.utils.entity.lastRenderPos
-import net.ccbluex.liquidbounce.utils.math.minus
 import net.ccbluex.liquidbounce.utils.math.toDegrees
 import net.ccbluex.liquidbounce.utils.render.WorldToScreen.calculateScreenPos
 import net.ccbluex.liquidbounce.utils.text.withFormat
@@ -99,9 +93,12 @@ class TargetRenderer(
             TargetRenderAppearance.World.Circle(owner, it),
             TargetRenderAppearance.World.Image(owner, it),
             TargetRenderAppearance.World.GlowingCircle(owner, it),
-            TargetRenderAppearance.World.Ghost(it),
+            TargetGhosts(it),
             TargetRenderAppearance.World.Hearts(it),
             TargetRenderAppearance.World.Torus(owner, it),
+            TargetRing(it),
+            TargetCube(it),
+            TargetPoints(it),
             TargetRenderAppearance.Gui.Text(owner, it),
             TargetRenderAppearance.Gui.Arrow(it),
         )
@@ -133,81 +130,10 @@ class TargetRenderer(
 
 }
 
-private sealed class TargetRenderAppearance<Ctx : Any>(name: String) : Mode(name) {
+internal sealed class TargetRenderAppearance<Ctx : Any>(name: String) : Mode(name) {
     abstract fun Ctx.render(entity: Entity, partialTicks: Float)
 
     sealed class World(name: String) : TargetRenderAppearance<WorldRenderEnvironment>(name) {
-
-        class Ghost(override val parent: ModeValueGroup<*>) : World("Ghost") {
-
-            private val color by color("Color", Color4b.BLUE)
-            private val size by float("Size", 0.5f, 0.4f..0.7f)
-            private val length by int("Length", 25, 15..40)
-
-            override fun WorldRenderEnvironment.render(entity: Entity, partialTicks: Float) {
-                poseStack.pushPose()
-
-                val interpolated = entity.lastRenderPos().lerp(entity.position(), partialTicks.toDouble())
-                    .add(0.2, 1.25, 0.0)
-
-                poseStack.translate(interpolated - camera.position())
-
-                drawParticle(
-                    { sin, cos -> Vec3(sin, cos, -cos) },
-                    { sin, cos -> Vec3(-sin, -cos, cos) }
-                )
-
-                drawParticle(
-                    { sin, cos -> Vec3(-sin, sin, -cos) },
-                    { sin, cos -> Vec3(sin, -sin, cos) }
-                )
-
-                drawParticle(
-                    { sin, cos -> Vec3(-sin, -sin, cos) },
-                    { sin, cos -> Vec3(sin, sin, -cos) }
-                )
-
-                poseStack.popPose()
-            }
-
-            private inline fun WorldRenderEnvironment.drawParticle(
-                translationsBefore: PoseStack.(Double, Double) -> Vec3,
-                translateAfter: PoseStack.(Double, Double) -> Vec3
-            ) {
-                val radius = 0.67
-                val distance = 10.0 + (length * 0.2)
-                val alphaFactor = 15
-
-                for (i in 0..<length) {
-                    val angle: Double = 0.15f * (clientStartDurationMs - (i * distance)) / (30)
-                    val sin = sin(angle) * radius
-                    val cos = cos(angle) * radius
-
-                    with(poseStack) {
-                        translate(translationsBefore(sin, cos))
-
-                        translate(-size / 2.0, -size / 2.0, 0.0)
-                        rotate(Axis.YP.rotationDegrees(-camera.yRot()))
-                        rotate(Axis.XP.rotationDegrees(camera.xRot()))
-                        translate(size / 2.0, size / 2.0, 0.0)
-                    }
-
-                    val alpha = (color.a - (i * alphaFactor)).coerceIn(0, color.a)
-                    val renderColor = color.alpha(alpha)
-
-                    drawSquareTexture(ghostModeTexture, size, renderColor.argb, AnchorPoint.CENTER_LEFT)
-
-                    with(poseStack) {
-                        translate(-size / 2.0, -size / 2.0, 0.0)
-                        rotate(Axis.XP.rotationDegrees(-camera.xRot()))
-                        rotate(Axis.YP.rotationDegrees(camera.yRot()))
-                        translate(size / 2.0, size / 2.0, 0.0)
-
-                        translate(translateAfter(sin, cos))
-                    }
-                }
-            }
-        }
 
         class Legacy(override val parent: ModeValueGroup<*>) : World("Legacy") {
 
@@ -650,9 +576,6 @@ private sealed class TargetRenderAppearance<Ctx : Any>(name: String) : Mode(name
 }
 
 private val defaultColor = Color4b.LIQUID_BOUNCE.alpha(100)
-
-private val ghostModeTexture = LiquidBounce.resource("particles/glow.png")
-    .readNativeImage().asTexture { "TargetRenderer Ghost" }
 
 private sealed class HeightMode(name: String) : Mode(name) {
     abstract fun getHeight(entity: Entity, partialTicks: Float): Double

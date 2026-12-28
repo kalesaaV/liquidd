@@ -608,15 +608,32 @@ fun WorldRenderEnvironment.drawGradientCircle(
         return
     }
 
-    drawCustomMesh(ClientRenderPipelines.triangleStrip(noDepthTest)) { matrix ->
+    drawGradientRing(
+        ClientRenderPipelines.triangleStrip(noDepthTest),
+        outerRadius,
+        innerRadius,
+        innerOffset,
+    ) { _, outer -> if (outer) outerColor.argb else innerColor.argb }
+}
+
+inline fun WorldRenderEnvironment.drawGradientRing(
+    pipeline: RenderPipeline,
+    outerRadius: Float,
+    innerRadius: Float,
+    innerOffset: Vector3fc,
+    argb: (segment: Int, outer: Boolean) -> Int,
+) {
+    drawCustomMesh(pipeline) { matrix ->
         val innerP = Vector3f()
         val outerP = Vector3f()
-        UnitCircle.forEach { cosine, sine ->
+        repeat(UnitCircle.CIRCLE_RES + 1) { segment ->
+            val cosine = UnitCircle.POINTS[segment * 2]
+            val sine = UnitCircle.POINTS[segment * 2 + 1]
             outerP.set(cosine * outerRadius, 0f, sine * outerRadius)
             innerP.set(cosine * innerRadius, 0f, sine * innerRadius).add(innerOffset)
 
-            addVertex(matrix, outerP).setColor(outerColor.argb)
-            addVertex(matrix, innerP).setColor(innerColor.argb)
+            addVertex(matrix, outerP).setColor(argb(segment, true))
+            addVertex(matrix, innerP).setColor(argb(segment, false))
         }
     }
 }

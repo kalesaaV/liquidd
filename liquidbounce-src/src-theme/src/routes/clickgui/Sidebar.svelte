@@ -1,12 +1,14 @@
 <script lang="ts">
     import Logo from "../../components/Logo.svelte";
     import Thermometer from "../../components/freezer/Thermometer.svelte";
+    import SearchField from "./SearchField.svelte";
+    import type {Category} from "./layout/layout";
 
     const ROW_HEIGHT = 36;
     const FALLBACK_ICON = "img/clickgui/icon-client.svg";
 
     let {categories, active, query = $bindable(), input = $bindable(), onselect, onkeydown}: {
-        categories: { name: string; icon: string; enabled: number | null }[];
+        categories: Category[];
         active: string | null;
         query: string;
         input: HTMLInputElement | undefined;
@@ -24,17 +26,7 @@
 <div class="sidebar">
     <Logo size={36}/>
 
-    <label class="search">
-        <img src="img/menu/icon-search.svg" alt="">
-        <input
-                type="text"
-                placeholder="Search"
-                spellcheck="false"
-                bind:value={query}
-                bind:this={input}
-                {onkeydown}
-        >
-    </label>
+    <SearchField bind:query bind:input {onkeydown}/>
 
     <div class="categories">
         {#if activeIndex >= 0}
@@ -74,43 +66,6 @@
     border-right: solid 1px var(--glass-divider-color);
   }
 
-  .search {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 10px;
-    border: solid 1px var(--glass-divider-color);
-    border-radius: 10px;
-    background-color: var(--clickgui-input-background-color);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-
-    &:focus-within {
-      border-color: var(--accent-color);
-      box-shadow: 0 0 10px var(--accent-subtle-background-color);
-    }
-
-    img {
-      width: 12px;
-      height: 12px;
-      opacity: 0.7;
-    }
-
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 0;
-      border: none;
-      background-color: transparent;
-      font-family: "Inter", sans-serif;
-      font-size: 12px;
-      color: var(--clickgui-text-color);
-
-      &::placeholder {
-        color: var(--clickgui-text-dimmed-color);
-      }
-    }
-  }
-
   .categories {
     position: relative;
     flex: 1;
@@ -129,7 +84,7 @@
     right: 0;
     border-radius: 10px;
     background-color: var(--clickgui-category-active-background-color);
-    transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.35s var(--ease-out-expo);
 
     &::before {
       content: "";
@@ -159,14 +114,14 @@
     font-weight: 500;
     color: var(--clickgui-text-dimmed-color);
     cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease;
+    transition: color 0.25s var(--ease-out-cubic), background-color 0.25s var(--ease-out-cubic);
 
     img {
       width: 15px;
       height: 15px;
       object-fit: contain;
       opacity: 0.7;
-      transition: opacity 0.2s ease, filter 0.2s ease;
+      transition: opacity 0.25s var(--ease-out-cubic), filter 0.25s var(--ease-out-cubic);
     }
 
     &:hover {

@@ -84,6 +84,16 @@ object ClientRenderPipelines {
         if (noDepthTest) withDepthStencilState(optional())
     }
 
+    private fun RenderPipeline.Builder.forGlow(noDepthTest: Boolean) {
+        withCull(false)
+        withColorTargetState(ColorTargetState(BlendFunction.LIGHTNING))
+        if (noDepthTest) {
+            withDepthStencilState(optional())
+        } else {
+            withDepthStencilState(DepthStencilState(DepthStencilState.DEFAULT.depthTest(), false))
+        }
+    }
+
     inline fun RenderPipeline.Builder.screenQuadSnippet() = apply {
         withVertexShader("core/screenquad")
         withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
@@ -372,6 +382,37 @@ object ClientRenderPipelines {
 
     @JvmStatic
     fun texQuads(noDepthTest: Boolean) = if (noDepthTest) TexQuads else TexQuadsDepthTested
+
+    private val GlowTexQuads = newPipeline("glow_tex_quads") {
+        withSnippet(RenderPipelines.GUI_TEXTURED_SNIPPET)
+        withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+        withPrimitiveTopology(PrimitiveTopology.QUADS)
+        forGlow(noDepthTest = true)
+    }
+
+    private val GlowTexQuadsDepthTested = newPipeline("glow_tex_quads_depth_tested") {
+        withSnippet(RenderPipelines.GUI_TEXTURED_SNIPPET)
+        withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+        withPrimitiveTopology(PrimitiveTopology.QUADS)
+        forGlow(noDepthTest = false)
+    }
+
+    @JvmStatic
+    fun glowTexQuads(noDepthTest: Boolean) = if (noDepthTest) GlowTexQuads else GlowTexQuadsDepthTested
+
+    private val GlowTriangleStrip = newPipeline("glow_triangle_strip") {
+        posColorSnippet(PrimitiveTopology.TRIANGLE_STRIP)
+        forGlow(noDepthTest = true)
+    }
+
+    private val GlowTriangleStripDepthTested = newPipeline("glow_triangle_strip_depth_tested") {
+        posColorSnippet(PrimitiveTopology.TRIANGLE_STRIP)
+        forGlow(noDepthTest = false)
+    }
+
+    @JvmStatic
+    fun glowTriangleStrip(noDepthTest: Boolean) =
+        if (noDepthTest) GlowTriangleStrip else GlowTriangleStripDepthTested
 
     @JvmField
     val FontMaskQuads = newPipeline("font_mask_quads") {
