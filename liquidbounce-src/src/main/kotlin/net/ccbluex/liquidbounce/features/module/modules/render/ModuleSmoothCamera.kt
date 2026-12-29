@@ -19,10 +19,15 @@
 
 package net.ccbluex.liquidbounce.features.module.modules.render
 
+import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
+import net.ccbluex.liquidbounce.event.events.MouseRotationEvent
+import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.module.ClientModule
 import net.ccbluex.liquidbounce.features.module.ModuleCategories
+import net.ccbluex.liquidbounce.utils.kotlin.EventPriorityConvention.CRITICAL_MODIFICATION
 import net.ccbluex.liquidbounce.utils.math.isLikelyZero
 import net.minecraft.world.phys.Vec3
+import kotlin.math.abs
 
 /**
  * SmoothCamera module
@@ -36,6 +41,10 @@ object ModuleSmoothCamera : ClientModule("SmoothCamera", ModuleCategories.RENDER
 
     private val factorH by float("HorizontalFactor", 0.9f, 0f..1f)
     private val factorV by float("VerticalFactor", 0.93f, 0f..1f)
+
+    init {
+        tree(Rotation)
+    }
 
     var smoothPos: Vec3 = Vec3.ZERO
         private set
@@ -81,5 +90,38 @@ object ModuleSmoothCamera : ClientModule("SmoothCamera", ModuleCategories.RENDER
 
     @JvmStatic
     fun shouldApplyChanges(): Boolean = running
+
+    private object Rotation : ToggleableValueGroup(ModuleSmoothCamera, "Rotation", false) {
+
+        private val yawFactor by float("YawFactor", 0.8f, 0f..0.99f)
+        private val pitchFactor by float("PitchFactor", 0.8f, 0f..0.99f)
+
+        private var pendingX = 0.0
+        private var pendingY = 0.0
+
+        override fun onDisabled() {
+            pendingX = 0.0
+            pendingY = 0.0
+        }
+
+        @Suppress("unused")
+        private val mouseRotationHandler = handler<MouseRotationEvent>(CRITICAL_MODIFICATION) { event ->
+            pendingX += event.cursorDeltaX
+            pendingY += event.cursorDeltaY
+
+            val appliedX = release(pendingX, yawFactor)
+            val appliedY = release(pendingY, pitchFactor)
+
+            pendingX -= appliedX
+            pendingY -= appliedY
+
+            event.cursorDeltaX = appliedX
+            event.cursorDeltaY = appliedY
+        }
+
+        private fun release(pending: Double, factor: Float) =
+            if (abs(pending) < 0.01) pending else pending * (1f - factor)
+
+    }
 
 }
