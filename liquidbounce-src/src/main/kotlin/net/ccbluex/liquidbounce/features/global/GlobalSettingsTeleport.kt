@@ -18,7 +18,11 @@
  */
 package net.ccbluex.liquidbounce.features.global
 
+import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.config.types.group.ValueGroup
+import net.ccbluex.liquidbounce.event.events.WorldChangeEvent
+import net.ccbluex.liquidbounce.event.handler
+import net.ccbluex.liquidbounce.event.tickHandler
 import net.ccbluex.liquidbounce.lang.translation
 import net.ccbluex.liquidbounce.utils.client.chat
 import net.ccbluex.liquidbounce.utils.client.player
@@ -36,8 +40,16 @@ object GlobalSettingsTeleport : ValueGroup(name = "Teleport") {
 
     private val decimalFormat = DecimalFormat("##0.000")
 
+    init {
+        tree(Steps)
+    }
+
     fun teleport(x: Double, y: Double, z: Double) {
-        teleportPlayer(x, y, z, resetMotion)
+        if (Steps.enabled) {
+            Steps.walkTo(Vec3(x, y, z))
+        } else {
+            teleportPlayer(x, y, z, resetMotion)
+        }
 
         chat(regular(
             translation(
@@ -56,6 +68,43 @@ object GlobalSettingsTeleport : ValueGroup(name = "Teleport") {
         if (resetMotion) {
             entity.deltaMovement = Vec3.ZERO
         }
+    }
+
+    object Steps : ToggleableValueGroup(name = "Steps", enabled = false) {
+
+        private val distance by float("Distance", 8.0F, 0.5F..10.0F, "blocks")
+
+        private var destination: Vec3? = null
+
+        override fun onDisabled() {
+            destination = null
+        }
+
+        fun walkTo(position: Vec3) {
+            destination = position
+        }
+
+        @Suppress("unused")
+        private val worldChangeHandler = handler<WorldChangeEvent> {
+            destination = null
+        }
+
+        @Suppress("unused")
+        private val repeatable = tickHandler {
+            val target = destination ?: return@tickHandler
+            val entity = player.vehicle ?: player
+            val difference = target.subtract(entity.position())
+
+            val step = if (difference.length() <= distance) {
+                destination = null
+                target
+            } else {
+                entity.position().add(difference.normalize().scale(distance.toDouble()))
+            }
+
+            teleportPlayer(step.x, step.y, step.z, resetMotion)
+        }
+
     }
 
 }
