@@ -34,6 +34,7 @@ import net.ccbluex.liquidbounce.event.tickUntil
 import net.ccbluex.liquidbounce.features.addon.AddonApi
 import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAimbot
 import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAutoLeave
+import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAutoCast
 import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAutoRod
 import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAutoShoot
 import net.ccbluex.liquidbounce.features.module.modules.combat.ModuleAutoWeapon
@@ -463,6 +464,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleAutoClicker,
             ModuleAutoLeave,
             ModuleAutoBuff,
+            ModuleAutoCast,
             ModuleAutoRod,
             ModuleAutoWeapon,
             ModuleFakeLag,
