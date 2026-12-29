@@ -289,6 +289,7 @@
   "liquidbounce.module.autoBow.description": "Автоматически выпускает стрелу, когда лук полностью натянут и позволяет стрелять быстрее",
   "liquidbounce.module.autoBreak.description": "Автоматически ломает блок, на который вы смотрите.",
   "liquidbounce.module.autoBuff.description": "Автоматически баффает вас, используя различные предметы.",
+  "liquidbounce.module.autoCast.description": "Автоматически применяет способности магии, привязанные к слотам хотбара, ударом или приседанием.",
   "liquidbounce.module.autoBuild.description": "Автоматически строит определенные структуры.",
   "liquidbounce.module.autoBuild.messages.noFlintAndSteel": "Зажигалка не найдена, отключаю...",
   "liquidbounce.module.autoBuild.messages.noObsidian": "Обсидиан не найден, отключаю...",
