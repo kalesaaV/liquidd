@@ -25,9 +25,27 @@ import net.ccbluex.liquidbounce.gametest.harness.configure
 import net.ccbluex.liquidbounce.gametest.harness.enable
 import net.minecraft.client.gui.screens.DeathScreen
 import net.minecraft.core.BlockPos
+import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
 
 class DeathReturnGameTest : SingleplayerGameTest({
+    fun dieAndRespawn() {
+        run("kill $playerName")
+        awaitClient("the death screen") { it.gui.screen() is DeathScreen }
+        client { mc ->
+            checkNotNull(mc.player).respawn()
+            mc.gui.setScreen(null)
+        }
+        awaitClient("the respawn") { checkNotNull(it.player).isAlive }
+    }
+
+    fun awaitReturn(death: Vec3) {
+        awaitClient("the return", timeout = 400) { mc ->
+            checkNotNull(mc.player).let { it.onGround() && it.position().closerThan(death, 0.1) }
+        }
+        check(health() == 20f) { "The way back cost ${20f - health()} health" }
+    }
+
     context.restoring(ModuleDeathReturn) {
         val y = origin.y
         val death = Vec3(40.5, y.toDouble(), 0.5)
@@ -39,17 +57,27 @@ class DeathReturnGameTest : SingleplayerGameTest({
 
         configure(ModuleDeathReturn, "Command" to "")
         enable(ModuleDeathReturn)
-        run("kill $playerName")
-        awaitClient("the death screen") { it.gui.screen() is DeathScreen }
-        client { mc ->
-            checkNotNull(mc.player).respawn()
-            mc.gui.setScreen(null)
-        }
-        awaitClient("the respawn") { checkNotNull(it.player).isAlive }
+        dieAndRespawn()
         check(!context.playerPosition().closerThan(death, 20.0)) { "Respawned where the player died" }
+        awaitReturn(death)
+        awaitServerAt(death)
 
-        awaitServerAt(death, timeout = 400)
-        awaitClient("the landing") { checkNotNull(it.player).onGround() }
-        check(health() == 20f) { "The way back cost ${20f - health()} health" }
+        val netherDeath = Vec3(40.5, 200.0, 0.5)
+        val portal = Vec3(0.5, 200.0, 0.5)
+        val nether = "execute in minecraft:the_nether run"
+        run("$nether forceload add 0 0 47 15")
+        run("$nether fill 0 199 0 44 199 2 minecraft:stone")
+        run("$nether fill 20 200 0 21 210 15 minecraft:stone")
+        run("$nether tp $playerName ${netherDeath.x} ${netherDeath.y} ${netherDeath.z}")
+        awaitClient("the nether") { mc ->
+            checkNotNull(mc.level).dimension() == Level.NETHER && checkNotNull(mc.player).onGround()
+        }
+
+        dieAndRespawn()
+        awaitClient("the overworld") { checkNotNull(it.level).dimension() == Level.OVERWORLD }
+        context.waitTicks(20)
+        run("$nether tp $playerName ${portal.x} ${portal.y} ${portal.z}")
+        awaitReturn(netherDeath)
+        check(context.fromClient { checkNotNull(it.level).dimension() } == Level.NETHER) { "Returned to another world" }
     }
 })

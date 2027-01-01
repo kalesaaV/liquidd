@@ -25,6 +25,7 @@ import net.ccbluex.liquidbounce.event.requires
 import net.ccbluex.liquidbounce.event.tickConditional
 import net.ccbluex.liquidbounce.event.tickHandler
 import net.ccbluex.liquidbounce.event.tickUntil
+import net.ccbluex.liquidbounce.event.unchanged
 import net.ccbluex.liquidbounce.features.module.ClientModule
 import net.ccbluex.liquidbounce.features.module.ModuleCategories
 import net.ccbluex.liquidbounce.utils.client.notification
@@ -39,77 +40,92 @@ object ModuleDeathReturn : ClientModule("DeathReturn", ModuleCategories.PLAYER) 
     private val command by text("Command", "/back")
     private val wait by int("Wait", 60, 0..200, "ticks")
 
-    private var body: LocalPlayer? = null
-    private var deathPosition: Vec3? = null
+    @Volatile
+    private var lastDeath: Death? = null
 
     init {
+        tree(DeathReturnWorldCommands)
         tree(DeathReturnTeleport)
     }
 
     override fun onDisabled() {
-        body = null
-        deathPosition = null
+        lastDeath = null
     }
 
     @Suppress("unused")
     private val packetHandler = handler<PacketEvent> { event ->
         val packet = event.packet
         if (packet is ClientboundPlayerCombatKillPacket && packet.playerId == player.id) {
-            deathPosition = player.position()
+            lastDeath = Death(player, player.position())
         }
     }
 
     @Suppress("unused")
     private val repeatable = tickHandler {
-        val previous = body
-        body = player
-        if (previous == null || previous === player) {
+        val death = lastDeath
+        if (death == null || death.body === player) {
             return@tickHandler
         }
 
-        val target = deathPosition
-        deathPosition = null
-        if (target == null || previous.connection !== network) {
-            return@tickHandler
-        }
-
-        requires { player === body && player.isAlive }
+        lastDeath = null
+        requires { lastDeath == null && death.body.connection === network }
         tickUntil { network.hasClientLoaded() }
 
-        if (returnByCommand(previous, target)) {
-            notify("success", target, NotificationEvent.Severity.SUCCESS)
-        } else if (DeathReturnTeleport.enabled) {
-            returnByTeleport(previous, target)
+        if (returnByCommand(death)) {
+            notify("success", death, NotificationEvent.Severity.SUCCESS)
+            return@tickHandler
+        }
+
+        if (!death.isInThisWorld) {
+            DeathReturnWorldCommands.commandTo(death.body.level())?.let(network::sendChatOrCommand)
+            if (!DeathReturnTeleport.enabled) {
+                notify("otherWorld", death)
+                return@tickHandler
+            }
+
+            notify("waitingForWorld", death, NotificationEvent.Severity.INFO)
+            tickUntil { death.isInThisWorld && network.hasClientLoaded() }
+        }
+
+        if (DeathReturnTeleport.enabled) {
+            returnByTeleport(death)
         }
     }
 
-    private suspend fun returnByCommand(previous: LocalPlayer, target: Vec3): Boolean {
+    private suspend fun returnByCommand(death: Death): Boolean {
         if (command.isBlank()) {
             return false
         }
 
         network.sendChatOrCommand(command)
         return !tickConditional(wait) {
-            world.dimension() == previous.level().dimension() && player.position().closerThan(target, 8.0)
+            death.isInThisWorld && player.position().closerThan(death.position, 8.0)
         }
     }
 
-    private suspend fun returnByTeleport(previous: LocalPlayer, target: Vec3) {
+    private suspend fun returnByTeleport(death: Death) {
+        unchanged { player }
+        requires { player.isAlive }
+
         when {
-            world.dimension() != previous.level().dimension() -> notify("otherDimension", target)
-            previous.isInLava || target.y < world.minY -> notify("unsafe", target)
-            DeathReturnTeleport.travelTo(target) -> notify("success", target, NotificationEvent.Severity.SUCCESS)
-            else -> notify("failed", target)
+            death.body.isInLava || death.position.y < world.minY -> notify("unsafe", death)
+            DeathReturnTeleport.travelTo(death.position) ->
+                notify("success", death, NotificationEvent.Severity.SUCCESS)
+            else -> notify("failed", death)
         }
     }
 
     private fun notify(
         key: String,
-        position: Vec3,
+        death: Death,
         severity: NotificationEvent.Severity = NotificationEvent.Severity.ERROR,
     ) {
-        val pos = BlockPos.containing(position)
+        val pos = BlockPos.containing(death.position)
         notification(name, message(key, pos.x, pos.y, pos.z), severity)
+    }
+
+    private class Death(val body: LocalPlayer, val position: Vec3) {
+        val isInThisWorld get() = world.dimension() == body.level().dimension()
     }
 
 }
