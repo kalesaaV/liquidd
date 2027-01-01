@@ -182,6 +182,7 @@ import net.ccbluex.liquidbounce.features.module.modules.player.autodeposit.Modul
 import net.ccbluex.liquidbounce.features.module.modules.player.autoqueue.ModuleAutoQueue
 import net.ccbluex.liquidbounce.features.module.modules.player.autoshop.ModuleAutoShop
 import net.ccbluex.liquidbounce.features.module.modules.player.cheststealer.ModuleChestStealer
+import net.ccbluex.liquidbounce.features.module.modules.player.deathreturn.ModuleDeathReturn
 import net.ccbluex.liquidbounce.features.module.modules.player.invcleaner.ModuleInventoryCleaner
 import net.ccbluex.liquidbounce.features.module.modules.player.nofall.ModuleNoFall
 import net.ccbluex.liquidbounce.features.module.modules.player.offhand.ModuleOffhand
@@ -606,6 +607,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleChestCleaner,
             ModuleChestStealer,
             ModuleAutoDeposit,
+            ModuleDeathReturn,
             ModuleEagle,
             ModuleFastExp,
             ModuleFastUse,
