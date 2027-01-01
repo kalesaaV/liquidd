@@ -50,7 +50,7 @@ import kotlin.time.Duration.Companion.milliseconds
 object ModuleMacros : ClientModule("Macros", ModuleCategories.MISC) {
 
     /** We don't have mutable value group list yet */
-    private const val COUNT = 5
+    private const val COUNT = 20
 
     private val macros: List<Macro>
 
