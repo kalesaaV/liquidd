@@ -74,6 +74,7 @@ import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleOldRegen
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModulePingSpoof
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModulePlugins
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModulePortalMenu
+import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleRecall
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleResetVL
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleSleepWalker
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleTeleportReach
@@ -503,6 +504,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModulePingSpoof,
             ModulePlugins,
             ModulePortalMenu,
+            ModuleRecall,
             ModuleSleepWalker,
             ModuleVehicleOneHit,
             ModuleServerCrasher,
