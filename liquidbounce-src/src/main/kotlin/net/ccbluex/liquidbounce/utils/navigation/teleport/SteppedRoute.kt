@@ -16,7 +16,7 @@
  * You should have received a copy of the GNU General Public License
  * along with LiquidBounce. If not, see <https://www.gnu.org/licenses/>.
  */
-package net.ccbluex.liquidbounce.features.module.modules.player.deathreturn
+package net.ccbluex.liquidbounce.utils.navigation.teleport
 
 import it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap
 import net.ccbluex.liquidbounce.utils.block.AStarSearch
@@ -37,7 +37,7 @@ import kotlin.math.sqrt
  * Searches a way through the air to [target], or to the edge of the loaded chunks on the way there. Servers do not
  * check vertical movement for blocks in between, so it may lead through up to [maxClip] blocks of floor or ceiling.
  */
-class DeathReturnRoute(private val from: Vec3, private val target: Vec3, val maxClip: Int) {
+class SteppedRoute(private val from: Vec3, private val target: Vec3, val maxClip: Int) {
 
     private val free = Long2BooleanOpenHashMap()
     private val search = AStarSearch(feetBlock(from), ::isGoal, ::neighbors, ::estimate)
