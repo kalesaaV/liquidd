@@ -68,6 +68,7 @@ import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleGhostHand
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleKick
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleMoreCarry
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleMultiActions
+import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleNpcClicker
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleNameCollector
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleNoPitchLimit
 import net.ccbluex.liquidbounce.features.module.modules.exploit.ModuleOldRegen
@@ -498,6 +499,7 @@ object ModuleManager : EventListener, Collection<ClientModule> by modules {
             ModuleKick,
             ModuleMoreCarry,
             ModuleMultiActions,
+            ModuleNpcClicker,
             ModuleNewChunks,
             ModuleNameCollector,
             ModuleNoPitchLimit,

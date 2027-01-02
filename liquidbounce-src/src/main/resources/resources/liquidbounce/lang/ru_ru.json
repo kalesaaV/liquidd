@@ -475,6 +475,7 @@
   "liquidbounce.module.newChunks.description": "Подсвечивает чанки, которые, скорее всего, были сгенерированы недавно.",
   "liquidbounce.module.noBlockInteract.description": "Запрещает вам взаимодействовать с блоками.",
   "liquidbounce.module.noBob.description": "Отключает эффект покачивания камеры.",
+  "liquidbounce.module.npcClicker.description": "По нажатию клавиши шлёт пакеты взаимодействия ближайшему НПС (сущности-игроку), даже если не наводишься. Для серверных НПС, которые открывают меню или телепортируют.",
   "liquidbounce.module.noClip.description": "Позволяет летать сквозь блоки.",
   "liquidbounce.module.noClip.messages.setbackDetected": "Сервер отбросил вас назад! Убедитесь, что вы уже стоите внутри блока.",
   "liquidbounce.module.noEntityInteract.description": "Запрещает вам взаимодействовать с сущностями.",

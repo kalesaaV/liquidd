@@ -27,6 +27,7 @@
       "net.ccbluex.liquidbounce.gametest.PortalPositionGameTest",
       "net.ccbluex.liquidbounce.gametest.SmartEatGameTest",
       "net.ccbluex.liquidbounce.gametest.ProjectileAimPointGameTest",
+      "net.ccbluex.liquidbounce.gametest.NpcClickerGameTest",
       "net.ccbluex.liquidbounce.gametest.RecallGameTest",
       "net.ccbluex.liquidbounce.gametest.LocalConfigTrackingGameTest",
       "net.ccbluex.liquidbounce.gametest.HoleFillerBudgetGameTest",

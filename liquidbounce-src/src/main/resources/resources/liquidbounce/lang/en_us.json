@@ -704,6 +704,7 @@
   "liquidbounce.module.newChunks.description": "Highlights chunks that are likely newly generated.",
   "liquidbounce.module.noBlockInteract.description": "Prevents you from interacting with blocks.",
   "liquidbounce.module.noBob.description": "Disables the view bobbing effect.",
+  "liquidbounce.module.npcClicker.description": "Sends interaction packets to the nearest NPC (a player-type entity) the moment you press its key, even without aiming at it. For server NPCs that open a menu or teleport you.",
   "liquidbounce.module.noClip.description": "Allows you to move through blocks (let a sand block drop on your head first).",
   "liquidbounce.module.noClip.messages.setbackDetected": "You have been set back by the server! Make sure you are already standing inside of a block.",
   "liquidbounce.module.noEntityInteract.description": "Prevents you from interacting with entities.",
